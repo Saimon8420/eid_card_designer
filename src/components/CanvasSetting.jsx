@@ -1,0 +1,235 @@
+import { useContext, useRef, useState } from 'react'
+import CanvasContext from './Context/canvasContext/CanvasContext';
+import { Card, CardTitle } from './ui/card';
+import { Button } from './ui/button';
+import { Trash2, UploadIcon, X } from 'lucide-react';
+import { Separator } from './ui/separator';
+import ColorComponent from './ColorComponent';
+import { Label } from './ui/label';
+import { Input } from './ui/input';
+import { Slider } from './ui/slider';
+import { fabric } from 'fabric';
+import OpenContext from './Context/openContext/OpenContext';
+
+const CanvasSetting = () => {
+    const { canvas } = useContext(CanvasContext);
+    const { setOpenSetting } = useContext(OpenContext);
+    const bgImgRef = useRef(null);
+
+    const [canvasSettings, setCanvasSettings] = useState({
+        width: canvas?.width,
+        height: canvas?.height,
+        perPixelTargetFind: true, // Enable per-pixel detection globally
+        targetFindTolerance: 4, // Adjust for leniency in pixel-perfect detection
+    });
+
+    const handleChange = (key, value) => {
+        setCanvasSettings((prevSettings) => ({
+            ...prevSettings,
+            [key]: value,
+        }));
+
+        // Use the value directly for canvas updates
+        if (key === 'width') {
+            canvas.setWidth(value);
+        } else if (key === 'height') {
+            canvas.setHeight(value);
+        }
+        canvas.renderAll();
+    };
+
+    const setBackgroundImage = (e) => {
+        const file = e.target.files[0];
+        if (file) {
+            const blobUrl = URL.createObjectURL(file);
+
+            // Create an image element
+            const imgElement = new Image();
+            imgElement.src = blobUrl;
+
+            imgElement.onload = () => {
+                // Create a fabric.Image instance
+                const img = new fabric.Image(imgElement, {
+                    scaleX: canvas.width / imgElement.width,
+                    scaleY: canvas.height / imgElement.height,
+                });
+
+                // Set the background image on the canvas
+                canvas.setBackgroundImage(img, canvas.renderAll.bind(canvas));
+
+                // Revoke the object URL to free memory
+                URL.revokeObjectURL(blobUrl);
+            };
+
+            imgElement.onerror = () => {
+                console.error("Failed to load the image.");
+                URL.revokeObjectURL(blobUrl);
+            };
+        }
+    };
+
+    const setBackgroundOverlayImage = (e) => {
+        const file = e.target.files[0];
+        if (file) {
+            const blobUrl = URL.createObjectURL(file);
+
+            // Create an image element
+            const imgElement = new Image();
+            imgElement.src = blobUrl;
+
+            imgElement.onload = () => {
+                const img = new fabric.Image(imgElement, {
+                    scaleX: canvas.width / imgElement.width,
+                    scaleY: canvas.height / imgElement.height,
+                });
+
+                // Use setOverlayImage method to add the image as an overlay
+                canvas.setOverlayImage(img, () => {
+                    canvas.renderAll();
+                });
+
+                // Revoke the object URL after image is loaded and set
+                URL.revokeObjectURL(blobUrl);
+            };
+        }
+    };
+
+    const adjustBackgroundOpacity = (value) => {
+        if (canvas) {
+            if (canvas.backgroundImage) {
+                // Update the opacity of the background image if it exists
+                canvas.backgroundImage.set("opacity", value);
+            } else if (canvas.overlayImage) {
+                // Update the opacity of the overlay image if it exists
+                canvas.overlayImage.set("opacity", value);
+            } else {
+                console.error("No background or overlay image found on the canvas.");
+                return;
+            }
+
+            // Re-render the canvas to apply changes
+            canvas.renderAll();
+        } else {
+            console.error("Canvas is not initialized.");
+        }
+    };
+
+    const removeBackgroundImage = () => {
+        if (canvas) {
+            canvas.backgroundImage = null;
+            canvas.renderAll();
+        }
+        if (bgImgRef.current) {
+            bgImgRef.current.value = "";
+        }
+    };
+
+    const removeBackgroundOverlayImage = () => {
+        if (canvas) {
+            canvas.overlayImage = null;
+            canvas.renderAll();
+        }
+    };
+
+    return (
+        <Card className="px-2 py-2">
+            <CardTitle className="flex items-center flex-wrap justify-between gap-1">Canvas Setting <Button variant="secondary" onClick={() => setOpenSetting(false)}><X /></Button> </CardTitle>
+            <Separator className="mt-4" />
+            <div>
+
+                <ColorComponent />
+
+                <div className='flex flex-col my-2 gap-2'>
+                    <div>
+                        <Label>Background:</Label>
+                        <div className='flex items-center w-fit gap-2 flex-wrap relative'>
+                            <Button className="top-0 absolute flex items-center w-[30px]">
+                                <UploadIcon className="cursor-pointer" />
+                                <Input
+                                    ref={bgImgRef}
+                                    className="absolute top-0 opacity-0"
+                                    type="file"
+                                    accept="image/*"
+                                    onChange={setBackgroundImage}
+                                />
+                            </Button>
+
+                            <Button variant="secondary" className="ml-[35px]" onClick={removeBackgroundImage}><Trash2 /></Button>
+                        </div>
+                    </div>
+
+                    <div>
+                        <Label>Background Overlay:</Label>
+                        <div className='flex items-center w-fit gap-2 flex-wrap relative'>
+                            <Button className="top-0 absolute flex items-center w-[30px]">
+                                <UploadIcon className="cursor-pointer" />
+                                <Input
+                                    className="absolute top-0 opacity-0"
+                                    type="file"
+                                    accept="image/*"
+                                    onChange={setBackgroundOverlayImage}
+                                />
+                            </Button>
+
+                            <Button variant="secondary" className="ml-[35px]" onClick={removeBackgroundOverlayImage}><Trash2 /></Button>
+                        </div>
+                    </div>
+
+                    <Separator className="mt-4" />
+
+                    <div className='flex flex-col gap-2'>
+                        <Label>
+                            Adjust Opacity:
+                        </Label>
+                        <Slider
+                            defaultValue={[1.0]} // Default value, you can set it to 0.0 or another value
+                            min={0.0}
+                            max={1.0}
+                            step={0.01} // Step size for fine control
+                            onValueChange={(value) => {
+                                const newOpacity = value[0]; // Extract slider value
+                                adjustBackgroundOpacity(newOpacity); // Adjust Fabric.js background opacity
+                            }}
+                        />
+                    </div>
+                </div>
+
+                <Separator className="mt-4" />
+
+                <div className='flex gap-2 my-2'>
+                    <div className='flex flex-col gap-2'>
+                        <Label>
+                            Width:
+                        </Label>
+                        <Input
+                            type="number"
+                            value={canvasSettings.width}
+                            onChange={(e) => {
+                                if (canvasSettings?.width > parseInt(e.target.value)) {
+                                    handleChange('width', parseInt(e.target.value, 10));
+                                }
+                            }}
+                        />
+                    </div>
+
+                    <div className='flex flex-col gap-2'>
+                        <Label>
+                            Height:
+                        </Label>
+                        <Input
+                            type="number"
+                            value={canvasSettings.height}
+                            onChange={(e) => {
+                                if (canvasSettings?.height > parseInt(e.target.value)) {
+                                    handleChange('height', parseInt(e.target.value, 10));
+                                }
+                            }}
+                        />
+                    </div>
+                </div>
+            </div>
+        </Card>
+    )
+}
+
+export default CanvasSetting
