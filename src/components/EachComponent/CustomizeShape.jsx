@@ -15,6 +15,7 @@ import { Card } from '../ui/card';
 import PositionCustomization from './Customization/PositionCustomization';
 import CollapsibleComponent from './Customization/CollapsibleComponent';
 import ImageCustomization from './Customization/ImageCustomization';
+import SelectObjectFromGroup from './Customization/SelectObjectFromGroup';
 
 const CustomizeShape = () => {
     const { canvas } = useContext(CanvasContext);
@@ -28,16 +29,24 @@ const CustomizeShape = () => {
         return <p className='text-sm font-semibold'>No active object found</p>;
     }
 
+    console.log(activeObject?.type);
+
     return (
         <div className='p-1'>
+
+            <SelectObjectFromGroup />
+
             {/* Apply fill and background color */}
-            {(!hasClipPath && activeObjectType !== 'group' && !customClipPath) && <ApplyColor />}
+            {(activeObjectType !== 'image' && !hasClipPath && !customClipPath) && <ApplyColor />}
 
             {/* Apply stroke and stroke color */}
-            {(activeObjectType !== 'group' && !customClipPath) && <><StrokeCustomization /><Separator className="my-2" /></>}
+            {(!customClipPath) && <><StrokeCustomization /><Separator className="my-2" /></>}
 
-            <PositionCustomization />
-            <Separator className="my-2" />
+            {
+                activeObject?.type !== "group" &&
+                <><PositionCustomization /><Separator className="my-2" />
+                </>
+            }
 
             {/* Controls for opacity, flip, and rotation */}
             <Card className="p-2">
@@ -60,7 +69,7 @@ const CustomizeShape = () => {
             <Separator className="my-2" />
 
             {/* Shadow Customization */}
-            {activeObjectType !== 'group' && <ShadowCustomization />}
+            <ShadowCustomization />
             <Separator className="my-2" />
 
             {/* Text Customization */}

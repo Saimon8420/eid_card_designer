@@ -2,7 +2,7 @@ import { Sheet, SheetContent, SheetDescription } from '../ui/sheet';
 import AddShapes from './AddShapes';
 import { Separator } from '../ui/separator';
 import { Button } from '../ui/button';
-import { X, Store, Shapes, Upload, Type } from "lucide-react";
+import { X, Store, Shapes, Upload } from "lucide-react";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '../ui/tabs';
 import AllIconsPage from '../EachComponent/Icons/AllIcons';
 import UploadImage from '../EachComponent/UploadImage';
@@ -32,7 +32,7 @@ const SheetLeftPanel = () => {
         <Sheet onOpenChange={handleOpenChange} open={leftPanelOpen} modal={false}>
             <SheetContent side={left} className="w-[300px] top-[60px]">
                 <SheetDescription className="text-left flex font-semibold">
-                    <p>Your customizable open canvas playground.</p>
+                    <p>Your customizable, canvas playground.</p>
                     <Button variant={"outline"} onClick={handleClose}>
                         <X />
                     </Button>
@@ -41,16 +41,19 @@ const SheetLeftPanel = () => {
                 <Separator className="my-2" />
                 <Tabs defaultValue="shapes" className="w-full relative">
                     <TabsList className="grid w-full grid-cols-3 gap-1 h-fit">
-                        <TabsTrigger value="shapes">
-                            <Shapes className="h-4 w-4 mr-1" />Shapes
+                        <TabsTrigger value="shapes" className="truncate text-xs grid items-center justify-center">
+                            <Shapes className="h-4 w-4 mx-auto" />
+                            <p>Shapes & Text</p>
                         </TabsTrigger>
 
-                        <TabsTrigger value="icons">
-                            <Store className="h-4 w-4 mr-1" />Icons
+                        <TabsTrigger value="icons" className="truncate text-xs grid items-center justify-center">
+                            <Store className="h-4 w-4 mx-auto" />
+                            <p>Icons</p>
                         </TabsTrigger>
 
-                        <TabsTrigger value="image">
-                            <Upload className="h-4 w-4 mr-1" />Image
+                        <TabsTrigger value="image" className="truncate text-xs grid items-center justify-center">
+                            <Upload className="h-4 w-4 mx-auto" />
+                            <p>Image</p>
                         </TabsTrigger>
                     </TabsList>
 
@@ -67,7 +70,6 @@ const SheetLeftPanel = () => {
                     <TabsContent value="image" className="mt-2 h-[530px] overflow-y-scroll px-1 scrollbar-thin scrollbar-thumb-secondary scrollbar-track-white">
                         <UploadImage />
                     </TabsContent>
-
                 </Tabs>
             </SheetContent>
         </Sheet>

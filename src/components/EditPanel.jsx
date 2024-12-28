@@ -28,9 +28,13 @@ export function EditPanel() {
                 top: canvas?.height / 2,
                 originX: "center",
                 originY: "center",
+                selectable: true,      // Allow group selection
+                subTargetCheck: true,  // Allow individual object selection
+                hasControls: true,     // Enable resizing/movement of the group
             })
             canvas.remove(...activeObjects);
             canvas.add(group);
+            // canvas.setActiveObject(group);
             canvas.renderAll();
         } else {
             console.log("Select at least two objects")
@@ -39,32 +43,43 @@ export function EditPanel() {
 
     const ungroupSelectedObjects = () => {
         const activeObject = canvas.getActiveObject();
+
         if (activeObject && activeObject.type === "group") {
-            // Get the active group
+            // Get the group
             const group = activeObject;
 
             // Remove the group from the canvas
             canvas.remove(group);
 
-            // Iterate through each object in the group and re-add to the canvas
+            // Iterate through each object in the group
             group._objects.forEach((object) => {
-                // Ensure the object has a fresh state
+                // Calculate the absolute position based on the group's transformation
+                const objLeft = object.left * group.scaleX + group.left;
+                const objTop = object.top * group.scaleY + group.top;
+
+                // Reset transformations and positions
                 object.set({
-                    hasControls: true, // Allow resizing
-                    selectable: true,  // Make selectable
-                    group: null,       // Remove group reference
-                    left: canvas?.width / 2,
-                    top: canvas?.height / 2,
+                    left: objLeft,
+                    top: objTop,
+                    scaleX: object.scaleX * group.scaleX, // Adjust scale based on group
+                    scaleY: object.scaleY * group.scaleY, // Adjust scale based on group
+                    angle: object.angle + group.angle,    // Adjust rotation
+                    hasControls: true,                    // Allow resizing
+                    selectable: true,                     // Make selectable
+                    group: null,                          // Remove group reference
                     originX: "center",
                     originY: "center",
                 });
 
-                // Set the object's coordinates and transformation matrix
+                // Update coordinates
                 object.setCoords();
 
                 // Add the object back to the canvas
                 canvas.add(object);
             });
+
+            // Clear the selection
+            canvas.discardActiveObject();
 
             // Render the canvas to reflect changes
             canvas.renderAll();

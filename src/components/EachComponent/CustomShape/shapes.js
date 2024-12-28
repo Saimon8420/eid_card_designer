@@ -35,6 +35,8 @@ export const shapes = [
     { shape: 25400, source: "/assets/svgs/Group 25400.svg" },
     { shape: 25401, source: "/assets/svgs/Group 25401.svg" },
     { shape: 25402, source: "/assets/svgs/Group 25402.svg" },
+    { shape: 25403, source: "/assets/svgs/Group 25403.svg" },
+    { shape: 25404, source: "/assets/svgs/Group 25404.svg" },
 ];
 
 

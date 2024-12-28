@@ -13,16 +13,36 @@ const Canvas = () => {
 
     const { openSetting, openObjectPanel, openPanel } = useContext(OpenContext);
 
-    const { setActiveObject } = useContext(ActiveObjectContext);
+    const { activeObject, setActiveObject } = useContext(ActiveObjectContext);
 
     useEffect(() => {
-        if (canvas) {
-            canvas.on('mouse:down', () => {
-                const activeObject = canvas?.getActiveObject();
+        if (!canvas) return; // Ensure canvas is available
+
+        // Event handler for mouse down
+        const handleMouseDown = (event) => {
+            const target = event.target; // Get the clicked target
+            const activeObject = canvas.getActiveObject(); // Get the active object
+
+            if (target) {
+                if (target.type === 'group') {
+                    setActiveObject(activeObject);
+                } else {
+                    setActiveObject(activeObject);
+                }
+            } else {
                 setActiveObject(activeObject);
-            });
-        }
-    }, [canvas]);
+            }
+        };
+
+        // Attach the event listener
+        canvas.on('mouse:down', handleMouseDown);
+
+        // Cleanup function to remove the event listener
+        return () => {
+            canvas.off('mouse:down', handleMouseDown); // Remove the listener on unmount
+        };
+    }, [canvas]); // Re-run only when canvas changes
+
 
     const removeSelected = useCallback(() => {
         const activeObject = canvas?.getActiveObject();
@@ -55,6 +75,8 @@ const Canvas = () => {
             window.removeEventListener('keydown', handleDeleteKey);
         };
     }, [removeSelected]);
+
+    // console.log(activeObject);
 
     return (
         <div className='flex flex-col items-center relative w-full h-full overflow-hidden'>

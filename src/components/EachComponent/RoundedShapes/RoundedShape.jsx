@@ -51,9 +51,7 @@ const RoundedShape = () => {
                 scaleX: 6,
                 scaleY: 6,
                 strokeWidth: 0,
-                // rx: 0,
-                // x: 0,
-                // y: 0,
+                stroke: "#ffffff"
             });
             canvas.add(iconGroup);
             canvas.setActiveObject(iconGroup);
