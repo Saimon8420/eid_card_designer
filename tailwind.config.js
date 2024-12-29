@@ -1,5 +1,7 @@
-/** @type {import('tailwindcss').Config} */
+import scrollbar from 'tailwind-scrollbar';
+import scrollbarHide from 'tailwind-scrollbar-hide';
 
+/** @type {import('tailwindcss').Config} */
 export default {
   darkMode: ["class"],
   content: ["./index.html", "./src/**/*.{ts,tsx,js,jsx}"],
@@ -58,10 +60,11 @@ export default {
     },
   },
   plugins: [
-    require('tailwind-scrollbar'),
-    require('tailwind-scrollbar-hide'),
+    scrollbar,
+    scrollbarHide,
   ],
 };
+
 
 
 
