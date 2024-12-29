@@ -6,11 +6,14 @@ import * as lucideIcons from "lucide-react";
 import CanvasContext from "@/components/Context/canvasContext/CanvasContext";
 import { fabric } from 'fabric';
 import ActiveObjectContext from "@/components/Context/activeObject/ObjectContext";
+import { useToast } from "@/hooks/use-toast";
 
 const AllIconsPage = () => {
     const [search, setSearch] = useState("");
     const { canvas } = useContext(CanvasContext);
     const { setActiveObject } = useContext(ActiveObjectContext);
+
+    const { toast } = useToast();
 
     // Assume icons is already defined as shown previously, and filtered is created based on the search query
     const icons = Object.entries(lucideIcons)?.filter(([name, Icon]) =>
@@ -32,7 +35,11 @@ const AllIconsPage = () => {
             const svgString = new XMLSerializer().serializeToString(e.target);
             handleAddIcon(svgString);
         } else {
-            window.alert('The target is a path element! Select the full icon.');
+            toast({
+                title: "Invalid Choice",
+                description: "The target is a path element! Select the full icon.",
+                variant: "destructive",
+            })
         }
     };
 
@@ -66,8 +73,8 @@ const AllIconsPage = () => {
 
             const iconGroup = fabric.util.groupSVGElements(objects, options);
             iconGroup.set({
-                left: 100,
-                top: 100,
+                left: canvas.width / 2,
+                top: canvas.height / 2,
                 originX: 'center',
                 originY: 'center',
                 scaleX: 6,

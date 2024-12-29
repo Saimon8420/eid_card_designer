@@ -76,7 +76,7 @@ const Canvas = () => {
         };
     }, [removeSelected]);
 
-    // console.log(activeObject);
+    console.log(activeObject);
 
     return (
         <div className='flex flex-col items-center relative w-full h-full overflow-hidden'>

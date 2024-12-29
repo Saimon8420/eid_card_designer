@@ -6,6 +6,7 @@ import Header from './components/Layouts/Header';
 import SheetRightPanel from './components/Layouts/SheetRightPanel';
 import SheetLeftPanel from './components/Layouts/SheetLeftPanel';
 import CanvasCapture from "./components/CanvasCapture";
+import { Toaster } from './components/ui/toaster';
 
 function App() {
   useEffect(() => {
@@ -68,6 +69,7 @@ function App() {
 
   return (
     <div className="relative flex flex-col h-screen overflow-hidden">
+      <Toaster />
       <SheetLeftPanel />
       <Header />
       <SheetRightPanel />

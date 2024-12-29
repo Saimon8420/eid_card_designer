@@ -31,7 +31,7 @@ const AddImageIntoShape = () => {
     const [rotation, setRotation] = useState("0");
     const [format, setFormat] = useState('JPEG');
     const fileInputRef = useRef(null);
-    const [isOpen, setIsOpen] = useState(true);
+    const [isOpen, setIsOpen] = useState(false);
 
     const handleResize = (file, callback) => {
         Resizer.imageFileResizer(
@@ -136,14 +136,35 @@ const AddImageIntoShape = () => {
             absolutePositioned: true,
         });
 
+        // Calculate scale factors based on clip object size
+        let scaleX = activeObject.width / img.width;
+        let scaleY = activeObject.height / img.height;
+        if (activeObject?.width < 100) {
+            scaleX = 0.2;
+        }
+
+        if (activeObject.height < 100) {
+            scaleY = 0.2;
+        }
+
         // Create a fabric image object with scaling and clipPath
         const fabricImage = new fabric.Image(img, {
-            scaleX: 0.2,
-            scaleY: 0.2,
+            scaleX: scaleX,
+            scaleY: scaleY,
             left: activeObject.left,
             top: activeObject.top,
             clipPath: activeObject, // Apply clipPath to the image
+            originX: activeObject.originX, // Match origin point
+            originY: activeObject.originY  // Match origin point
         });
+
+        // Adjust position based on the clipPath's transformations
+        fabricImage.set({
+            left: activeObject.left,
+            top: activeObject.top,
+            angle: activeObject.angle // Match rotation if any
+        });
+
         canvas.add(fabricImage);
         canvas.setActiveObject(fabricImage);
         setActiveObject(fabricImage);

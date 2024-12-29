@@ -22,7 +22,7 @@ const ShadowCustomization = () => {
 
     useEffect(() => {
         if (activeObject) {
-            setShadowColor(activeObject?.shadow?.color || "#ffffff");
+            setShadowColor(activeObject?.shadow?.color || "#db1d62");
             setOffsetX(activeObject?.shadow?.offsetX || 5);
             setOffsetY(activeObject?.shadow?.offsetY || 5);
             setBlur(activeObject?.shadow?.blur || 0.5);

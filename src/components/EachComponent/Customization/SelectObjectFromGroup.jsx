@@ -1,55 +1,80 @@
 import ActiveObjectContext from '@/components/Context/activeObject/ObjectContext';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
-import { useContext, useEffect, useState } from 'react'
+import { useContext, useEffect, useRef, useState } from 'react'
 import { Card, } from '@/components/ui/card';
 import CanvasContext from '@/components/Context/canvasContext/CanvasContext';
 import { Separator } from '@/components/ui/separator';
+import { fabric } from 'fabric';
 
 const SelectObjectFromGroup = () => {
-    const [groupObjects, setGroupObjects] = useState([]);
-    const [selectedObject, setSelectedObject] = useState(null);
-    const { setActiveObject } = useContext(ActiveObjectContext);
-    const { canvas } = useContext(CanvasContext);
+    const [groupObjects, setGroupObjects] = useState([])
+    const [selectedObject, setSelectedObject] = useState(null)
+    const { setActiveObject } = useContext(ActiveObjectContext)
+    const { canvas } = useContext(CanvasContext)
+    const previewCanvasRef = useRef(null)
 
-    const activeObject = canvas?.getActiveObject();
+    const activeObject = canvas?.getActiveObject()
 
-    // Update group objects when the active object changes
     useEffect(() => {
         if (activeObject?.type === 'group') {
-            setGroupObjects(activeObject._objects || []);
-            setSelectedObject(null); // Reset selection when group changes
+            setGroupObjects(activeObject._objects || [])
+            setSelectedObject(null)
         } else {
-            setGroupObjects([]);
-            setSelectedObject(null);
+            setGroupObjects([])
+            setSelectedObject(null)
         }
-    }, [activeObject]);
+    }, [activeObject])
 
-    // Handle object selection from dropdown
+    useEffect(() => {
+        if (selectedObject && previewCanvasRef.current) {
+            const previewCanvas = new fabric.StaticCanvas(previewCanvasRef.current);
+
+            previewCanvas.setDimensions({
+                width: 100,
+                height: 100
+            })
+
+            // Clone the active object to create a true deep copy
+            selectedObject.clone((clonedObject) => {
+                // Add the cloned object to the canvas
+                clonedObject.set({
+                    left: 50,
+                    top: 50,
+                    originX: 'center',
+                    originY: 'center',
+                    selectable: false,
+                    evented: false,
+                })
+                previewCanvas.add(clonedObject);
+                previewCanvas.renderAll();
+            });
+
+            return () => {
+                previewCanvas.dispose()
+            }
+        }
+    }, [selectedObject])
+
     const handleSelectObject = (value) => {
-        const selected = groupObjects[parseInt(value)];
-        setSelectedObject(selected);
-        setActiveObject(selected);
-    };
-
-    // Don't render if there's no active group
-    if (!activeObject || activeObject.type !== 'group') {
-        return null;
+        const selected = groupObjects[parseInt(value)]
+        setSelectedObject(selected)
+        setActiveObject(selected)
     }
 
-    console.log(selectedObject);
-    console.log(selectedObject?.group);
-    console.log(selectedObject?.fill);
+    if (!activeObject || activeObject.type !== 'group') {
+        return null
+    }
 
     return (
         <div>
-            <Card className="p-2">
-                <h2 className='font-bold mb-2'>Group Objects</h2>
-                <div className='flex flex-col items-center justify-center'>
+            <Card className="p-4">
+                <h2 className='font-bold mb-4'>Group Objects</h2>
+                <div className='flex flex-col items-center justify-center space-y-4'>
                     <Select
                         onValueChange={handleSelectObject}
                         value={selectedObject ? groupObjects.indexOf(selectedObject).toString() : undefined}
                     >
-                        <SelectTrigger className="w-[200px]">
+                        <SelectTrigger className="w-full max-w-xs">
                             <SelectValue placeholder="Select object" />
                         </SelectTrigger>
                         <SelectContent>
@@ -60,37 +85,16 @@ const SelectObjectFromGroup = () => {
                             ))}
                         </SelectContent>
                     </Select>
-                </div>
 
-                {selectedObject && (
-                    <div className='flex items-center justify-center bg-muted rounded-md my-2 mx-auto'>
-                        <svg viewBox='0 0 24 24'>
-                            {selectedObject?.fill?.coords && selectedObject?.fill?.colorStops && (
-                                <defs>
-                                    <linearGradient id="gradient1"
-                                        x1={selectedObject.fill.coords.x1 || 0}
-                                        y1={selectedObject.fill.coords.y1 || 0}
-                                        x2={selectedObject.fill.coords.x2 || 1}
-                                        y2={selectedObject.fill.coords.y2 || 1}>
-                                        {selectedObject.fill.colorStops.map((stop, index) => (
-                                            <stop key={index}
-                                                offset={`${(stop.offset || 0) * 100}%`}
-                                                stopColor={stop.color || 'black'} />
-                                        ))}
-                                    </linearGradient>
-                                </defs>
-                            )}
-                            <path
-                                d={selectedObject?.d}
-                                fill={selectedObject?.fill?.coords ? 'url(#gradient1)' : selectedObject?.fill}
-                                stroke={selectedObject?.stroke}
-                            ></path>
-                        </svg>
-                    </div>
-                )}
+                    {selectedObject && (
+                        <div className='w-[100px] h-[100px] bg-muted rounded-md overflow-hidden border border-gray-300'>
+                            <canvas ref={previewCanvasRef} width={100} height={100} />
+                        </div>
+                    )}
+                </div>
             </Card>
-            <Separator className="my-2" />
+            <Separator className="my-4" />
         </div>
-    );
-};
+    )
+}
 export default SelectObjectFromGroup;

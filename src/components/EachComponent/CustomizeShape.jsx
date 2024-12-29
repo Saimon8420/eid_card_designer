@@ -16,6 +16,7 @@ import PositionCustomization from './Customization/PositionCustomization';
 import CollapsibleComponent from './Customization/CollapsibleComponent';
 import ImageCustomization from './Customization/ImageCustomization';
 import SelectObjectFromGroup from './Customization/SelectObjectFromGroup';
+import LockObject from './Customization/LockObject';
 
 const CustomizeShape = () => {
     const { canvas } = useContext(CanvasContext);
@@ -29,10 +30,13 @@ const CustomizeShape = () => {
         return <p className='text-sm font-semibold'>No active object found</p>;
     }
 
-    console.log(activeObject?.type);
+    // console.log(activeObject?.type);
 
     return (
         <div className='p-1'>
+
+            <LockObject />
+            <Separator className="my-2" />
 
             <SelectObjectFromGroup />
 
