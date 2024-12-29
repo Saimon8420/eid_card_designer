@@ -1,6 +1,6 @@
 import { useContext, useState } from "react";
 import { FixedSizeGrid as Grid } from "react-window";
-import { Card, CardTitle } from "@/components/ui/card";
+import { Card, CardDescription, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import * as lucideIcons from "lucide-react";
 import CanvasContext from "@/components/Context/canvasContext/CanvasContext";
@@ -107,6 +107,7 @@ const AllIconsPage = () => {
     return (
         <Card className="flex flex-col px-2 py-2 gap-1 scrollbar-thin scrollbar-thumb-secondary scrollbar-track-white">
             <CardTitle className="flex items-center flex-wrap my-1">All Icons</CardTitle>
+            <CardDescription className="text-xs">All copyright (c) for Lucide are held by Lucide Contributors 2022.</CardDescription>
             <Input
                 type="text"
                 placeholder="Search icons..."

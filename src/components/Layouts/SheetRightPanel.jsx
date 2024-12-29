@@ -60,7 +60,7 @@ const SheetRightPanel = () => {
                 <div className="my-2 mb-14">
                     <Separator className="my-2" />
                     {
-                        open ? <CustomizeShape /> : <p className='text-sm font-semibold text-primary'>No active object found</p>
+                        open ? <CustomizeShape /> : <p className='text-sm font-semibold'>No active object found</p>
                     }
                 </div>
             </SheetContent>

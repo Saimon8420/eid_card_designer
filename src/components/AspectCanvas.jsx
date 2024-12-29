@@ -48,12 +48,38 @@ export function AspectCanvas() {
     useEffect(() => {
         const updateCanvasSize = () => {
             if (canvasRef.current && canvas) {
-                canvas.setWidth(canvasRef?.current?.offsetWidth);
-                canvas.setHeight(canvasRef?.current?.offsetHeight);
-                canvas.backgroundImage = null;
-                canvas.overlayImage = null;
-                canvas.renderAll();
+                // Update canvas dimensions
+                const newWidth = canvasRef?.current?.offsetWidth;
+                const newHeight = canvasRef?.current?.offsetHeight;
+
+                canvas.setWidth(newWidth);
+                canvas.setHeight(newHeight);
+
+                // Adjust the background image to fit the updated canvas size
+                const bgImage = canvas.backgroundImage;
+                if (bgImage) {
+                    // Calculate scaling factors for width and height
+                    const scaleX = newWidth / bgImage.width;
+                    const scaleY = newHeight / bgImage.height;
+
+                    // Use the larger scale to cover the entire canvas
+                    const scale = Math.max(scaleX, scaleY);
+
+                    // Apply scale and position the image
+                    bgImage.scaleX = scale;
+                    bgImage.scaleY = scale;
+                    bgImage.left = 0; // Align left
+                    bgImage.top = 0;  // Align top
+
+                    // Update the background image
+                    canvas.setBackgroundImage(bgImage, canvas.renderAll.bind(canvas));
+                } else {
+                    // Render the canvas if no background image
+                    canvas.renderAll();
+                }
             }
+
+            // Handle responsive behavior for panels
             if (document.getElementById("root").offsetWidth <= 640) {
                 setLeftPanelOpen(false);
                 setRightPanelOpen(false);
@@ -62,7 +88,6 @@ export function AspectCanvas() {
                 }
             }
             if (document.getElementById("root").offsetWidth > 640) {
-                // setLeftPanelOpen(true);
                 if (openObjectPanel === true) {
                     setRightPanelOpen(true);
                 }
@@ -70,13 +95,26 @@ export function AspectCanvas() {
             if (document.getElementById("root").offsetWidth > 640) {
                 setOpenObjectPanel(false);
             }
-        }
+        };
 
-        updateCanvasSize()
-        window.addEventListener('resize', updateCanvasSize)
+        // Initial setup
+        updateCanvasSize();
 
-        return () => window.removeEventListener('resize', updateCanvasSize)
-    }, [selectedRatio, canvasRef, canvas, openObjectPanel, setLeftPanelOpen, setOpenObjectPanel, setRightPanelOpen, rightPanelOpen])
+        // Listen for window resize
+        window.addEventListener('resize', updateCanvasSize);
+
+        // Cleanup listener on unmount
+        return () => window.removeEventListener('resize', updateCanvasSize);
+    }, [
+        selectedRatio,
+        canvasRef,
+        canvas,
+        openObjectPanel,
+        setLeftPanelOpen,
+        setOpenObjectPanel,
+        setRightPanelOpen,
+        rightPanelOpen
+    ]);
 
     useEffect(() => {
         if (window.fabric) {
@@ -182,7 +220,7 @@ export function AspectCanvas() {
                                     </div>
                                 </TooltipTrigger>
                                 <TooltipContent side="bottom" className="max-w-xs">
-                                    <p>After changing the resolution, the canvas background image will reset.</p>
+                                    <p>Changing the canvas size.</p>
                                 </TooltipContent>
                             </Tooltip>
                         </TooltipProvider>

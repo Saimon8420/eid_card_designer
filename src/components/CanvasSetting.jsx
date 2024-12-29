@@ -29,13 +29,37 @@ const CanvasSetting = () => {
             [key]: value,
         }));
 
-        // Use the value directly for canvas updates
+        // Update canvas dimensions
         if (key === 'width') {
-            canvas.setWidth(value);
+            canvas.setWidth(value); // Update canvas width
         } else if (key === 'height') {
-            canvas.setHeight(value);
+            canvas.setHeight(value); // Update canvas height
         }
-        canvas.renderAll();
+
+        // Adjust the background image to fit the updated canvas
+        const bgImage = canvas.backgroundImage;
+        if (bgImage) {
+            const canvasWidth = canvas.width;
+            const canvasHeight = canvas.height;
+
+            // Calculate scaling factors for width and height
+            const scaleX = canvasWidth / bgImage.width;
+            const scaleY = canvasHeight / bgImage.height;
+
+            // Choose the larger scale to cover the entire canvas
+            const scale = Math.max(scaleX, scaleY);
+
+            // Apply the scale and center the image
+            bgImage.scaleX = scale;
+            bgImage.scaleY = scale;
+            bgImage.left = 0; // Align left
+            bgImage.top = 0;  // Align top
+
+            // Mark the background image as needing an update
+            canvas.setBackgroundImage(bgImage, canvas.renderAll.bind(canvas));
+        } else {
+            canvas.renderAll(); // Render if no background image
+        }
     };
 
     const setBackgroundImage = (e) => {
