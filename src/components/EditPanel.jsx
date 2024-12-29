@@ -23,6 +23,8 @@ export function EditPanel() {
         const activeObjects = canvas.getActiveObjects(); // Get selected objects
         if (activeObjects.length > 1) {
 
+            canvas.discardActiveObject();
+
             const group = new fabric.Group(activeObjects, {
                 left: canvas?.width / 2,
                 top: canvas?.height / 2,
@@ -34,7 +36,8 @@ export function EditPanel() {
             })
             canvas.remove(...activeObjects);
             canvas.add(group);
-            // canvas.setActiveObject(group);
+            canvas.setActiveObject(group);
+            setActiveObject(group);
             canvas.renderAll();
         } else {
             console.log("Select at least two objects")
@@ -43,13 +46,13 @@ export function EditPanel() {
 
     const ungroupSelectedObjects = () => {
         const activeObject = canvas.getActiveObject();
-
         if (activeObject && activeObject.type === "group") {
             // Get the group
             const group = activeObject;
-
+            canvas.discardActiveObject();
             // Remove the group from the canvas
             canvas.remove(group);
+            setActiveObject(null);
 
             // Iterate through each object in the group
             group._objects.forEach((object) => {

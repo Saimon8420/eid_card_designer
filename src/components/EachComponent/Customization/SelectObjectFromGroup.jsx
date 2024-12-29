@@ -25,35 +25,86 @@ const SelectObjectFromGroup = () => {
         }
     }, [activeObject])
 
+    // useEffect(() => {
+    //     if (selectedObject && previewCanvasRef.current) {
+    //         const previewCanvas = new fabric.StaticCanvas(previewCanvasRef.current);
+
+    //         previewCanvas.setDimensions({
+    //             width: 100,
+    //             height: 100
+    //         })
+
+    //         // Clone the active object to create a true deep copy
+    //         selectedObject.clone((clonedObject) => {
+    //             if (selectedObject?.width > 100 || selectedObject?.height > 100) {
+    //                 clonedObject.set({
+    //                     scaleX: 0.2,
+    //                     scaleY: 0.2,
+    //                 })
+    //             }
+    //             // Add the cloned object to the canvas
+    //             clonedObject.set({
+    //                 left: 50,
+    //                 top: 50,
+    //                 originX: 'center',
+    //                 originY: 'center',
+    //                 selectable: false,
+    //                 evented: false,
+    //             })
+    //             previewCanvas.add(clonedObject);
+    //             previewCanvas.renderAll();
+    //         });
+
+    //         return () => {
+    //             previewCanvas.dispose()
+    //         }
+    //     }
+    // }, [selectedObject])
+
+
     useEffect(() => {
         if (selectedObject && previewCanvasRef.current) {
+            // Create a new static canvas
             const previewCanvas = new fabric.StaticCanvas(previewCanvasRef.current);
 
             previewCanvas.setDimensions({
                 width: 100,
                 height: 100
-            })
+            });
 
-            // Clone the active object to create a true deep copy
+            // Clear previous objects (if any)
+            previewCanvas.clear();
+
+            // Clone the active object for preview
             selectedObject.clone((clonedObject) => {
-                // Add the cloned object to the canvas
+                const scaledWidth = selectedObject.width * selectedObject.scaleX;
+                const scaledHeight = selectedObject.height * selectedObject.scaleY;
+
+                if (scaledWidth > 100 || scaledHeight > 100) {
+                    clonedObject.scaleToWidth(100); // Scale to fit width
+                    clonedObject.scaleToHeight(100); // Scale to fit height
+                }
+
                 clonedObject.set({
                     left: 50,
                     top: 50,
                     originX: 'center',
                     originY: 'center',
-                    selectable: false,
-                    evented: false,
-                })
+                });
+
+                // Add the cloned object to preview canvas
                 previewCanvas.add(clonedObject);
                 previewCanvas.renderAll();
             });
 
+            // Cleanup function to dispose of the canvas
             return () => {
-                previewCanvas.dispose()
-            }
+                previewCanvas.clear();  // Clear all objects
+                previewCanvas.dispose(); // Properly dispose the canvas
+            };
         }
-    }, [selectedObject])
+    }, [selectedObject, previewCanvasRef]);
+
 
     const handleSelectObject = (value) => {
         const selected = groupObjects[parseInt(value)]
@@ -77,7 +128,7 @@ const SelectObjectFromGroup = () => {
                         <SelectTrigger className="w-full max-w-xs">
                             <SelectValue placeholder="Select object" />
                         </SelectTrigger>
-                        <SelectContent>
+                        <SelectContent className="max-h-[250px]">
                             {groupObjects.map((object, index) => (
                                 <SelectItem key={index} value={index.toString()}>
                                     {object.name || `Object ${index + 1}`}

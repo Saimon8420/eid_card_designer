@@ -13,7 +13,7 @@ const Canvas = () => {
 
     const { openSetting, openObjectPanel, openPanel } = useContext(OpenContext);
 
-    const { activeObject, setActiveObject } = useContext(ActiveObjectContext);
+    const { setActiveObject } = useContext(ActiveObjectContext);
 
     useEffect(() => {
         if (!canvas) return; // Ensure canvas is available
@@ -75,8 +75,6 @@ const Canvas = () => {
             window.removeEventListener('keydown', handleDeleteKey);
         };
     }, [removeSelected]);
-
-    console.log(activeObject);
 
     return (
         <div className='flex flex-col items-center relative w-full h-full overflow-hidden'>
