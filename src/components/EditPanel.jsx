@@ -1,4 +1,3 @@
-import { Rnd } from 'react-rnd';
 import { useCallback, useContext, useState } from "react"
 import { Card, CardContent, CardHeader, CardTitle } from './ui/card';
 import { Button } from './ui/button';
@@ -10,6 +9,7 @@ import OpenContext from './Context/openContext/OpenContext';
 import CanvasContext from './Context/canvasContext/CanvasContext';
 import ActiveObjectContext from './Context/activeObject/ObjectContext';
 import { fabric } from 'fabric';
+import RndComponent from './Layouts/RndComponent';
 
 export function EditPanel() {
     const [isCollapsed, setIsCollapsed] = useState(false);
@@ -189,31 +189,31 @@ export function EditPanel() {
         }
     };
 
+    const rndValue = {
+        valueX: 0,
+        valueY: 20,
+        width: 250,
+        height: 0,
+        minWidth: 250,
+        maxWidth: 300,
+        minHeight: 0,
+        maxHeight: 0,
+        bound: "parent"
+    }
+
     return (
-        <Rnd
-            default={{
-                x: 0,
-                y: 20,
-                width: 300,
-                height: 'auto',
-            }}
-            minWidth={200}
-            maxWidth={300}
-            bounds="parent"
-            enableResizing={{ right: true }}
-            className="z-[1000]"
-        >
+        <RndComponent value={rndValue}>
             <Card className="w-full shadow-lg">
                 <CardHeader className="p-1 mr-12">
                     <div className="flex items-center justify-between">
-                        <Button variant={"ghost"} onClick={() => setOpenPanel(false)}><X /></Button>
+                        <Button className="rnd-escape" variant={"ghost"} onClick={() => setOpenPanel(false)}><X /></Button>
                         <CardTitle className="text-lg">Edit Panel</CardTitle>
                     </div>
                 </CardHeader>
 
                 <Collapsible open={!isCollapsed} onOpenChange={(open) => setIsCollapsed(!open)}>
                     <CollapsibleTrigger asChild>
-                        <Button variant="ghost" size="sm" className="absolute top-1 right-2">
+                        <Button variant="ghost" size="sm" className="absolute top-1 right-2 rnd-escape">
                             {isCollapsed ? <ChevronDown className="h-4 w-4" /> : <ChevronUp className="h-4 w-4" />}
                         </Button>
                     </CollapsibleTrigger>
@@ -373,7 +373,7 @@ export function EditPanel() {
                     </CollapsibleContent>
                 </Collapsible>
             </Card>
-        </Rnd>
+        </RndComponent>
     )
 }
 

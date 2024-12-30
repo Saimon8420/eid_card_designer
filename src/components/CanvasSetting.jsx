@@ -10,6 +10,8 @@ import { Input } from './ui/input';
 import { Slider } from './ui/slider';
 import { fabric } from 'fabric';
 import OpenContext from './Context/openContext/OpenContext';
+import { ScrollArea } from './ui/scroll-area';
+import RndComponent from './Layouts/RndComponent';
 
 const CanvasSetting = () => {
     const { canvas } = useContext(CanvasContext);
@@ -155,104 +157,120 @@ const CanvasSetting = () => {
         }
     };
 
+    const rndValue = {
+        valueX: 0,
+        valueY: 20,
+        width: 250,
+        height: 0,
+        minWidth: 250,
+        maxWidth: 300,
+        minHeight: 0,
+        maxHeight: 400,
+        bound: "parent"
+    }
+
     return (
-        <Card className="px-2 py-2">
-            <CardTitle className="flex items-center flex-wrap justify-between gap-1">Canvas Setting <Button variant="secondary" onClick={() => setOpenSetting(false)}><X /></Button> </CardTitle>
-            <Separator className="mt-4" />
-            <div>
-
-                <ColorComponent />
-
-                <div className='flex flex-col my-2 gap-2'>
-                    <div>
-                        <Label>Background:</Label>
-                        <div className='flex items-center w-fit gap-2 flex-wrap relative'>
-                            <Button className="top-0 absolute flex items-center w-[30px]">
-                                <UploadIcon className="cursor-pointer" />
-                                <Input
-                                    ref={bgImgRef}
-                                    className="absolute top-0 opacity-0"
-                                    type="file"
-                                    accept="image/*"
-                                    onChange={setBackgroundImage}
-                                />
-                            </Button>
-
-                            <Button variant="secondary" className="ml-[35px]" onClick={removeBackgroundImage}><Trash2 /></Button>
-                        </div>
-                    </div>
-
-                    <div>
-                        <Label>Background Overlay:</Label>
-                        <div className='flex items-center w-fit gap-2 flex-wrap relative'>
-                            <Button className="top-0 absolute flex items-center w-[30px]">
-                                <UploadIcon className="cursor-pointer" />
-                                <Input
-                                    className="absolute top-0 opacity-0"
-                                    type="file"
-                                    accept="image/*"
-                                    onChange={setBackgroundOverlayImage}
-                                />
-                            </Button>
-
-                            <Button variant="secondary" className="ml-[35px]" onClick={removeBackgroundOverlayImage}><Trash2 /></Button>
-                        </div>
-                    </div>
-
-                    <Separator className="mt-4" />
-
-                    <div className='flex flex-col gap-2'>
-                        <Label>
-                            Adjust Opacity:
-                        </Label>
-                        <Slider
-                            defaultValue={[1.0]} // Default value, you can set it to 0.0 or another value
-                            min={0.0}
-                            max={1.0}
-                            step={0.01} // Step size for fine control
-                            onValueChange={(value) => {
-                                const newOpacity = value[0]; // Extract slider value
-                                adjustBackgroundOpacity(newOpacity); // Adjust Fabric.js background opacity
-                            }}
-                        />
-                    </div>
-                </div>
-
+        <RndComponent value={rndValue}>
+            <Card className="px-2 py-2">
+                <CardTitle className="flex items-center flex-wrap justify-between gap-1">Canvas Setting <Button className="rnd-escape" variant="secondary" onClick={() => setOpenSetting(false)}><X /></Button> </CardTitle>
                 <Separator className="mt-4" />
+                <ScrollArea className="h-[400px] xl:h-fit lg:h-fit md:h-fit">
+                    <div className='rnd-escape'>
 
-                <div className='flex gap-2 my-2'>
-                    <div className='flex flex-col gap-2'>
-                        <Label>
-                            Width:
-                        </Label>
-                        <Input
-                            type="number"
-                            value={canvasSettings.width}
-                            onChange={(e) => {
-                                if (canvasSettings?.width > parseInt(e.target.value)) {
-                                    handleChange('width', parseInt(e.target.value, 10));
-                                }
-                            }}
-                        />
-                    </div>
+                        <ColorComponent />
 
-                    <div className='flex flex-col gap-2'>
-                        <Label>
-                            Height:
-                        </Label>
-                        <Input
-                            type="number"
-                            value={canvasSettings.height}
-                            onChange={(e) => {
-                                if (canvasSettings?.height > parseInt(e.target.value)) {
-                                    handleChange('height', parseInt(e.target.value, 10));
-                                }
-                            }}
-                        />
+                        <div className='flex flex-col my-2 gap-2 rnd-escape'>
+                            <div>
+                                <Label>Background:</Label>
+                                <div className='flex items-center w-fit gap-2 flex-wrap relative'>
+                                    <Button className="top-0 absolute flex items-center w-[30px]">
+                                        <UploadIcon className="cursor-pointer" />
+                                        <Input
+                                            ref={bgImgRef}
+                                            className="absolute top-0 opacity-0"
+                                            type="file"
+                                            accept="image/*"
+                                            onChange={setBackgroundImage}
+                                        />
+                                    </Button>
+
+                                    <Button variant="secondary" className="ml-[35px]" onClick={removeBackgroundImage}><Trash2 /></Button>
+                                </div>
+                            </div>
+
+                            <div>
+                                <Label>Background Overlay:</Label>
+                                <div className='flex items-center w-fit gap-2 flex-wrap relative'>
+                                    <Button className="top-0 absolute flex items-center w-[30px]">
+                                        <UploadIcon className="cursor-pointer" />
+                                        <Input
+                                            className="absolute top-0 opacity-0"
+                                            type="file"
+                                            accept="image/*"
+                                            onChange={setBackgroundOverlayImage}
+                                        />
+                                    </Button>
+
+                                    <Button variant="secondary" className="ml-[35px]" onClick={removeBackgroundOverlayImage}><Trash2 /></Button>
+                                </div>
+                            </div>
+
+                            <Separator className="mt-4" />
+
+                            <div className='flex flex-col gap-2 rnd-escape'>
+                                <Label>
+                                    Adjust Opacity:
+                                </Label>
+                                <Slider
+                                    defaultValue={[1.0]} // Default value, you can set it to 0.0 or another value
+                                    min={0.0}
+                                    max={1.0}
+                                    step={0.01} // Step size for fine control
+                                    onValueChange={(value) => {
+                                        const newOpacity = value[0]; // Extract slider value
+                                        adjustBackgroundOpacity(newOpacity); // Adjust Fabric.js background opacity
+                                    }}
+                                />
+                            </div>
+                        </div>
+
+                        <Separator className="mt-4" />
+
+                        <div className='flex gap-2 my-2'>
+                            <div className='flex flex-col gap-2'>
+                                <Label>
+                                    Width:
+                                </Label>
+                                <Input
+                                    type="number"
+                                    value={canvasSettings.width}
+                                    onChange={(e) => {
+                                        if (canvasSettings?.width > parseInt(e.target.value)) {
+                                            handleChange('width', parseInt(e.target.value, 10));
+                                        }
+                                    }}
+                                />
+                            </div>
+
+                            <div className='flex flex-col gap-2'>
+                                <Label>
+                                    Height:
+                                </Label>
+                                <Input
+                                    type="number"
+                                    value={canvasSettings.height}
+                                    onChange={(e) => {
+                                        if (canvasSettings?.height > parseInt(e.target.value)) {
+                                            handleChange('height', parseInt(e.target.value, 10));
+                                        }
+                                    }}
+                                />
+                            </div>
+                        </div>
                     </div>
-                </div>
-            </div>
-        </Card>
+                </ScrollArea>
+            </Card>
+        </RndComponent>
     )
 }
 

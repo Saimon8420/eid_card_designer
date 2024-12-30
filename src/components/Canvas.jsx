@@ -1,7 +1,6 @@
 import { useEffect, useCallback, useContext } from 'react';
 import CanvasContext from './Context/canvasContext/CanvasContext';
 import ActiveObjectContext from './Context/activeObject/ObjectContext';
-import { Rnd } from 'react-rnd';
 import OpenContext from './Context/openContext/OpenContext';
 import CanvasSetting from './CanvasSetting';
 import { EditPanel } from './EditPanel';
@@ -79,21 +78,9 @@ const Canvas = () => {
     return (
         <div className='flex flex-col items-center relative w-full h-full overflow-hidden'>
 
-            {openSetting && (
-                <Rnd
-                    className='z-[1000]'
-                    default={{
-                        x: 0,
-                        y: 20,
-                    }}
-                    minWidth={220}
-                    maxWidth={250}
-                    minHeight={150}
-                    bounds='parent'
-                >
-                    <CanvasSetting />
-                </Rnd>
-            )}
+            {openSetting &&
+                <CanvasSetting />
+            }
 
             {
                 openPanel &&

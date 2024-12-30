@@ -5,9 +5,9 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { Label } from '@/components/ui/label';
 import { Button } from '@/components/ui/button';
 import { Card, CardHeader, CardTitle } from './ui/card';
-import { Rnd } from 'react-rnd';
 import { X } from 'lucide-react';
 import { Separator } from './ui/separator';
+import RndComponent from './Layouts/RndComponent';
 
 const resolutions = [
     { value: '720p', label: 'HD (1280x720)', width: 1280, height: 720 },
@@ -73,28 +73,33 @@ const CanvasCapture = () => {
         };
     };
 
+    const rndValue = {
+        valueX: 0,
+        valueY: 20,
+        width: 250,
+        height: 150,
+        minWidth: 250,
+        maxWidth: 300,
+        minHeight: 150,
+        maxHeight: 300,
+        bound: "parent"
+    }
+
     return (
         <>
             {captureOpen && (
-                <Rnd
-                    className='z-[1000]'
-                    default={{ x: 0, y: 20 }}
-                    minWidth={250}
-                    maxWidth={300}
-                    minHeight={150}
-                    bounds='parent'
-                >
+                <RndComponent value={rndValue}>
                     <Card className='space-y-2 p-2'>
                         <CardHeader className='p-0'>
                             <div className='flex items-center justify-between'>
-                                <Button variant={'ghost'} onClick={() => setCaptureOpen(false)}>
+                                <Button className="rnd-escape" variant={'ghost'} onClick={() => setCaptureOpen(false)}>
                                     <X className='cursor-pointer' />
                                 </Button>
                                 <CardTitle className='text-lg mr-1'>Capture Panel</CardTitle>
                             </div>
                         </CardHeader>
                         <Separator />
-                        <div className='grid grid-cols-1 sm:grid-cols-2 gap-4'>
+                        <div className='grid grid-cols-1 sm:grid-cols-2 gap-4 rnd-escape'>
                             <div className='space-y-2'>
                                 <Label htmlFor='resolution'>Resolution</Label>
                                 <Select onValueChange={setResolution} defaultValue={resolution}>
@@ -126,11 +131,11 @@ const CanvasCapture = () => {
                                 </Select>
                             </div>
                         </div>
-                        <Button onClick={captureImage} className='w-full'>
+                        <Button onClick={captureImage} className='w-full rnd-escape'>
                             Capture Canvas
                         </Button>
                     </Card>
-                </Rnd>
+                </RndComponent>
             )}
         </>
     );

@@ -1,10 +1,9 @@
 import { Button } from './ui/button'
-import { Card, CardContent, CardHeader, CardTitle } from './ui/card'
+import { Card, CardHeader, CardTitle } from './ui/card'
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from './ui/collapsible'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from './ui/tabs'
 import { useContext, useState } from 'react'
 import { PencilRuler, Shapes, Store, Upload, ChevronDown, ChevronUp, X } from 'lucide-react';
-import { Rnd } from 'react-rnd';
 import OpenContext from './Context/openContext/OpenContext';
 import AllIconsPage from './EachComponent/Icons/AllIcons'
 import { Separator } from './ui/separator'
@@ -12,34 +11,35 @@ import { ScrollArea } from './ui/scroll-area'
 import AddShapes from './Layouts/AddShapes'
 import UploadImage from './EachComponent/UploadImage'
 import CustomizeShape from './EachComponent/CustomizeShape'
+import RndComponent from './Layouts/RndComponent'
 
 const ObjectPanel = () => {
     const [isCollapsed, setIsCollapsed] = useState(false);
     const { tabValue, setTabValue, setOpenObjectPanel } = useContext(OpenContext);
+
+    const rndValue = {
+        valueX: 0,
+        valueY: 20,
+        width: 250,
+        height: 0,
+        minWidth: 250,
+        maxWidth: 300,
+        minHeight: 0,
+        maxHeight: 400,
+        bound: "parent"
+    }
+
     return (
-        <Rnd
-            default={{
-                x: 0,
-                y: 20,
-                width: 300,
-                height: 'auto',
-            }}
-            minWidth={270}
-            maxWidth={300}
-            maxHeight={500}
-            bounds="parent"
-            enableResizing={{ right: true }}
-            className="z-40"
-        >
+        <RndComponent value={rndValue}>
             <Card className="w-full shadow-lg">
                 <CardHeader className="p-1 mr-12">
                     <div className="flex items-center justify-between">
-                        <Button variant={"ghost"} size={"sm"} onClick={() => setOpenObjectPanel(false)}><X /></Button>
+                        <Button className="rnd-escape" variant={"ghost"} size={"sm"} onClick={() => setOpenObjectPanel(false)}><X /></Button>
                         <CardTitle className="text-lg">Object Panel</CardTitle>
                     </div>
                 </CardHeader>
 
-                <Collapsible open={!isCollapsed} onOpenChange={(open) => setIsCollapsed(!open)}>
+                <Collapsible className="rnd-escape" open={!isCollapsed} onOpenChange={(open) => setIsCollapsed(!open)}>
 
                     <CollapsibleTrigger asChild>
                         <Button variant="ghost" size="sm" className="absolute top-1 right-2">
@@ -48,21 +48,48 @@ const ObjectPanel = () => {
                     </CollapsibleTrigger>
 
                     <CollapsibleContent>
-                        <CardContent className="p-2">
+                        <ScrollArea className="h-[400px] xl:h-fit lg:h-fit md:h-fit">
                             <Tabs className="w-full h-fit"
                                 value={tabValue}
                                 onValueChange={(value) => setTabValue(value)} // Sync tab state with context
                             >
 
                                 <TabsList className="grid w-full grid-cols-4 h-fit gap-1">
-                                    <TabsTrigger value="icons" className="flex flex-col gap-1 text-xs" onClick={() => setTabValue("icons")}>
-                                        <Store className="h-4 w-4" />Icons
+                                    <TabsTrigger
+                                        value="icons"
+                                        className="flex flex-col gap-1 text-xs"
+                                        onClick={() => setTabValue("icons")}
+                                    >
+                                        <Store className="h-4 w-4" />
+                                        <span className="hidden sm:block">Icons</span>
                                     </TabsTrigger>
 
-                                    <TabsTrigger value="shapes" className="flex flex-wrap gap-1 text-xs" onClick={() => setTabValue("shapes")}><Shapes className="h-4 w-4" />Shapes</TabsTrigger>
-                                    <TabsTrigger value="images" className="flex flex-wrap gap-1 text-xs" onClick={() => setTabValue("images")}><Upload className="h-4 w-4" />Images</TabsTrigger>
+                                    <TabsTrigger
+                                        value="shapes"
+                                        className="flex flex-col gap-1 text-xs"
+                                        onClick={() => setTabValue("shapes")}
+                                    >
+                                        <Shapes className="h-4 w-4" />
+                                        <span className="hidden sm:block">Shapes</span>
+                                    </TabsTrigger>
 
-                                    <TabsTrigger value="customize" className="flex flex-wrap gap-1 text-xs" onClick={() => setTabValue("customize")}><PencilRuler className="h-4 w-4" />Customize</TabsTrigger>
+                                    <TabsTrigger
+                                        value="images"
+                                        className="flex flex-col gap-1 text-xs"
+                                        onClick={() => setTabValue("images")}
+                                    >
+                                        <Upload className="h-4 w-4" />
+                                        <span className="hidden sm:block">Images</span>
+                                    </TabsTrigger>
+
+                                    <TabsTrigger
+                                        value="customize"
+                                        className="flex flex-col gap-1 text-xs"
+                                        onClick={() => setTabValue("customize")}
+                                    >
+                                        <PencilRuler className="h-4 w-4" />
+                                        <span className="hidden sm:block">Customize</span>
+                                    </TabsTrigger>
                                 </TabsList>
 
                                 {/* All icons */}
@@ -109,7 +136,7 @@ const ObjectPanel = () => {
 
                             </Tabs>
 
-                        </CardContent>
+                        </ScrollArea>
 
                     </CollapsibleContent>
 
@@ -117,7 +144,7 @@ const ObjectPanel = () => {
 
             </Card>
 
-        </Rnd>
+        </RndComponent>
     )
 }
 
