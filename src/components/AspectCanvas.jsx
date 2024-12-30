@@ -83,14 +83,6 @@ export function AspectCanvas() {
             if (document.getElementById("root").offsetWidth <= 640) {
                 setLeftPanelOpen(false);
                 setRightPanelOpen(false);
-                if (rightPanelOpen === true) {
-                    setOpenObjectPanel(true);
-                }
-            }
-            if (document.getElementById("root").offsetWidth > 640) {
-                if (openObjectPanel === true) {
-                    setRightPanelOpen(true);
-                }
             }
             if (document.getElementById("root").offsetWidth > 640) {
                 setOpenObjectPanel(false);
