@@ -25,7 +25,7 @@ const ObjectPanel = () => {
         minWidth: 250,
         maxWidth: 300,
         minHeight: 0,
-        maxHeight: 400,
+        maxHeight: 500,
         bound: "parent"
     }
 
@@ -48,7 +48,7 @@ const ObjectPanel = () => {
                     </CollapsibleTrigger>
 
                     <CollapsibleContent>
-                        <ScrollArea className="h-[400px] xl:h-fit lg:h-fit md:h-fit">
+                        <ScrollArea className="h-[500px] xl:h-fit lg:h-fit md:h-fit">
                             <Tabs className="w-full h-fit"
                                 value={tabValue}
                                 onValueChange={(value) => setTabValue(value)} // Sync tab state with context

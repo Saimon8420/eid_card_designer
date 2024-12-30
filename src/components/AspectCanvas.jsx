@@ -134,7 +134,7 @@ export function AspectCanvas() {
     }
 
     return (
-        <Card className="w-full max-w-3xl mx-auto p-2 my-4 overflow-y-scroll scrollbar-hide">
+        <Card className="w-full max-w-3xl p-2 my-4 overflow-y-scroll scrollbar-thin scrollbar-thumb-secondary scrollbar-track-background rounded-none">
             <CardContent className="p-0 space-y-4">
                 <div className='flex w-full flex-wrap items-center justify-between mx-auto gap-2'>
 
