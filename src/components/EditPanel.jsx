@@ -217,7 +217,7 @@ export function EditPanel() {
                             {isCollapsed ? <ChevronDown className="h-4 w-4" /> : <ChevronUp className="h-4 w-4" />}
                         </Button>
                     </CollapsibleTrigger>
-                    <CollapsibleContent>
+                    <CollapsibleContent className="rnd-escape">
                         <CardContent className="p-2">
                             <Tabs defaultValue="edit" className="w-full">
                                 <TabsList className="w-full flex justify-around gap-2">
