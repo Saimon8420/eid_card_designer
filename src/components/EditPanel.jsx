@@ -211,13 +211,13 @@ export function EditPanel() {
                     </div>
                 </CardHeader>
 
-                <Collapsible open={!isCollapsed} onOpenChange={(open) => setIsCollapsed(!open)}>
+                <Collapsible open={!isCollapsed} onOpenChange={(open) => setIsCollapsed(!open)} className="rnd-escape">
                     <CollapsibleTrigger asChild>
-                        <Button variant="ghost" size="sm" className="absolute top-1 right-2 rnd-escape">
+                        <Button variant="ghost" size="sm" className="absolute top-1 right-2">
                             {isCollapsed ? <ChevronDown className="h-4 w-4" /> : <ChevronUp className="h-4 w-4" />}
                         </Button>
                     </CollapsibleTrigger>
-                    <CollapsibleContent className="rnd-escape">
+                    <CollapsibleContent>
                         <CardContent className="p-2">
                             <Tabs defaultValue="edit" className="w-full">
                                 <TabsList className="w-full flex justify-around gap-2">
