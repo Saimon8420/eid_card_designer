@@ -62,10 +62,6 @@ const TextCustomization = () => {
         }
     }
 
-    // const updatePreview = (properties) => {
-    //     setPreviewText(text);
-    // }
-
     const applyChanges = () => {
         updateActiveObject({
             text,
