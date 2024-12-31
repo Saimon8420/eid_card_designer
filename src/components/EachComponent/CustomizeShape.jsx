@@ -30,8 +30,6 @@ const CustomizeShape = () => {
         return <p className='text-sm font-semibold'>No active object found</p>;
     }
 
-    // console.log(activeObject?.type);
-
     return (
         <div className='p-1'>
 
@@ -77,7 +75,7 @@ const CustomizeShape = () => {
             <Separator className="my-2" />
 
             {/* Text Customization */}
-            {activeObjectType === 'text' && <TextCustomization />}
+            {activeObjectType === 'i-text' && <TextCustomization />}
             <Separator className="my-2" />
 
             {/* Add image into shape */}

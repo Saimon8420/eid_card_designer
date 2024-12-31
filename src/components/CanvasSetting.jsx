@@ -217,6 +217,7 @@ const CanvasSetting = () => {
 
                             <Separator className="mt-4" />
 
+                            {/* opacity */}
                             <div className='flex flex-col gap-2 rnd-escape'>
                                 <Label>
                                     Adjust Opacity:
@@ -236,18 +237,18 @@ const CanvasSetting = () => {
 
                         <Separator className="mt-4" />
 
+                        {/* canvas size customization (width/height) */}
                         <div className='flex gap-2 my-2'>
                             <div className='flex flex-col gap-2'>
                                 <Label>
                                     Width:
                                 </Label>
                                 <Input
+                                    min={300}
                                     type="number"
                                     value={canvasSettings.width}
                                     onChange={(e) => {
-                                        if (canvasSettings?.width > parseInt(e.target.value)) {
-                                            handleChange('width', parseInt(e.target.value, 10));
-                                        }
+                                        handleChange('width', parseInt(e.target.value, 10));
                                     }}
                                 />
                             </div>
@@ -257,12 +258,11 @@ const CanvasSetting = () => {
                                     Height:
                                 </Label>
                                 <Input
+                                    min={300}
                                     type="number"
                                     value={canvasSettings.height}
                                     onChange={(e) => {
-                                        if (canvasSettings?.height > parseInt(e.target.value)) {
-                                            handleChange('height', parseInt(e.target.value, 10));
-                                        }
+                                        handleChange('height', parseInt(e.target.value, 10));
                                     }}
                                 />
                             </div>
