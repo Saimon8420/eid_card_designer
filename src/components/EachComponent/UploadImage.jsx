@@ -23,7 +23,7 @@ const UploadImage = () => {
     const [format, setFormat] = useState('JPEG');
     const fileInputRef = useRef(null);
 
-    const { setActiveObject } = useContext(ActiveObjectContext);
+    const { activeObject, setActiveObject } = useContext(ActiveObjectContext);
 
     const [file, setFile] = useState(null);
     const [preview, setPreview] = useState(null);
@@ -80,6 +80,11 @@ const UploadImage = () => {
         setPreview(null)
         if (fileInputRef.current) {
             fileInputRef.current.value = ""
+        }
+        if (activeObject?.type === "image") {
+            canvas.remove(activeObject);
+            setActiveObject(null);
+            canvas.renderAll();
         }
     }
 
@@ -226,11 +231,22 @@ const UploadImage = () => {
                                         {preview && (
                                             <div className="relative">
                                                 <div className="w-fit aspect-square relative">
-                                                    <img
-                                                        src={preview}
-                                                        alt="Uploaded image"
-                                                        className="object-cover rounded-lg"
-                                                    />
+                                                    {
+                                                        file?.type === "image/svg+xml" ? <object
+                                                            data={preview}
+                                                            type="image/svg+xml"
+                                                            className="object-cover rounded-lg"
+                                                            style={{ width: '100%', height: '100%' }}
+                                                        >
+                                                            Your browser does not support SVG, no preview available for SVG.
+                                                        </object> :
+                                                            <img
+                                                                src={preview}
+                                                                alt="Uploaded image"
+                                                                className="object-cover rounded-lg"
+                                                            />
+                                                    }
+
                                                     <Separator className="my-4" />
                                                     <div className="flex flex-col items-center gap-2">
                                                         <span className="text-sm text-gray-600">{file?.name}</span>
