@@ -31,7 +31,7 @@ export function AspectCanvas() {
     const { setLeftPanelOpen, setRightPanelOpen, setOpenPanel, setCaptureOpen, setOpenSetting, openObjectPanel, setOpenObjectPanel, rightPanelOpen } = useContext(OpenContext);
     const [selectedRatio, setSelectedRatio] = useState("4:3");
 
-    const { canvasRef, canvas, setCanvas, fabricCanvasRef } = useContext(CanvasContext);
+    const { canvasRef, canvas, setCanvas, fabricCanvasRef, setCanvasHeight, setCanvasWidth } = useContext(CanvasContext);
 
     useEffect(() => {
         import('fabric').then((fabricModule) => {
@@ -53,6 +53,8 @@ export function AspectCanvas() {
 
                 canvas.setWidth(newWidth);
                 canvas.setHeight(newHeight);
+                setCanvasWidth(newWidth);
+                setCanvasHeight(newHeight);
 
                 // Adjust the background image to fit the updated canvas size
                 const bgImage = canvas.backgroundImage;
@@ -97,6 +99,8 @@ export function AspectCanvas() {
         // Cleanup listener on unmount
         return () => window.removeEventListener('resize', updateCanvasSize);
     }, [
+        setCanvasWidth,
+        setCanvasHeight,
         selectedRatio,
         canvasRef,
         canvas,

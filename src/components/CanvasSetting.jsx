@@ -14,7 +14,7 @@ import { ScrollArea } from './ui/scroll-area';
 import RndComponent from './Layouts/RndComponent';
 
 const CanvasSetting = () => {
-    const { canvas } = useContext(CanvasContext);
+    const { canvas, canvasHeight, canvasWidth } = useContext(CanvasContext);
     const { setOpenSetting } = useContext(OpenContext);
     const bgImgRef = useRef(null);
 
@@ -248,7 +248,9 @@ const CanvasSetting = () => {
                                     type="number"
                                     value={canvasSettings.width}
                                     onChange={(e) => {
-                                        handleChange('width', parseInt(e.target.value, 10));
+                                        if (canvasWidth > parseInt(e.target.value)) {
+                                            handleChange('width', parseInt(e.target.value, 10));
+                                        }
                                     }}
                                 />
                             </div>
@@ -262,7 +264,9 @@ const CanvasSetting = () => {
                                     type="number"
                                     value={canvasSettings.height}
                                     onChange={(e) => {
-                                        handleChange('height', parseInt(e.target.value, 10));
+                                        if (canvasHeight > parseInt(e.target.value)) {
+                                            handleChange('height', parseInt(e.target.value, 10));
+                                        }
                                     }}
                                 />
                             </div>
