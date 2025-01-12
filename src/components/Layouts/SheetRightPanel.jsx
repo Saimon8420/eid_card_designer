@@ -63,7 +63,7 @@ const SheetRightPanel = () => {
 
                 <Separator className="my-2" />
 
-                <div className="h-[500px] overflow-y-scroll">
+                <div className="h-[500px] overflow-y-scroll scrollbar-thin scrollbar-thumb-secondary scrollbar-track-white">
                     <div>
                         <Card className="p-2 mx-1">
                             <CollapsibleComponent text={"Canvas Setting"}>
