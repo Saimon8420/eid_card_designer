@@ -22,7 +22,7 @@ const ObjectPanel = () => {
         valueY: 20,
         width: 250,
         height: 0,
-        minWidth: 250,
+        minWidth: 280,
         maxWidth: 300,
         minHeight: 0,
         maxHeight: 500,
@@ -31,7 +31,7 @@ const ObjectPanel = () => {
 
     return (
         <RndComponent value={rndValue}>
-            <Card className="w-full shadow-lg">
+            <Card className="w-full shadow-lg px-1">
                 <CardHeader className="p-1 mr-12">
                     <div className="flex items-center justify-between">
                         <Button className="rnd-escape" variant={"ghost"} size={"sm"} onClick={() => setOpenObjectPanel(false)}><X /></Button>
@@ -48,7 +48,7 @@ const ObjectPanel = () => {
                     </CollapsibleTrigger>
 
                     <CollapsibleContent>
-                        <ScrollArea className="h-[500px] xl:h-fit lg:h-fit md:h-fit">
+                        <div className="h-[450px] xl:h-fit lg:h-fit md:h-fit overflow-y-scroll px-1">
                             <Tabs className="w-full h-fit"
                                 value={tabValue}
                                 onValueChange={(value) => setTabValue(value)} // Sync tab state with context
@@ -101,18 +101,18 @@ const ObjectPanel = () => {
 
                                 {/* All shapes */}
                                 <TabsContent value="shapes" className="mt-2">
-                                    <Card className="p-1">
+                                    <div>
                                         <CardTitle className="p-1">Shapes </CardTitle>
                                         <Separator className="my-2" />
                                         <ScrollArea className="h-[450px]">
                                             <AddShapes />
                                         </ScrollArea>
-                                    </Card>
+                                    </div>
                                 </TabsContent>
 
                                 {/* Upload images */}
                                 <TabsContent value="images" className="mt-2">
-                                    <Card className="p-1">
+                                    <div>
                                         <CardTitle className="p-1">Upload</CardTitle>
                                         <Separator className="my-2" />
                                         <ScrollArea className="h-[450px]">
@@ -120,23 +120,23 @@ const ObjectPanel = () => {
                                                 <UploadImage />
                                             </Card>
                                         </ScrollArea>
-                                    </Card>
+                                    </div>
                                 </TabsContent>
 
                                 {/* Customization */}
                                 <TabsContent value="customize" className="mt-2">
-                                    <Card className="p-1">
+                                    <div>
                                         <CardTitle className="p-1">Object customization </CardTitle>
                                         <Separator className="my-2" />
                                         <ScrollArea className="h-[450px]">
                                             <CustomizeShape />
                                         </ScrollArea>
-                                    </Card>
+                                    </div>
                                 </TabsContent>
 
                             </Tabs>
 
-                        </ScrollArea>
+                        </div>
 
                     </CollapsibleContent>
 

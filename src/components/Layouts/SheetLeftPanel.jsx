@@ -59,7 +59,7 @@ const SheetLeftPanel = () => {
 
                     <Separator className="my-2" />
 
-                    <TabsContent value="shapes" className="mt-2 h-[530px] overflow-y-scroll scrollbar-thin scrollbar-thumb-secondary scrollbar-track-white">
+                    <TabsContent value="shapes" className="mt-2 h-[450px] overflow-y-scroll scrollbar-thin scrollbar-thumb-secondary scrollbar-track-white">
                         <AddShapes />
                     </TabsContent>
 
@@ -67,7 +67,7 @@ const SheetLeftPanel = () => {
                         <AllIconsPage />
                     </TabsContent>
 
-                    <TabsContent value="image" className="mt-2 h-[530px] overflow-y-scroll px-1 scrollbar-thin scrollbar-thumb-secondary scrollbar-track-white">
+                    <TabsContent value="image" className="mt-2 h-[450px] overflow-y-scroll px-1 scrollbar-thin scrollbar-thumb-secondary scrollbar-track-white">
                         <UploadImage />
                     </TabsContent>
                 </Tabs>
