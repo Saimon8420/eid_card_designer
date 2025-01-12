@@ -1,10 +1,21 @@
 import { Button } from "@/components/ui/button";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
 import { ChevronUp, ChevronDown } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 const CollapsibleComponent = ({ children, text }) => {
-  const [isOpen, setIsOpen] = useState(true);
+  const [isOpen, setIsOpen] = useState(null);
+
+  useEffect(() => {
+    // Check if the text prop is "Canvas Setting" and set isOpen to false
+    if (text === "Canvas Setting") {
+      setIsOpen(false);
+    }
+    else {
+      setIsOpen(true)
+    }
+  }, [text])
+
   return (
     <Collapsible open={isOpen} onOpenChange={setIsOpen}>
       <CollapsibleTrigger asChild>

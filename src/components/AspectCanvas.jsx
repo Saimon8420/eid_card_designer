@@ -8,6 +8,7 @@ import { Card, CardContent } from './ui/card';
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from './ui/tooltip';
 import { Button } from './ui/button';
 import { Separator } from './ui/separator';
+import { ObjectShortcut } from './ObjectShortcut';
 
 const aspectRatios = [
     { value: "1:1", label: "Square (1:1)" },
@@ -28,10 +29,10 @@ const aspectRatios = [
 ];
 
 export function AspectCanvas() {
-    const { setLeftPanelOpen, setRightPanelOpen, setOpenPanel, setCaptureOpen, setOpenSetting, openObjectPanel, setOpenObjectPanel, rightPanelOpen } = useContext(OpenContext);
+    const { setLeftPanelOpen, setRightPanelOpen, setOpenPanel, setCaptureOpen, setOpenSetting, setOpenObjectPanel, rightPanelOpen } = useContext(OpenContext);
     const [selectedRatio, setSelectedRatio] = useState("4:3");
 
-    const { canvasRef, canvas, setCanvas, fabricCanvasRef, setCanvasHeight, setCanvasWidth } = useContext(CanvasContext);
+    const { canvasRef, canvas, setCanvas, fabricCanvasRef, setCanvasHeight, setCanvasWidth, setScreenWidth } = useContext(CanvasContext);
 
     useEffect(() => {
         import('fabric').then((fabricModule) => {
@@ -80,6 +81,8 @@ export function AspectCanvas() {
                 }
             }
 
+            setScreenWidth(document.getElementById("root").offsetWidth);
+
             // Handle responsive behavior for panels
             if (document.getElementById("root").offsetWidth <= 640) {
                 setLeftPanelOpen(false);
@@ -87,9 +90,9 @@ export function AspectCanvas() {
             }
             if (document.getElementById("root").offsetWidth > 640) {
                 setOpenObjectPanel(false);
+                setOpenSetting(false);
             }
         };
-
         // Initial setup
         updateCanvasSize();
 
@@ -98,18 +101,7 @@ export function AspectCanvas() {
 
         // Cleanup listener on unmount
         return () => window.removeEventListener('resize', updateCanvasSize);
-    }, [
-        setCanvasWidth,
-        setCanvasHeight,
-        selectedRatio,
-        canvasRef,
-        canvas,
-        openObjectPanel,
-        setLeftPanelOpen,
-        setOpenObjectPanel,
-        setRightPanelOpen,
-        rightPanelOpen
-    ]);
+    }, [setCanvasWidth, setCanvasHeight, selectedRatio, canvasRef, canvas, setLeftPanelOpen, setOpenObjectPanel, setRightPanelOpen, rightPanelOpen, setScreenWidth, setOpenSetting]);
 
     useEffect(() => {
         if (window.fabric) {
@@ -138,10 +130,10 @@ export function AspectCanvas() {
 
     return (
         <Card className="w-full max-w-3xl p-2 my-4 overflow-y-scroll scrollbar-thin scrollbar-thumb-secondary scrollbar-track-background rounded-none">
-            <CardContent className="p-0 space-y-4">
-                <div className='flex w-full flex-wrap items-center justify-between mx-auto gap-2'>
+            <CardContent className="p-0 space-y-2">
+                <div className='flex w-full flex-wrap items-center justify-between mx-auto'>
 
-                    <div className='flex gap-2'>
+                    <div className='flex gap-1'>
                         <TooltipProvider>
                             <Tooltip>
                                 <TooltipTrigger asChild>
@@ -155,19 +147,22 @@ export function AspectCanvas() {
                             </Tooltip>
                         </TooltipProvider>
 
-                        <div className="flex justify-between gap-2 items-center">
-                            <TooltipProvider>
-                                <Tooltip>
-                                    <TooltipTrigger asChild>
-                                        <Button variant="outline" size="icon" onClick={() => setOpenSetting(true)}>
-                                            <Settings className="h-4 w-4" />
-                                        </Button>
-                                    </TooltipTrigger>
-                                    <TooltipContent>
-                                        <p>Open Settings</p>
-                                    </TooltipContent>
-                                </Tooltip>
-                            </TooltipProvider>
+                        <div className="flex justify-between gap-1 items-center">
+                            <div className="block xl:hidden lg:hidden md:hidden">
+                                <TooltipProvider>
+                                    <Tooltip>
+                                        <TooltipTrigger asChild>
+                                            <Button variant="outline" size="icon" onClick={() => setOpenSetting(true)}>
+                                                <Settings className="h-4 w-4" />
+                                            </Button>
+                                        </TooltipTrigger>
+                                        <TooltipContent>
+                                            <p>Open Settings</p>
+                                        </TooltipContent>
+                                    </Tooltip>
+                                </TooltipProvider>
+                            </div>
+
                             <TooltipProvider>
                                 <Tooltip>
                                     <TooltipTrigger asChild>
@@ -180,6 +175,7 @@ export function AspectCanvas() {
                                     </TooltipContent>
                                 </Tooltip>
                             </TooltipProvider>
+
                             <TooltipProvider>
                                 <Tooltip>
                                     <TooltipTrigger asChild>
@@ -201,12 +197,12 @@ export function AspectCanvas() {
                                 <TooltipTrigger asChild>
                                     <div className="w-full">
                                         <Select onValueChange={handleRatioChange} value={selectedRatio}>
-                                            <SelectTrigger className="w-full">
+                                            <SelectTrigger className="w-full text-xs font-bold">
                                                 <SelectValue placeholder="Select aspect ratio" />
                                             </SelectTrigger>
                                             <SelectContent>
                                                 {aspectRatios.map((ratio) => (
-                                                    <SelectItem key={ratio.value} value={ratio.value}>
+                                                    <SelectItem key={ratio.value} value={ratio.value} className="text-xs font-bold">
                                                         {ratio.label}
                                                     </SelectItem>
                                                 ))}
@@ -221,6 +217,10 @@ export function AspectCanvas() {
                         </TooltipProvider>
                     </div>
 
+                </div>
+
+                <div>
+                    <ObjectShortcut value={"default"} />
                 </div>
 
                 <Separator />

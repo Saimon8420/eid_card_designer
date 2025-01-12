@@ -114,11 +114,11 @@ const AllIconsPage = () => {
                 onChange={handleSearch}
                 className="border p-2 mb-0 w-full"
             />
-            <Card className="flex items-center justify-center py-1">
+            <Card className="flex items-center justify-center rounded-none p-1">
                 <Grid
                     columnCount={4}
                     columnWidth={50}
-                    height={380}
+                    height={330}
                     rowCount={Math.ceil(filtered.length / 4)}
                     rowHeight={70}
                     width={240}

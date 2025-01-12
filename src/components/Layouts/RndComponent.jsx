@@ -10,7 +10,7 @@ const RndComponent = ({ children, value }) => {
                 x: valueX,
                 y: valueY,
                 width: width,
-                height: 'auto',
+                height: height,
             }}
             minWidth={minWidth}
             maxWidth={maxWidth}

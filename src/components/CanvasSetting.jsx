@@ -14,7 +14,7 @@ import { ScrollArea } from './ui/scroll-area';
 import RndComponent from './Layouts/RndComponent';
 
 const CanvasSetting = () => {
-    const { canvas, canvasHeight, canvasWidth } = useContext(CanvasContext);
+    const { canvas, canvasHeight, canvasWidth, screenWidth } = useContext(CanvasContext);
     const { setOpenSetting } = useContext(OpenContext);
     const bgImgRef = useRef(null);
 
@@ -168,16 +168,17 @@ const CanvasSetting = () => {
         maxHeight: 400,
         bound: "parent"
     }
-
-    return (
-        <RndComponent value={rndValue}>
-            <Card className="px-2 py-2">
-                <CardTitle className="flex items-center flex-wrap justify-between gap-1">Canvas Setting <Button className="rnd-escape" variant="secondary" onClick={() => setOpenSetting(false)}><X /></Button> </CardTitle>
-                <Separator className="mt-4" />
+    const content = () => {
+        return (
+            <Card className="xl:p-0 lg:p-0 md:p-0 p-2">
+                <CardTitle className="flex items-center flex-wrap justify-between gap-1 xl:hidden lg:hidden md:hidden">Canvas Setting <Button className="rnd-escape" variant="secondary" onClick={() => setOpenSetting(false)}><X /></Button> </CardTitle>
+                <Separator className="mt-4 block xl:hidden lg:hidden md:hidden" />
                 <ScrollArea className="h-[400px] xl:h-fit lg:h-fit md:h-fit">
                     <div className='rnd-escape'>
 
                         <ColorComponent />
+
+                        <Separator className="mt-2" />
 
                         <div className='flex flex-col my-2 gap-2 rnd-escape'>
                             <div>
@@ -215,12 +216,10 @@ const CanvasSetting = () => {
                                 </div>
                             </div>
 
-                            <Separator className="mt-4" />
-
                             {/* opacity */}
-                            <div className='flex flex-col gap-2 rnd-escape'>
+                            <div className='flex flex-col gap-2 rnd-escape mt-2'>
                                 <Label>
-                                    Adjust Opacity:
+                                    Background Opacity:
                                 </Label>
                                 <Slider
                                     defaultValue={[1.0]} // Default value, you can set it to 0.0 or another value
@@ -274,8 +273,18 @@ const CanvasSetting = () => {
                     </div>
                 </ScrollArea>
             </Card>
+        )
+    }
+
+    return screenWidth <= 768 ? (
+        <RndComponent value={rndValue}>
+            {content()}
         </RndComponent>
-    )
+    ) : (
+        <div>
+            {content()}
+        </div>
+    );
 }
 
 export default CanvasSetting

@@ -3,7 +3,7 @@ import ColorContext from './ColorContext'
 
 const ColorContextProvider = ({ children }) => {
     const [backgroundType, setBackgroundType] = useState("color"); // 'color' or 'gradient'
-    const [solidColor, setSolidColor] = useState("#ffffff");
+    const [solidColor, setSolidColor] = useState("#FFA500");
     const [gradientColors, setGradientColors] = useState({
         color1: "#ffffff",
         color2: "#e26286",
