@@ -33,12 +33,14 @@ const Canvas = () => {
       }
     };
 
-    // Attach the event listener
+    // Attach the event listeners for both mouse and touch events
     canvas.on("mouse:down", handleMouseDown);
+    canvas.on("touch:start", handleMouseDown);
 
-    // Cleanup function to remove the event listener
+    // Cleanup function to remove the event listeners
     return () => {
-      canvas.off("mouse:down", handleMouseDown); // Remove the listener on unmount
+      canvas.off("mouse:down", handleMouseDown); // Remove the mouse listener on unmount
+      canvas.off("touch:start", handleMouseDown); // Remove the touch listener on unmount
     };
   }, [canvas]); // Re-run only when canvas changes
 

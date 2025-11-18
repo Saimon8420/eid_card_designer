@@ -73,6 +73,18 @@ export function AspectCanvas() {
     return width / height;
   };
 
+  // Handle initial responsive behavior only once when component mounts
+  useEffect(() => {
+    if (document.getElementById("root").offsetWidth <= 640) {
+      setLeftPanelOpen(false);
+      setRightPanelOpen(false);
+    } else {
+      setOpenObjectPanel(false);
+      setOpenSetting(false);
+    }
+    setScreenWidth(document.getElementById("root").offsetWidth);
+  }, []); // Only run on mount
+
   useEffect(() => {
     const updateCanvasSize = () => {
       if (canvasRef.current && canvas) {
@@ -111,11 +123,6 @@ export function AspectCanvas() {
 
       setScreenWidth(document.getElementById("root").offsetWidth);
 
-      // Handle responsive behavior for panels
-      if (document.getElementById("root").offsetWidth <= 640) {
-        setLeftPanelOpen(false);
-        setRightPanelOpen(false);
-      }
       if (document.getElementById("root").offsetWidth > 640) {
         setOpenObjectPanel(false);
         setOpenSetting(false);
