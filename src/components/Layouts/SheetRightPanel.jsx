@@ -28,6 +28,7 @@ const SheetRightPanel = () => {
   useEffect(() => {
     if (activeObject) {
       setOpen(true);
+      setRightPanelOpen(true);
     }
   }, [activeObject]);
 
