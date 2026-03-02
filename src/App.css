@@ -1,4 +1,35 @@
-.fabric-canvas-container {
-    box-shadow: 4px 4px 10px rgba(0, 0, 0, 0.2);
-    border-radius: 0px;
+/* Fabric.js wraps <canvas> in .canvas-container - force it to fill workspace */
+.canvas-container {
+  width: 100% !important;
+  height: 100% !important;
+}
+
+.upper-canvas,
+.lower-canvas {
+  width: 100% !important;
+  height: 100% !important;
+}
+
+/* Dark scrollbar theming */
+.dark ::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.dark ::-webkit-scrollbar-track {
+  background: hsl(220 14% 12%);
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  background: hsl(220 14% 25%);
+  border-radius: 3px;
+}
+
+.dark ::-webkit-scrollbar-thumb:hover {
+  background: hsl(220 14% 35%);
+}
+
+/* Transition base */
+.transition-sidebar {
+  transition: width 200ms ease-out, transform 200ms ease-out, opacity 200ms ease-out;
 }

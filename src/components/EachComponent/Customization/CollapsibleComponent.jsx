@@ -1,36 +1,42 @@
+import React, { useState } from "react";
 import { Button } from "@/components/ui/button";
-import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
+import {
+  Collapsible,
+  CollapsibleContent,
+  CollapsibleTrigger,
+} from "@/components/ui/collapsible";
 import { ChevronUp, ChevronDown } from "lucide-react";
-import { useEffect, useState } from "react";
 
-const CollapsibleComponent = ({ children, text }) => {
-  const [isOpen, setIsOpen] = useState(null);
-
-  useEffect(() => {
-    // Check if the text prop is "Canvas Setting" and set isOpen to false
-    if (text === "Canvas Setting") {
-      setIsOpen(false);
-    }
-    else {
-      setIsOpen(true)
-    }
-  }, [text])
+const CollapsibleComponent = React.memo(({ children, text, defaultOpen }) => {
+  const [isOpen, setIsOpen] = useState(
+    defaultOpen !== undefined ? defaultOpen : text !== "Canvas Setting"
+  );
 
   return (
     <Collapsible open={isOpen} onOpenChange={setIsOpen}>
       <CollapsibleTrigger asChild>
-        <div className={`flex items-center justify-between cursor-pointer ${!isOpen ? "my-2" : ""}`}>
-          <h2 className='font-bold'>{text}</h2>
-          <Button variant={"outline"}>
-            {isOpen ? <ChevronUp className="h-4 w-4" /> : <ChevronDown className="h-4 w-4" />}
+        <div
+          className={`flex items-center justify-between cursor-pointer py-2 ${
+            !isOpen ? "my-1" : ""
+          }`}
+        >
+          <h2 className="text-xs font-medium text-muted-foreground">
+            {text}
+          </h2>
+          <Button variant="ghost" size="icon" className="h-6 w-6">
+            {isOpen ? (
+              <ChevronUp className="h-3.5 w-3.5" />
+            ) : (
+              <ChevronDown className="h-3.5 w-3.5" />
+            )}
           </Button>
         </div>
       </CollapsibleTrigger>
-      <CollapsibleContent>
-        {children}
-      </CollapsibleContent>
+      <CollapsibleContent>{children}</CollapsibleContent>
     </Collapsible>
-  )
-}
+  );
+});
 
-export default CollapsibleComponent
+CollapsibleComponent.displayName = 'CollapsibleComponent';
+
+export default CollapsibleComponent;

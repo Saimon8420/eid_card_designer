@@ -1,36 +1,24 @@
-import { useState } from "react";
+import { useState, useMemo } from "react";
 import OpenContext from "./OpenContext";
 
-const IconContextProvider = ({ children }) => {
-  const [openSetting, setOpenSetting] = useState(false);
-  const [openObjectPanel, setOpenObjectPanel] = useState(false);
-  const [tabValue, setTabValue] = useState("icons");
-  const [captureOpen, setCaptureOpen] = useState(false);
-  const [rightPanelOpen, setRightPanelOpen] = useState(true);
-  const [leftPanelOpen, setLeftPanelOpen] = useState(true);
-  const [openPanel, setOpenPanel] = useState(false);
+const OpenContextProvider = ({ children }) => {
+  const [leftSidebarTab, setLeftSidebarTab] = useState("shapes");
+  const [sidebarVisible, setSidebarVisible] = useState(true);
+  const [rightPanelVisible, setRightPanelVisible] = useState(true);
+  const [activeModal, setActiveModal] = useState(null);
+
+  const value = useMemo(() => ({
+    leftSidebarTab, setLeftSidebarTab,
+    sidebarVisible, setSidebarVisible,
+    rightPanelVisible, setRightPanelVisible,
+    activeModal, setActiveModal,
+  }), [leftSidebarTab, sidebarVisible, rightPanelVisible, activeModal]);
+
   return (
-    <OpenContext.Provider
-      value={{
-        openSetting,
-        setOpenSetting,
-        openObjectPanel,
-        setOpenObjectPanel,
-        tabValue,
-        setTabValue,
-        captureOpen,
-        setCaptureOpen,
-        rightPanelOpen,
-        setRightPanelOpen,
-        leftPanelOpen,
-        setLeftPanelOpen,
-        openPanel,
-        setOpenPanel,
-      }}
-    >
+    <OpenContext.Provider value={value}>
       {children}
     </OpenContext.Provider>
   );
 };
 
-export default IconContextProvider;
+export default OpenContextProvider;

@@ -1,12 +1,10 @@
+import React, { useContext, useEffect, useState, useCallback } from 'react'
 import ActiveObjectContext from '@/components/Context/activeObject/ObjectContext';
 import CanvasContext from '@/components/Context/canvasContext/CanvasContext';
-import { Card } from '@/components/ui/card';
 import { Label } from '@/components/ui/label';
 import { Slider } from '@/components/ui/slider';
-import { useContext, useEffect, useState } from 'react'
-import CollapsibleComponent from './CollapsibleComponent';
 
-const SkewCustomization = () => {
+const SkewCustomization = React.memo(() => {
     const { canvas } = useContext(CanvasContext);
     const { activeObject } = useContext(ActiveObjectContext);
     const [skewX, setSkewX] = useState(0);
@@ -14,72 +12,55 @@ const SkewCustomization = () => {
 
     useEffect(() => {
         if (activeObject) {
-            setSkewX(activeObject?.skewX);
-            setSkewY(activeObject?.skewY);
+            setSkewX(activeObject?.skewX || 0);
+            setSkewY(activeObject?.skewY || 0);
         }
     }, [activeObject])
 
-    // Update skewX directly
-    const handleSkewXChange = (value) => {
+    const handleSkewXChange = useCallback((value) => {
         setSkewX(value[0]);
         if (activeObject && canvas) {
             activeObject.set({ skewX: value[0] });
-            canvas.discardActiveObject();
-            canvas.setActiveObject(activeObject);
+            activeObject.setCoords();
             canvas.renderAll();
         }
-    };
+    }, [activeObject, canvas]);
 
-    // Update skewY directly
-    const handleSkewYChange = (value) => {
+    const handleSkewYChange = useCallback((value) => {
         setSkewY(value[0]);
         if (activeObject && canvas) {
             activeObject.set({ skewY: value[0] });
-            canvas.discardActiveObject();
-            canvas.setActiveObject(activeObject);
+            activeObject.setCoords();
             canvas.renderAll();
         }
-    };
-
-    const content = () => {
-        return (
-            <div>
-                <div className="w-full">
-                    <Label className="mb-2">X: {skewX}°</Label>
-                    <Slider
-                        min={-90}
-                        max={90}
-                        step={1}
-                        value={[skewX]}
-                        onValueChange={(value) => {
-                            handleSkewXChange(value)
-                        }}
-                    />
-                </div>
-
-                <div className="w-full">
-                    <Label className="mb-2">Y: {skewY}°</Label>
-                    <Slider
-                        min={-90}
-                        max={90}
-                        step={1}
-                        value={[skewY]}
-                        onValueChange={(value) => {
-                            handleSkewYChange(value)
-                        }}
-                    />
-                </div>
-            </div>
-        )
-    }
+    }, [activeObject, canvas]);
 
     return (
-        <Card className="p-2">
-            <CollapsibleComponent text={"Skew Control"}>
-                {content()}
-            </CollapsibleComponent>
-        </Card>
+        <div>
+            <div className="w-full">
+                <Label className="mb-2">X: {skewX}°</Label>
+                <Slider
+                    min={-90}
+                    max={90}
+                    step={1}
+                    value={[skewX]}
+                    onValueChange={handleSkewXChange}
+                />
+            </div>
+            <div className="w-full">
+                <Label className="mb-2">Y: {skewY}°</Label>
+                <Slider
+                    min={-90}
+                    max={90}
+                    step={1}
+                    value={[skewY]}
+                    onValueChange={handleSkewYChange}
+                />
+            </div>
+        </div>
     )
-}
+});
+
+SkewCustomization.displayName = 'SkewCustomization';
 
 export default SkewCustomization

@@ -4,7 +4,6 @@ import { Button } from '@/components/ui/button';
 import { useToast } from '@/hooks/use-toast';
 import { useContext, useEffect, useState } from 'react';
 import { Lock, Unlock } from "lucide-react";
-import { Card } from '@/components/ui/card';
 
 const LockObject = () => {
     const { canvas } = useContext(CanvasContext);
@@ -50,18 +49,16 @@ const LockObject = () => {
     }
 
     return (
-        <Card className="p-2">
-            <h2 className='font-bold'>{!isLocked ? "Lock" : "Unlock"} Object</h2>
-            <Button
-                onClick={toggleLock}
-                variant="outline"
-                size="icon"
-                disabled={!activeObject}
-                title={isLocked ? "Unlock object" : "Lock object"}
-            >
-                {isLocked ? <Unlock className="h-4 w-4" /> : <Lock className="h-4 w-4" />}
-            </Button>
-        </Card>
+        <Button
+            onClick={toggleLock}
+            variant="ghost"
+            size="icon"
+            className="h-7 w-7"
+            disabled={!activeObject}
+            title={isLocked ? "Unlock object" : "Lock object"}
+        >
+            {isLocked ? <Unlock className="h-4 w-4" /> : <Lock className="h-4 w-4" />}
+        </Button>
     )
 }
 

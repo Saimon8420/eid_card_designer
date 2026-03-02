@@ -1,211 +1,109 @@
-import { useCallback, useContext } from 'react'
-import CanvasContext from './Context/canvasContext/CanvasContext';
-import ActiveObjectContext from './Context/activeObject/ObjectContext';
-import { fabric } from 'fabric';
-import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from './ui/tooltip';
-import { Button } from './ui/button';
-import { BringToFront, CopyPlus, GroupIcon, SquareX, Trash2, UngroupIcon } from 'lucide-react';
+import React, { useCallback, useContext } from "react";
+import CanvasContext from "./Context/canvasContext/CanvasContext";
+import ActiveObjectContext from "./Context/activeObject/ObjectContext";
+import {
+  removeActiveObjects,
+  duplicateActiveObject,
+  groupSelectedObjects,
+  ungroupSelectedObjects,
+} from "@/lib/canvas-utils";
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
+} from "./ui/tooltip";
+import { Button } from "./ui/button";
+import {
+  BringToFront,
+  CopyPlus,
+  GroupIcon,
+  SquareX,
+  Trash2,
+  UngroupIcon,
+} from "lucide-react";
 
-export const ObjectShortcut = ({ value }) => {
+export const ObjectShortcut = React.memo(({ value }) => {
   const { canvas } = useContext(CanvasContext);
   const { setActiveObject, activeObject } = useContext(ActiveObjectContext);
 
-  const groupSelectedObjects = () => {
-    const activeObjects = canvas.getActiveObjects(); // Get selected objects
-    if (activeObjects.length > 1) {
-
-      canvas.discardActiveObject();
-
-      const group = new fabric.Group(activeObjects, {
-        left: canvas?.width / 2,
-        top: canvas?.height / 2,
-        originX: "center",
-        originY: "center",
-        selectable: true,      // Allow group selection
-        subTargetCheck: true,  // Allow individual object selection
-        hasControls: true,     // Enable resizing/movement of the group
-      })
-      canvas.remove(...activeObjects);
-      canvas.add(group);
-      canvas.setActiveObject(group);
-      setActiveObject(group);
-      canvas.renderAll();
-    } else {
-      console.log("Select at least two objects")
-    }
-  };
-
-  const ungroupSelectedObjects = () => {
-    const activeObject = canvas.getActiveObject();
-    if (activeObject && activeObject.type === "group") {
-      // Get the group
-      const group = activeObject;
-      canvas.discardActiveObject();
-      // Remove the group from the canvas
-      canvas.remove(group);
-      setActiveObject(null);
-
-      // Iterate through each object in the group
-      group._objects.forEach((object) => {
-        // Calculate the absolute position based on the group's transformation
-        const objLeft = object.left * group.scaleX + group.left;
-        const objTop = object.top * group.scaleY + group.top;
-
-        // Reset transformations and positions
-        object.set({
-          left: objLeft,
-          top: objTop,
-          scaleX: object.scaleX * group.scaleX, // Adjust scale based on group
-          scaleY: object.scaleY * group.scaleY, // Adjust scale based on group
-          angle: object.angle + group.angle,    // Adjust rotation
-          hasControls: true,                    // Allow resizing
-          selectable: true,                     // Make selectable
-          group: null,                          // Remove group reference
-          originX: "center",
-          originY: "center",
-        });
-
-        // Update coordinates
-        object.setCoords();
-
-        // Add the object back to the canvas
-        canvas.add(object);
-      });
-
-      // Clear the selection
-      canvas.discardActiveObject();
-
-      // Render the canvas to reflect changes
-      canvas.renderAll();
-    }
-  };
-
-  // Bring Selected Object to Front
-  const bringToFront = () => {
-    if (activeObject) {
-      activeObject.bringToFront();
-      canvas.renderAll();
-    }
-  };
-
-  // Remove Selected Element
-  const removeSelected = useCallback(() => {
-    const activeObject = canvas?.getActiveObject();
-
-    const allObjects = canvas?.getObjects();
-
-    const textObjects = allObjects.filter((obj) => obj.type === 'textbox' || obj.type === 'text' ||
-      obj.type === 'i-text');
-
-    if (activeObject) {
-      canvas.remove(activeObject);
-      setActiveObject(null);
-    }
-    if (activeObject && textObjects?.length === 1) {
-      canvas.remove(activeObject);
-      setActiveObject(null);
-    }
-    if (activeObject.length > 1) {
-      canvas.remove(...activeObject);
-      setActiveObject(null);
-    }
+  const handleGroup = useCallback(() => {
+    groupSelectedObjects(canvas, setActiveObject);
   }, [canvas, setActiveObject]);
 
-  // duplicating current objects
-  const duplicating = () => {
-    // Clone the active object to create a true deep copy
-    activeObject.clone((clonedObject) => {
-      // Add the cloned object to the canvas
-      clonedObject.set("left", clonedObject?.left + 30)
-      canvas.add(clonedObject);
+  const handleUngroup = useCallback(() => {
+    ungroupSelectedObjects(canvas, setActiveObject);
+  }, [canvas, setActiveObject]);
+
+  const bringToFront = useCallback(() => {
+    if (activeObject && canvas) {
+      activeObject.bringToFront();
+      const artboard = canvas.getObjects().find((o) => o.name === "__artboard");
+      if (artboard) canvas.sendToBack(artboard);
+      const bgImg = canvas.getObjects().find((o) => o.name === "__artboard_bg");
+      if (bgImg) {
+        const artboardIndex = canvas.getObjects().indexOf(artboard);
+        bgImg.moveTo(artboardIndex + 1);
+      }
       canvas.renderAll();
-    });
-  }
+    }
+  }, [activeObject, canvas]);
 
-  // for clear canvas
-  const clearCanvas = () => {
-    canvas.clear();
-    canvas.renderAll();
+  const handleRemove = useCallback(() => {
+    removeActiveObjects(canvas, setActiveObject);
+  }, [canvas, setActiveObject]);
+
+  const handleDuplicate = useCallback(() => {
+    duplicateActiveObject(canvas, setActiveObject, 30, 0);
+  }, [canvas, setActiveObject]);
+
+  const clearCanvas = useCallback(() => {
+    if (!canvas) return;
+    const toRemove = canvas.getObjects().filter(
+      (o) => !o.name || !o.name.startsWith("__artboard")
+    );
+    toRemove.forEach((o) => canvas.remove(o));
+    canvas.discardActiveObject();
     setActiveObject(null);
-  }
+    canvas.renderAll();
+  }, [canvas, setActiveObject]);
+
+  const isHeader = value === "header";
 
   return (
-    <div>
-      <TooltipProvider>
-        <div className={`grid grid-cols-3 gap-2 ${value === "default" ? "xl:grid-cols-6 lg:grid-cols-6 md:grid-cols-6" : "xl:grid-cols-3 lg:grid-cols-3 md:grid-cols-3"}`}>
-          <ActionButton
-            icon={<GroupIcon className="h-4 w-4" />}
-            label="Group"
-            onClick={groupSelectedObjects}
-            tooltipContent={
-              <div className="text-sm">
-                <p className="font-semibold mb-1">Group selected objects</p>
-                <p>To select multiple objects:</p>
-                <ol className="list-decimal list-inside mt-1">
-                  <li>Hold down the Shift key</li>
-                  <li>Click and drag with the left mouse button to select objects</li>
-                  <li>Release the Shift key and mouse button</li>
-                </ol>
-                <p className="mt-1">Then click this button to group the selected objects.</p>
-              </div>
-            }
-          />
-
-          <ActionButton
-            icon={<UngroupIcon className="h-4 w-4" />}
-            label="Ungroup"
-            onClick={ungroupSelectedObjects}
-            tooltipContent="Ungroup selected objects"
-          />
-
-          <ActionButton
-            icon={<CopyPlus className="h-4 w-4" />}
-            label="Duplicate"
-            onClick={duplicating}
-            tooltipContent="Duplicate selected objects"
-          />
-
-          <ActionButton
-            icon={<BringToFront className="h-4 w-4" />}
-            label="To Front"
-            onClick={bringToFront}
-            tooltipContent="Bring selected objects to front"
-          />
-
-          <ActionButton
-            icon={<Trash2 className="h-4 w-4" />}
-            label="Remove"
-            onClick={removeSelected}
-            tooltipContent="Remove selected objects"
-          />
-
-          <ActionButton
-            icon={<SquareX className="h-4 w-4" />}
-            label="Clear"
-            onClick={clearCanvas}
-            tooltipContent="Clear entire canvas"
-          />
-        </div>
-      </TooltipProvider>
+    <div className={`flex items-center ${isHeader ? "gap-0.5" : "gap-2"}`}>
+      {[
+        { icon: GroupIcon, label: "Group", onClick: handleGroup, tip: "Group selected objects" },
+        { icon: UngroupIcon, label: "Ungroup", onClick: handleUngroup, tip: "Ungroup selected objects" },
+        { icon: CopyPlus, label: "Duplicate", onClick: handleDuplicate, tip: "Duplicate selected objects" },
+        { icon: BringToFront, label: "Front", onClick: bringToFront, tip: "Bring to front" },
+        { icon: Trash2, label: "Remove", onClick: handleRemove, tip: "Remove selected" },
+        { icon: SquareX, label: "Clear", onClick: clearCanvas, tip: "Clear canvas" },
+      ].map(({ icon: Icon, label, onClick, tip }) => (
+        <Tooltip key={label}>
+          <TooltipTrigger asChild>
+            {isHeader ? (
+              <Button
+                variant="ghost"
+                size="icon"
+                className="h-7 w-7"
+                onClick={onClick}
+              >
+                <Icon className="h-3.5 w-3.5" />
+              </Button>
+            ) : (
+              <Button variant="outline" size="sm" className="gap-1" onClick={onClick}>
+                <Icon className="h-3.5 w-3.5" />
+                <span className="text-[10px] font-bold">{label}</span>
+              </Button>
+            )}
+          </TooltipTrigger>
+          <TooltipContent side="bottom">
+            <p>{tip}</p>
+          </TooltipContent>
+        </Tooltip>
+      ))}
     </div>
-  )
-}
+  );
+});
 
-
-function ActionButton({ icon, label, onClick, tooltipContent }) {
-  return (
-    <Tooltip>
-      <TooltipTrigger asChild>
-        <Button variant="outline" size="md" className="w-full" onClick={onClick}>
-          <div className="flex items-center gap-1 p-1">
-            {icon}
-            <span className="text-[10px] font-bold">{label}</span>
-          </div>
-        </Button>
-      </TooltipTrigger>
-      <TooltipContent side="bottom" align="center" className="max-w-xs">
-        <p>{tooltipContent}</p>
-      </TooltipContent>
-    </Tooltip>
-  )
-}
+ObjectShortcut.displayName = 'ObjectShortcut';

@@ -1,0 +1,17 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npx shadcn@latest:*)",
+      "Bash(npx vite:*)",
+      "Bash(npm uninstall:*)",
+      "Bash(rm:*)",
+      "Bash(npx magicui@latest:*)",
+      "Bash(npm ls:*)",
+      "Bash(npm run:*)",
+      "Bash(python:*)",
+      "mcp__ide__getDiagnostics",
+      "mcp__claude_ai_Excalidraw__read_me",
+      "mcp__claude_ai_Excalidraw__create_view"
+    ]
+  }
+}

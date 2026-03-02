@@ -2,6 +2,7 @@ import { useContext, useRef, useState } from 'react'
 import CanvasContext from '../Context/canvasContext/CanvasContext'
 import { Button } from '@/components/ui/button'
 import { fabric } from 'fabric'
+import { getArtboardCenter } from '@/lib/canvas-utils'
 import { ImageIcon, Trash2 } from 'lucide-react'
 import { Label } from '@/components/ui/label'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
@@ -105,16 +106,18 @@ const UploadImage = () => {
 
     const addImageToCanvas = (file) => {
         const blobUrl = URL.createObjectURL(file)
+        const center = getArtboardCenter(canvas)
         fabric.Image.fromURL(blobUrl, (img) => {
             img.set({
-                left: canvas.width / 4,
-                top: canvas.height / 4,
+                left: center.left,
+                top: center.top,
+                originX: "center",
+                originY: "center",
                 scaleX: 0.5,
                 scaleY: 0.5,
             })
             canvas.add(img)
             canvas.setActiveObject(img);
-            // Update the active object state
             setActiveObject(img);
             canvas.renderAll();
             URL.revokeObjectURL(blobUrl);
@@ -122,17 +125,12 @@ const UploadImage = () => {
     }
 
     return (
-        <Card className="w-full mx-auto">
-            <CardHeader className="px-4 py-3">
-                <CardTitle>Image Upload & Editing</CardTitle>
-                <CardDescription>Upload, resize, and apply effects to your images</CardDescription>
-            </CardHeader>
-            <CardContent className="p-2">
-                <Tabs defaultValue="upload">
-                    <TabsList className="grid w-full grid-cols-2">
-                        <TabsTrigger value="upload">Upload</TabsTrigger>
-                        <TabsTrigger value="effects">Effects</TabsTrigger>
-                    </TabsList>
+        <div className="w-full space-y-3">
+            <Tabs defaultValue="upload">
+                <TabsList className="grid w-full grid-cols-2 h-8">
+                    <TabsTrigger value="upload" className="text-xs">Upload</TabsTrigger>
+                    <TabsTrigger value="effects" className="text-xs">Effects</TabsTrigger>
+                </TabsList>
 
                     {/* Uploads */}
                     <TabsContent value="upload">
@@ -205,71 +203,64 @@ const UploadImage = () => {
                             {/* upload image */}
                             {
                                 !preview &&
-                                <div className="max-w-md mx-auto p-4">
-                                    <Card>
-                                        <CardContent className="p-6 space-y-4">
-                                            <div
-                                                {...getRootProps()}
-                                                className={`border-2 border-dashed rounded-lg p-8 text-center cursor-pointer transition-colors duration-300 ${isDragActive ? 'border-primary bg-primary/10' : 'border-gray-300 hover:border-primary'} ${preview ? 'hidden' : ''}`}
-                                                ref={fileInputRef}
-                                            >
-                                                <input {...getInputProps()} />
-                                                <div className="flex flex-col items-center justify-center space-y-4">
-                                                    <ImageIcon
-                                                        className={`h-12 w-12 ${isDragActive ? 'text-primary' : 'text-gray-400'}`}
-                                                    />
-                                                    <p className="text-sm text-gray-600">
-                                                        {isDragActive
-                                                            ? 'Drop file here'
-                                                            : 'Drag \'n\' drop an image, or click to select a file'
-                                                        }
-                                                    </p>
-                                                    <p className="text-xs text-gray-500">
-                                                        (Max 5MB, image files only)
-                                                    </p>
-                                                </div>
-                                            </div>
-                                        </CardContent>
-                                    </Card>
+                                <div className="mx-auto">
+                                    <div
+                                        {...getRootProps()}
+                                        className={`border-2 border-dashed rounded-lg p-6 text-center cursor-pointer transition-colors duration-200 ${isDragActive ? 'border-primary bg-primary/10' : 'border-border hover:border-primary'} ${preview ? 'hidden' : ''}`}
+                                        ref={fileInputRef}
+                                    >
+                                        <input {...getInputProps()} />
+                                        <div className="flex flex-col items-center justify-center space-y-3">
+                                            <ImageIcon
+                                                className={`h-10 w-10 ${isDragActive ? 'text-primary' : 'text-muted-foreground'}`}
+                                            />
+                                            <p className="text-sm text-muted-foreground">
+                                                {isDragActive
+                                                    ? 'Drop file here'
+                                                    : 'Drag \'n\' drop an image, or click to select'
+                                                }
+                                            </p>
+                                            <p className="text-xs text-muted-foreground/70">
+                                                (Max 5MB, image files only)
+                                            </p>
+                                        </div>
+                                    </div>
                                 </div>
                             }
 
-                            {/* preview image  */}
                             {preview && (
-                                <Card className="overflow-y-scroll rounded-none">
-                                    <CardContent className="mt-2 mb-2">
-                                        <div className="w-fit aspect-square relative h-[100%]">
-                                            {
-                                                file?.type === "image/svg+xml" ? <object
-                                                    data={preview}
-                                                    type="image/svg+xml"
-                                                    className="object-cover rounded-lg"
-                                                    style={{ width: '100%', height: '100%' }}
-                                                >
-                                                    Your browser does not support SVG, no preview available for SVG.
-                                                </object> :
-                                                    <img
-                                                        src={preview}
-                                                        alt="Uploaded image"
-                                                        className="object-cover rounded-lg overflow-hidden"
-                                                    />
-                                            }
+                                <div className="rounded-lg overflow-hidden">
+                                    <div className="w-full relative">
+                                        {
+                                            file?.type === "image/svg+xml" ? <object
+                                                data={preview}
+                                                type="image/svg+xml"
+                                                className="object-cover rounded-lg"
+                                                style={{ width: '100%', height: '100%' }}
+                                            >
+                                                No SVG preview available.
+                                            </object> :
+                                                <img
+                                                    src={preview}
+                                                    alt="Uploaded image"
+                                                    className="object-cover rounded-lg overflow-hidden w-full"
+                                                />
+                                        }
 
-                                            <Separator className="my-4" />
-                                            <div className="grid grid-cols-1 gap-2 items-center pb-4">
-                                                <p className="text-sm text-gray-600 truncate">{file?.name}</p>
-                                                <Button
-                                                    variant="destructive"
-                                                    size="sm"
-                                                    onClick={removeFile}
-                                                >
-                                                    <Trash2 className="mr-2 h-4 w-4" />
-                                                    Remove
-                                                </Button>
-                                            </div>
+                                        <Separator className="my-3" />
+                                        <div className="flex items-center gap-2">
+                                            <p className="text-xs text-muted-foreground truncate flex-1">{file?.name}</p>
+                                            <Button
+                                                variant="destructive"
+                                                size="sm"
+                                                onClick={removeFile}
+                                            >
+                                                <Trash2 className="mr-1 h-3.5 w-3.5" />
+                                                Remove
+                                            </Button>
                                         </div>
-                                    </CardContent>
-                                </Card>
+                                    </div>
+                                </div>
                             )}
                         </div>
                     </TabsContent>
@@ -279,8 +270,7 @@ const UploadImage = () => {
                         <ImageCustomization />
                     </TabsContent>
                 </Tabs>
-            </CardContent>
-        </Card>
+        </div>
     )
 }
 export default UploadImage

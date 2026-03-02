@@ -1,69 +1,71 @@
-import RoundedShape from '../EachComponent/RoundedShapes/RoundedShape'
-import PlainShapes from '../EachComponent/Shapes/PlainShapes'
-import { Card } from '../ui/card'
-import { Separator } from '../ui/separator'
-import CustomShape from '../EachComponent/CustomShape/CustomShape'
-import { useContext } from 'react'
-import CanvasContext from '../Context/canvasContext/CanvasContext'
-import ActiveObjectContext from '../Context/activeObject/ObjectContext'
-import { fabric } from 'fabric'
-import { Button } from '../ui/button'
+import RoundedShape from "../EachComponent/RoundedShapes/RoundedShape";
+import PlainShapes from "../EachComponent/Shapes/PlainShapes";
+import { Separator } from "../ui/separator";
+import CustomShape from "../EachComponent/CustomShape/CustomShape";
+import { useContext } from "react";
+import CanvasContext from "../Context/canvasContext/CanvasContext";
+import ActiveObjectContext from "../Context/activeObject/ObjectContext";
+import { Button } from "../ui/button";
 import { Type } from "lucide-react";
+import { getArtboardCenter } from "@/lib/canvas-utils";
 
 const AddShapes = () => {
-    const { canvas } = useContext(CanvasContext);
-    const { setActiveObject } = useContext(ActiveObjectContext);
+  const { canvas } = useContext(CanvasContext);
+  const { setActiveObject } = useContext(ActiveObjectContext);
 
-    const addText = () => {
-        if (canvas) {
-            const text = new fabric.IText('Editable Text', {
-                left: 100,
-                top: 100,
-                fontFamily: 'Poppins',
-                fontSize: 16,
-            });
-            // Add the text to the canvas and re-render
-            canvas.add(text);
-            // canvas.clipPath = text;
-            canvas.setActiveObject(text);
-            setActiveObject(text);
-            canvas.renderAll();
-        }
-    };
+  const addText = () => {
+    if (canvas && window.fabric) {
+      const center = getArtboardCenter(canvas);
+      const text = new window.fabric.IText("Editable Text", {
+        left: center.left,
+        top: center.top,
+        originX: "center",
+        originY: "center",
+        fontFamily: "Poppins",
+        fontSize: 16,
+      });
+      canvas.add(text);
+      canvas.setActiveObject(text);
+      setActiveObject(text);
+      canvas.renderAll();
+    }
+  };
 
-    return (
-        <div className='flex gap-2 item-center flex-col justify-center p-1 overflow-hidden'>
-            <Card className="p-2">
-                <h2 className="font-semibold text-sm text-left">Add Text</h2>
-                <Separator className="my-2" />
-                <div>
-                    <Button
-                        onClick={() => {
-                            addText();
-                        }}
-                    >
-                        <Type className="h-4 w-4" />
-                        Editable text
-                    </Button>
-                </div>
-            </Card>
+  return (
+    <div className="flex gap-3 flex-col">
+      <div>
+        <h2 className="text-xs font-semibold text-muted-foreground uppercase tracking-wider mb-2">
+          Add Text
+        </h2>
+        <Button
+          variant="secondary"
+          size="sm"
+          className="w-full justify-start gap-2"
+          onClick={addText}
+        >
+          <Type className="h-4 w-4" />
+          Editable text
+        </Button>
+      </div>
 
-            <Card className='grid gap-0 p-2'>
-                <h2 className="font-semibold text-sm">Custom Shapes</h2>
-                <Separator className="my-2" />
-                <div>
-                    <CustomShape />
-                </div>
-            </Card>
-            <div>
-                <RoundedShape />
-            </div>
+      <Separator />
 
-            <div>
-                <PlainShapes />
-            </div>
-        </div>
-    )
-}
+      <div>
+        <h2 className="text-xs font-semibold text-muted-foreground uppercase tracking-wider mb-2">
+          Custom Shapes
+        </h2>
+        <CustomShape />
+      </div>
 
-export default AddShapes
+      <Separator />
+
+      <RoundedShape />
+
+      <Separator />
+
+      <PlainShapes />
+    </div>
+  );
+};
+
+export default AddShapes;

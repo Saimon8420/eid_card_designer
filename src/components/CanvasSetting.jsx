@@ -1,290 +1,327 @@
-import { useContext, useRef, useState } from 'react'
-import CanvasContext from './Context/canvasContext/CanvasContext';
-import { Card, CardTitle } from './ui/card';
-import { Button } from './ui/button';
-import { Trash2, UploadIcon, X } from 'lucide-react';
-import { Separator } from './ui/separator';
-import ColorComponent from './ColorComponent';
-import { Label } from './ui/label';
-import { Input } from './ui/input';
-import { Slider } from './ui/slider';
-import { fabric } from 'fabric';
-import OpenContext from './Context/openContext/OpenContext';
-import { ScrollArea } from './ui/scroll-area';
-import RndComponent from './Layouts/RndComponent';
+import { useContext, useRef, useState, useEffect, useCallback } from "react";
+import CanvasContext from "./Context/canvasContext/CanvasContext";
+import { Button } from "./ui/button";
+import { Trash2, UploadIcon } from "lucide-react";
+import { Separator } from "./ui/separator";
+import ColorComponent from "./ColorComponent";
+import { Label } from "./ui/label";
+import { Input } from "./ui/input";
+import { Slider } from "./ui/slider";
+import { fabric } from "fabric";
 
 const CanvasSetting = () => {
-    const { canvas, canvasHeight, canvasWidth, screenWidth } = useContext(CanvasContext);
-    const { setOpenSetting } = useContext(OpenContext);
-    const bgImgRef = useRef(null);
+  const { canvas, artboardRef, artboardWidth, artboardHeight, setArtboardWidth, setArtboardHeight } = useContext(CanvasContext);
+  const bgImgRef = useRef(null);
 
-    const [canvasSettings, setCanvasSettings] = useState({
-        width: canvas?.width,
-        height: canvas?.height,
-        perPixelTargetFind: true, // Enable per-pixel detection globally
-        targetFindTolerance: 4, // Adjust for leniency in pixel-perfect detection
+  const [canvasSettings, setCanvasSettings] = useState({
+    width: 0,
+    height: 0,
+  });
+
+  useEffect(() => {
+    if (artboardWidth && artboardHeight) {
+      setCanvasSettings({
+        width: Math.round(artboardWidth),
+        height: Math.round(artboardHeight),
+      });
+    }
+  }, [artboardWidth, artboardHeight]);
+
+  const handleChange = useCallback((key, value) => {
+    setCanvasSettings((prev) => ({ ...prev, [key]: value }));
+
+    const artboard = artboardRef.current;
+    if (!artboard || !canvas) return;
+
+    if (key === "width") {
+      artboard.set("width", value);
+      setArtboardWidth(value);
+    } else if (key === "height") {
+      artboard.set("height", value);
+      setArtboardHeight(value);
+    }
+
+    // Recenter artboard
+    artboard.set({
+      left: canvas.width / 2,
+      top: canvas.height / 2,
     });
+    artboard.setCoords();
 
-    const handleChange = (key, value) => {
-        setCanvasSettings((prevSettings) => ({
-            ...prevSettings,
-            [key]: value,
-        }));
-
-        // Update canvas dimensions
-        if (key === 'width') {
-            canvas.setWidth(value); // Update canvas width
-        } else if (key === 'height') {
-            canvas.setHeight(value); // Update canvas height
-        }
-
-        // Adjust the background image to fit the updated canvas
-        const bgImage = canvas.backgroundImage;
-        if (bgImage) {
-            const canvasWidth = canvas.width;
-            const canvasHeight = canvas.height;
-
-            // Calculate scaling factors for width and height
-            const scaleX = canvasWidth / bgImage.width;
-            const scaleY = canvasHeight / bgImage.height;
-
-            // Choose the larger scale to cover the entire canvas
-            const scale = Math.max(scaleX, scaleY);
-
-            // Apply the scale and center the image
-            bgImage.scaleX = scale;
-            bgImage.scaleY = scale;
-            bgImage.left = 0; // Align left
-            bgImage.top = 0;  // Align top
-
-            // Mark the background image as needing an update
-            canvas.setBackgroundImage(bgImage, canvas.renderAll.bind(canvas));
-        } else {
-            canvas.renderAll(); // Render if no background image
-        }
-    };
-
-    const setBackgroundImage = (e) => {
-        const file = e.target.files[0];
-        if (file) {
-            const blobUrl = URL.createObjectURL(file);
-
-            // Create an image element
-            const imgElement = new Image();
-            imgElement.src = blobUrl;
-
-            imgElement.onload = () => {
-                // Create a fabric.Image instance
-                const img = new fabric.Image(imgElement, {
-                    scaleX: canvas.width / imgElement.width,
-                    scaleY: canvas.height / imgElement.height,
-                });
-
-                // Set the background image on the canvas
-                canvas.setBackgroundImage(img, canvas.renderAll.bind(canvas));
-
-                // Revoke the object URL to free memory
-                URL.revokeObjectURL(blobUrl);
-            };
-
-            imgElement.onerror = () => {
-                console.error("Failed to load the image.");
-                URL.revokeObjectURL(blobUrl);
-            };
-        }
-    };
-
-    const setBackgroundOverlayImage = (e) => {
-        const file = e.target.files[0];
-        if (file) {
-            const blobUrl = URL.createObjectURL(file);
-
-            // Create an image element
-            const imgElement = new Image();
-            imgElement.src = blobUrl;
-
-            imgElement.onload = () => {
-                const img = new fabric.Image(imgElement, {
-                    scaleX: canvas.width / imgElement.width,
-                    scaleY: canvas.height / imgElement.height,
-                });
-
-                // Use setOverlayImage method to add the image as an overlay
-                canvas.setOverlayImage(img, () => {
-                    canvas.renderAll();
-                });
-
-                // Revoke the object URL after image is loaded and set
-                URL.revokeObjectURL(blobUrl);
-            };
-        }
-    };
-
-    const adjustBackgroundOpacity = (value) => {
-        if (canvas) {
-            if (canvas.backgroundImage) {
-                // Update the opacity of the background image if it exists
-                canvas.backgroundImage.set("opacity", value);
-            } else if (canvas.overlayImage) {
-                // Update the opacity of the overlay image if it exists
-                canvas.overlayImage.set("opacity", value);
-            } else {
-                console.error("No background or overlay image found on the canvas.");
-                return;
-            }
-
-            // Re-render the canvas to apply changes
-            canvas.renderAll();
-        } else {
-            console.error("Canvas is not initialized.");
-        }
-    };
-
-    const removeBackgroundImage = () => {
-        if (canvas) {
-            canvas.backgroundImage = null;
-            canvas.renderAll();
-        }
-        if (bgImgRef.current) {
-            bgImgRef.current.value = "";
-        }
-    };
-
-    const removeBackgroundOverlayImage = () => {
-        if (canvas) {
-            canvas.overlayImage = null;
-            canvas.renderAll();
-        }
-    };
-
-    const rndValue = {
-        valueX: 0,
-        valueY: 20,
-        width: 250,
-        height: 0,
-        minWidth: 250,
-        maxWidth: 300,
-        minHeight: 0,
-        maxHeight: 400,
-        bound: "parent"
+    // Reposition background image if present
+    const bgImg = canvas.getObjects().find((o) => o.name === "__artboard_bg");
+    if (bgImg) {
+      repositionArtboardImage(bgImg, artboard);
     }
-    const content = () => {
-        return (
-            <Card className="xl:p-0 lg:p-0 md:p-0 p-2">
-                <CardTitle className="flex items-center flex-wrap justify-between gap-1 xl:hidden lg:hidden md:hidden">Canvas Setting <Button className="rnd-escape" variant="secondary" onClick={() => setOpenSetting(false)}><X /></Button> </CardTitle>
-                <Separator className="mt-4 block xl:hidden lg:hidden md:hidden" />
-                <ScrollArea className="h-[400px] xl:h-fit lg:h-fit md:h-fit">
-                    <div className='rnd-escape'>
-
-                        <ColorComponent />
-
-                        <Separator className="mt-2" />
-
-                        <div className='flex flex-col my-2 gap-2 rnd-escape'>
-                            <div>
-                                <Label>Background:</Label>
-                                <div className='flex items-center w-fit gap-2 flex-wrap relative'>
-                                    <Button className="top-0 absolute flex items-center w-[30px]">
-                                        <UploadIcon className="cursor-pointer" />
-                                        <Input
-                                            ref={bgImgRef}
-                                            className="absolute top-0 opacity-0"
-                                            type="file"
-                                            accept="image/*"
-                                            onChange={setBackgroundImage}
-                                        />
-                                    </Button>
-
-                                    <Button variant="secondary" className="ml-[35px]" onClick={removeBackgroundImage}><Trash2 /></Button>
-                                </div>
-                            </div>
-
-                            <div>
-                                <Label>Background Overlay:</Label>
-                                <div className='flex items-center w-fit gap-2 flex-wrap relative'>
-                                    <Button className="top-0 absolute flex items-center w-[30px]">
-                                        <UploadIcon className="cursor-pointer" />
-                                        <Input
-                                            className="absolute top-0 opacity-0"
-                                            type="file"
-                                            accept="image/*"
-                                            onChange={setBackgroundOverlayImage}
-                                        />
-                                    </Button>
-
-                                    <Button variant="secondary" className="ml-[35px]" onClick={removeBackgroundOverlayImage}><Trash2 /></Button>
-                                </div>
-                            </div>
-
-                            {/* opacity */}
-                            <div className='flex flex-col gap-2 rnd-escape mt-2'>
-                                <Label>
-                                    Background Opacity:
-                                </Label>
-                                <Slider
-                                    defaultValue={[1.0]} // Default value, you can set it to 0.0 or another value
-                                    min={0.0}
-                                    max={1.0}
-                                    step={0.01} // Step size for fine control
-                                    onValueChange={(value) => {
-                                        const newOpacity = value[0]; // Extract slider value
-                                        adjustBackgroundOpacity(newOpacity); // Adjust Fabric.js background opacity
-                                    }}
-                                />
-                            </div>
-                        </div>
-
-                        <Separator className="mt-4" />
-
-                        {/* canvas size customization (width/height) */}
-                        <div className='flex gap-2 my-2'>
-                            <div className='flex flex-col gap-2'>
-                                <Label>
-                                    Width:
-                                </Label>
-                                <Input
-                                    min={300}
-                                    type="number"
-                                    value={canvasSettings.width}
-                                    onChange={(e) => {
-                                        if (canvasWidth > parseInt(e.target.value)) {
-                                            handleChange('width', parseInt(e.target.value, 10));
-                                        }
-                                    }}
-                                />
-                            </div>
-
-                            <div className='flex flex-col gap-2'>
-                                <Label>
-                                    Height:
-                                </Label>
-                                <Input
-                                    min={300}
-                                    type="number"
-                                    value={canvasSettings.height}
-                                    onChange={(e) => {
-                                        if (canvasHeight > parseInt(e.target.value)) {
-                                            handleChange('height', parseInt(e.target.value, 10));
-                                        }
-                                    }}
-                                />
-                            </div>
-                        </div>
-                    </div>
-                </ScrollArea>
-            </Card>
-        )
+    const overlayImg = canvas.getObjects().find((o) => o.name === "__artboard_overlay");
+    if (overlayImg) {
+      repositionArtboardImage(overlayImg, artboard);
     }
 
-    return screenWidth <= 768 ? (
-        <RndComponent value={rndValue}>
-            {content()}
-        </RndComponent>
-    ) : (
+    canvas.renderAll();
+  }, [canvas, artboardRef, setArtboardWidth, setArtboardHeight]);
+
+  const repositionArtboardImage = (img, artboard) => {
+    const abLeft = artboard.left - (artboard.width * artboard.scaleX) / 2;
+    const abTop = artboard.top - (artboard.height * artboard.scaleY) / 2;
+    const abW = artboard.width * artboard.scaleX;
+    const abH = artboard.height * artboard.scaleY;
+
+    const scaleX = abW / img.width;
+    const scaleY = abH / img.height;
+    const scale = Math.max(scaleX, scaleY);
+
+    img.set({ left: abLeft, top: abTop, scaleX: scale, scaleY: scale });
+
+    if (img.clipPath) {
+      img.clipPath.set({
+        left: abLeft,
+        top: abTop,
+        width: abW,
+        height: abH,
+      });
+    }
+  };
+
+  const setBackgroundImage = useCallback((e) => {
+    const file = e.target.files[0];
+    if (!file || !canvas) return;
+
+    const artboard = artboardRef.current;
+    if (!artboard) return;
+
+    // Remove existing bg image
+    const existing = canvas.getObjects().find((o) => o.name === "__artboard_bg");
+    if (existing) canvas.remove(existing);
+
+    const blobUrl = URL.createObjectURL(file);
+    const imgElement = new Image();
+    imgElement.src = blobUrl;
+
+    imgElement.onload = () => {
+      const abLeft = artboard.left - (artboard.width * artboard.scaleX) / 2;
+      const abTop = artboard.top - (artboard.height * artboard.scaleY) / 2;
+      const abW = artboard.width * artboard.scaleX;
+      const abH = artboard.height * artboard.scaleY;
+
+      const scaleX = abW / imgElement.width;
+      const scaleY = abH / imgElement.height;
+      const scale = Math.max(scaleX, scaleY);
+
+      const clipRect = new fabric.Rect({
+        left: abLeft,
+        top: abTop,
+        width: abW,
+        height: abH,
+        absolutePositioned: true,
+      });
+
+      const img = new fabric.Image(imgElement, {
+        left: abLeft,
+        top: abTop,
+        scaleX: scale,
+        scaleY: scale,
+        selectable: false,
+        evented: false,
+        name: "__artboard_bg",
+        clipPath: clipRect,
+      });
+
+      canvas.add(img);
+      // Place just above artboard (index 1)
+      const artboardIndex = canvas.getObjects().indexOf(artboard);
+      img.moveTo(artboardIndex + 1);
+      canvas.renderAll();
+      URL.revokeObjectURL(blobUrl);
+    };
+
+    imgElement.onerror = () => {
+      URL.revokeObjectURL(blobUrl);
+    };
+  }, [canvas, artboardRef]);
+
+  const setBackgroundOverlayImage = useCallback((e) => {
+    const file = e.target.files[0];
+    if (!file || !canvas) return;
+
+    const artboard = artboardRef.current;
+    if (!artboard) return;
+
+    // Remove existing overlay
+    const existing = canvas.getObjects().find((o) => o.name === "__artboard_overlay");
+    if (existing) canvas.remove(existing);
+
+    const blobUrl = URL.createObjectURL(file);
+    const imgElement = new Image();
+    imgElement.src = blobUrl;
+
+    imgElement.onload = () => {
+      const abLeft = artboard.left - (artboard.width * artboard.scaleX) / 2;
+      const abTop = artboard.top - (artboard.height * artboard.scaleY) / 2;
+      const abW = artboard.width * artboard.scaleX;
+      const abH = artboard.height * artboard.scaleY;
+
+      const scaleX = abW / imgElement.width;
+      const scaleY = abH / imgElement.height;
+      const scale = Math.max(scaleX, scaleY);
+
+      const clipRect = new fabric.Rect({
+        left: abLeft,
+        top: abTop,
+        width: abW,
+        height: abH,
+        absolutePositioned: true,
+      });
+
+      const img = new fabric.Image(imgElement, {
+        left: abLeft,
+        top: abTop,
+        scaleX: scale,
+        scaleY: scale,
+        selectable: false,
+        evented: false,
+        name: "__artboard_overlay",
+        clipPath: clipRect,
+      });
+
+      canvas.add(img);
+      // Place at top of stack
+      img.bringToFront();
+      canvas.renderAll();
+      URL.revokeObjectURL(blobUrl);
+    };
+  }, [canvas, artboardRef]);
+
+  const adjustBackgroundOpacity = useCallback((value) => {
+    if (!canvas) return;
+    const bgImg = canvas.getObjects().find((o) => o.name === "__artboard_bg");
+    if (bgImg) {
+      bgImg.set("opacity", value);
+    }
+    const overlayImg = canvas.getObjects().find((o) => o.name === "__artboard_overlay");
+    if (overlayImg) {
+      overlayImg.set("opacity", value);
+    }
+    canvas.renderAll();
+  }, [canvas]);
+
+  const removeBackgroundImage = useCallback(() => {
+    if (canvas) {
+      const bgImg = canvas.getObjects().find((o) => o.name === "__artboard_bg");
+      if (bgImg) canvas.remove(bgImg);
+      canvas.renderAll();
+    }
+    if (bgImgRef.current) bgImgRef.current.value = "";
+  }, [canvas]);
+
+  const removeBackgroundOverlayImage = useCallback(() => {
+    if (canvas) {
+      const overlayImg = canvas.getObjects().find((o) => o.name === "__artboard_overlay");
+      if (overlayImg) canvas.remove(overlayImg);
+      canvas.renderAll();
+    }
+  }, [canvas]);
+
+  return (
+    <div className="space-y-3">
+      <ColorComponent />
+
+      <Separator />
+
+      <div className="space-y-3">
         <div>
-            {content()}
+          <Label className="text-xs">Background Image</Label>
+          <div className="flex items-center gap-2 mt-1">
+            <Button size="sm" variant="secondary" className="relative">
+              <UploadIcon className="h-3.5 w-3.5" />
+              <Input
+                ref={bgImgRef}
+                className="absolute inset-0 opacity-0 cursor-pointer"
+                type="file"
+                accept="image/*"
+                onChange={setBackgroundImage}
+              />
+            </Button>
+            <Button
+              size="sm"
+              variant="ghost"
+              onClick={removeBackgroundImage}
+            >
+              <Trash2 className="h-3.5 w-3.5" />
+            </Button>
+          </div>
         </div>
-    );
-}
 
-export default CanvasSetting
+        <div>
+          <Label className="text-xs">Overlay Image</Label>
+          <div className="flex items-center gap-2 mt-1">
+            <Button size="sm" variant="secondary" className="relative">
+              <UploadIcon className="h-3.5 w-3.5" />
+              <Input
+                className="absolute inset-0 opacity-0 cursor-pointer"
+                type="file"
+                accept="image/*"
+                onChange={setBackgroundOverlayImage}
+              />
+            </Button>
+            <Button
+              size="sm"
+              variant="ghost"
+              onClick={removeBackgroundOverlayImage}
+            >
+              <Trash2 className="h-3.5 w-3.5" />
+            </Button>
+          </div>
+        </div>
+
+        <div className="space-y-1">
+          <Label className="text-xs">Background Opacity</Label>
+          <Slider
+            defaultValue={[1.0]}
+            min={0.0}
+            max={1.0}
+            step={0.01}
+            onValueChange={(value) => adjustBackgroundOpacity(value[0])}
+          />
+        </div>
+      </div>
+
+      <Separator />
+
+      <div className="flex gap-2">
+        <div className="space-y-1 flex-1">
+          <Label className="text-xs">Width</Label>
+          <Input
+            min={100}
+            type="number"
+            className="h-8 text-xs"
+            value={canvasSettings.width}
+            onChange={(e) => {
+              const val = parseInt(e.target.value, 10);
+              if (!isNaN(val) && val >= 100) {
+                handleChange("width", val);
+              }
+            }}
+          />
+        </div>
+        <div className="space-y-1 flex-1">
+          <Label className="text-xs">Height</Label>
+          <Input
+            min={100}
+            type="number"
+            className="h-8 text-xs"
+            value={canvasSettings.height}
+            onChange={(e) => {
+              const val = parseInt(e.target.value, 10);
+              if (!isNaN(val) && val >= 100) {
+                handleChange("height", val);
+              }
+            }}
+          />
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default CanvasSetting;

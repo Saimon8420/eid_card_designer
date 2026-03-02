@@ -1,7 +1,6 @@
 import ActiveObjectContext from '@/components/Context/activeObject/ObjectContext';
 import CanvasContext from '@/components/Context/canvasContext/CanvasContext';
 import { Button } from '@/components/ui/button';
-import { Card, CardContent } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
@@ -9,18 +8,8 @@ import { Slider } from '@/components/ui/slider';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { useContext, useEffect, useState } from 'react'
 import { AlignLeft, AlignCenter, AlignRight, Bold, Italic, Underline, Strikethrough } from 'lucide-react';
-import CollapsibleComponent from './CollapsibleComponent';
 
-const fonts = [
-    'Roboto', 'Open Sans', 'Lato', 'Montserrat', 'Raleway', 'Poppins', 'Merriweather',
-    'Playfair Display', 'Nunito', 'Oswald', 'Source Sans Pro', 'Ubuntu', 'Noto Sans',
-    'Work Sans', 'Bebas Neue', 'Arimo', 'PT Sans', 'PT Serif', 'Titillium Web',
-    'Fira Sans', 'Karla', 'Josefin Sans', 'Cairo', 'Rubik', 'Mulish', 'IBM Plex Sans',
-    'Quicksand', 'Cabin', 'Heebo', 'Exo 2', 'Manrope', 'Jost', 'Anton', 'Asap',
-    'Baloo 2', 'Barlow', 'Cantarell', 'Chivo', 'Inter', 'Dosis', 'Crimson Text',
-    'Amatic SC', 'ABeeZee', 'Raleway Dots', 'Pacifico', 'Orbitron', 'Varela Round',
-    'Acme', 'Teko',
-];
+import { allFontFamilies as fonts } from '@/hooks/useFontLoader';
 
 const TextCustomization = () => {
     // get values from context
@@ -124,20 +113,12 @@ const TextCustomization = () => {
 
     const content = () => {
         if (!(activeObject?.type === "i-text")) {
-            return (
-                <div className='mt-2'>
-                    <Card>
-                        <CardContent className="p-4">
-                            <p className="text-center text-gray-500">Select a text object to customize</p>
-                        </CardContent>
-                    </Card>
-                </div>
-            )
+            return null;
         }
 
         else {
             return (
-                <CardContent className="p-2">
+                <div>
                     <Tabs defaultValue="text" className="w-full">
                         <TabsList className="grid w-full grid-cols-2">
                             <TabsTrigger value="text">Text</TabsTrigger>
@@ -272,41 +253,39 @@ const TextCustomization = () => {
                             </div>
                         </TabsContent>
                     </Tabs>
-                </CardContent>
+                </div>
             )
         }
     }
 
     return (
-        <Card className="p-2">
-            <CollapsibleComponent text={"Text Control"}>
-                {content()}
-            </CollapsibleComponent>
-            <div className="mt-4 space-y-4">
-                {
-                    previewText &&
-                    <div className="p-4 border rounded-md overflow-hidden">
-                        <p className="font-bold mb-2">Preview:</p>
-                        <p style={{
-                            fontFamily,
-                            fontSize: `${fontSize}px`,
-                            fontStyle,
-                            fontWeight,
-                            lineHeight,
-                            letterSpacing: `${charSpacing}px`,
-                            textDecoration: `${underline ? 'underline' : ''} ${linethrough ? 'line-through' : ''}`,
-                            textAlign
-                        }} className='truncate'>
-                            {previewText}
-                        </p>
-                    </div>
-                }
-
-                <Button onClick={applyChanges} className="w-full">
-                    Apply Changes
-                </Button>
-            </div>
-        </Card>
+        <div>
+            {content()}
+            {activeObject?.type === "i-text" && (
+                <div className="mt-4 space-y-4">
+                    {previewText && (
+                        <div className="p-4 border rounded-md overflow-hidden">
+                            <p className="font-bold mb-2">Preview:</p>
+                            <p style={{
+                                fontFamily,
+                                fontSize: `${fontSize}px`,
+                                fontStyle,
+                                fontWeight,
+                                lineHeight,
+                                letterSpacing: `${charSpacing}px`,
+                                textDecoration: `${underline ? 'underline' : ''} ${linethrough ? 'line-through' : ''}`,
+                                textAlign
+                            }} className='truncate'>
+                                {previewText}
+                            </p>
+                        </div>
+                    )}
+                    <Button onClick={applyChanges} className="w-full">
+                        Apply Changes
+                    </Button>
+                </div>
+            )}
+        </div>
     )
 }
 

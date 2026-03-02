@@ -2,27 +2,31 @@ import ActiveObjectContext from '@/components/Context/activeObject/ObjectContext
 import CanvasContext from '@/components/Context/canvasContext/CanvasContext';
 import { Label } from '@/components/ui/label';
 import { Slider } from '@/components/ui/slider';
-import { useContext, useEffect, useState } from 'react'
+import { useContext, useEffect, useState, useCallback } from 'react'
 
 const OpacityCustomization = () => {
     const { activeObject } = useContext(ActiveObjectContext);
     const { canvas } = useContext(CanvasContext);
 
-    const [opacity, setOpacity] = useState(0);
+    const [opacity, setOpacity] = useState(1);
 
     useEffect(() => {
         if (activeObject) {
-            setOpacity(activeObject?.opacity);
+            setOpacity(activeObject?.opacity ?? 1);
         }
     }, [activeObject])
 
-    const adjustBackgroundOpacity = (value) => {
+    const adjustBackgroundOpacity = useCallback((value) => {
         setOpacity(value);
-        if (activeObject) {
-            activeObject.set("opacity", opacity); // Update the opacity
-            canvas.renderAll(); // Re-render the canvas
+        if (activeObject && canvas) {
+            activeObject.set("opacity", value);
+            canvas.renderAll();
         }
-    };
+    }, [activeObject, canvas]);
+
+    const handleSliderChange = useCallback((value) => {
+        adjustBackgroundOpacity(value[0]);
+    }, [adjustBackgroundOpacity]);
 
     return (
         <div className='grid gap-2 pt-1'>
@@ -33,11 +37,8 @@ const OpacityCustomization = () => {
                 value={[opacity]}
                 min={0.0}
                 max={1.0}
-                step={0.01} // Step size for fine control
-                onValueChange={(value) => {
-                    const newOpacity = value[0]; // Extract slider value
-                    adjustBackgroundOpacity(newOpacity); // Adjust Fabric.js background opacity
-                }}
+                step={0.01}
+                onValueChange={handleSliderChange}
             />
         </div>
     )

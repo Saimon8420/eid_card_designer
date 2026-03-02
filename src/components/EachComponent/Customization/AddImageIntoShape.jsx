@@ -11,7 +11,6 @@ import { Slider } from '@/components/ui/slider';
 import { HardDriveUpload, ImagePlus, Upload, Crop, RotateCw, FileType, ChevronUp, ChevronDown } from 'lucide-react';
 import { Card, CardContent } from '@/components/ui/card';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
-import CollapsibleComponent from './CollapsibleComponent';
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible';
 
 const features = [
@@ -177,34 +176,6 @@ const AddImageIntoShape = () => {
         return (
             <div>
 
-                {/* <Card className="my-2">
-                    <CardContent className="p-0">
-                        <Alert>
-                            <AlertTitle className="text-lg font-semibold flex items-center gap-1 flex-wrap">Image Insertion <ImagePlus className="h-5 w-5" /></AlertTitle>
-                            <AlertDescription className="mt-1">
-                                <p className="mb-1">
-                                    Insert and customize images within shapes. Adjust image position and clipping after insertion.
-                                </p>
-                                <h4 className="font-medium mb-1">Key Features:</h4>
-                                <div className="grid grid-cols-1 gap-2 mt-2">
-                                    {features.map((feature, index) => (
-                                        <div
-                                            key={index}
-                                            className="flex items-start p-4 bg-white rounded-lg shadow-sm"
-                                        >
-                                            <feature.icon className="h-6 w-6 mr-3 flex-shrink-0 text-primary" />
-                                            <div>
-                                                <h3 className="font-semibold mb-1">{feature.title}</h3>
-                                                <p className="text-sm text-gray-600">{feature.description}</p>
-                                            </div>
-                                        </div>
-                                    ))}
-                                </div>
-                            </AlertDescription>
-                        </Alert>
-                    </CardContent>
-                </Card> */}
-
                 <Card className="my-2">
                     <CardContent className="p-0">
                         <Alert>
@@ -227,12 +198,12 @@ const AddImageIntoShape = () => {
                                             {features.map((feature, index) => (
                                                 <div
                                                     key={index}
-                                                    className="flex items-start p-4 bg-white rounded-lg shadow-sm"
+                                                    className="flex items-start p-4 bg-card rounded-lg"
                                                 >
                                                     <feature.icon className="h-6 w-6 mr-3 flex-shrink-0 text-primary" />
                                                     <div>
                                                         <h3 className="font-semibold mb-1">{feature.title}</h3>
-                                                        <p className="text-sm text-gray-600">{feature.description}</p>
+                                                        <p className="text-sm text-muted-foreground">{feature.description}</p>
                                                     </div>
                                                 </div>
                                             ))}
@@ -327,7 +298,7 @@ const AddImageIntoShape = () => {
                         <HardDriveUpload className="cursor-pointer" />
                         Upload Image
                         <Input
-                            className="cursor-pointer bg-white text-black absolute top-0 opacity-0"
+                            className="cursor-pointer bg-card text-foreground absolute top-0 opacity-0"
                             type="file"
                             accept="image/*"
                             ref={fileInputRef}
@@ -338,16 +309,7 @@ const AddImageIntoShape = () => {
         )
     }
 
-    return (
-        <Card className="flex flex-col p-2">
-            <CollapsibleComponent text={"Insert Image"}>
-                {content()}
-            </CollapsibleComponent>
-        </Card>
-    );
+    return content();
 };
 
 export default AddImageIntoShape;
-
-
-

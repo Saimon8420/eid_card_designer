@@ -1,16 +1,13 @@
-import { useContext, useEffect, useState } from 'react'
+import { useContext, useEffect, useState, useCallback, useRef } from 'react'
 import ActiveObjectContext from '../Context/activeObject/ObjectContext';
 import CanvasContext from '../Context/canvasContext/CanvasContext';
 import { fabric } from 'fabric';
-import { debounce } from "lodash";
-import { Separator } from '../ui/separator';
+import { getGradientCoords, applyToObjectRecursively } from '@/lib/canvas-utils';
 import { Label } from '../ui/label';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '../ui/select';
 import { Input } from '../ui/input';
-import { Card } from '../ui/card';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '../ui/tabs';
 import { Button } from '../ui/button';
-import CollapsibleComponent from './Customization/CollapsibleComponent';
 
 const ApplyColor = () => {
     const [colorField, setColorField] = useState("fill");
@@ -28,6 +25,8 @@ const ApplyColor = () => {
 
     // to get previous values from active object
     useEffect(() => {
+        if (!activeObject) return;
+
         const handleObjectStyle = (object) => {
             if (object.fill) {
                 if (typeof object.fill === "string") {
@@ -36,16 +35,12 @@ const ApplyColor = () => {
                     setColorType("gradient");
                 }
             }
-
-            // Handle solid colors
             if (object.fill && !object.fill.colorStops) {
-                setFillColor(object.fill); // Solid fill
+                setFillColor(object.fill);
             }
             if (object.backgroundColor) {
-                setBackgroundColor(object.backgroundColor); // Solid background color
+                setBackgroundColor(object.backgroundColor);
             }
-
-            // Handle gradients
             if (object.fill?.colorStops) {
                 setGradientFillColors({
                     color1: object.fill.colorStops[0]?.color || "",
@@ -54,74 +49,40 @@ const ApplyColor = () => {
             }
         };
 
-        const processGroupObjects = (group) => {
-            group._objects.forEach((obj) => {
-                if (obj.type === "group") {
-                    processGroupObjects(obj); // Recursively handle nested groups
-                } else {
-                    handleObjectStyle(obj); // Apply styles to child objects
-                }
-            });
-        };
-
-        if (activeObject) {
-            if (activeObject.type === "group") {
-                processGroupObjects(activeObject); // Process all objects in the group
-            } else {
-                handleObjectStyle(activeObject); // Handle single object
-            }
-        }
+        applyToObjectRecursively(activeObject, handleObjectStyle);
     }, [activeObject, colorField]);
 
-    const handleSolidColorChange = debounce((newColor) => {
+    const handleSolidColorChange = useCallback((newColor) => {
         if (colorField === "fill") {
-            setFillColor(newColor)
+            setFillColor(newColor);
+        } else {
+            setBackgroundColor(newColor);
         }
-        else {
-            setBackgroundColor(newColor)
-        }
-    }, 100);
+    }, [colorField]);
 
-    // Common debounce handler for updating colors
-    const debouncedSetGradientColors = debounce((key, value) => {
+    const handleGradientColorChange = useCallback((key, value) => {
         if (colorField === "fill") {
             setGradientFillColors((prev) => ({
                 ...prev,
                 [key]: value,
-            }))
+            }));
         }
-    }, 300); // Adjust debounce delay as needed
+    }, [colorField]);
 
-    const handleColorChange = (key) => (e) => {
-        const newColor = e.target.value;
-        debouncedSetGradientColors(key, newColor);
-    };
+    const applyColor = useCallback(() => {
+        if (!activeObject || !canvas) return;
 
-    // Apply color/gradient style to the selected object on the canvas
-    const applyColor = () => {
-        const applyStyleToObject = (object, style) => {
+        applyToObjectRecursively(activeObject, (object) => {
             if (colorType === "color") {
-                if (colorField === "fill" && object.fill !== style.fill) {
-                    object.set("fill", style.fill);
-                }
-
-                if (colorField === "background" && object.backgroundColor !== style.backgroundColor) {
-                    object.set("backgroundColor", style.backgroundColor);
-                }
+                if (colorField === "fill") object.set("fill", fillColor);
+                if (colorField === "background") object.set("backgroundColor", backgroundColor);
             }
 
             if (colorType === "gradient" && colorField === "fill") {
                 const width = object?.width || 0;
                 const height = object?.height || 0;
+                const directionCoords = getGradientCoords(gradientDirection, width, height);
 
-                const coords = {
-                    "top-to-bottom": { x1: 0, y1: 0, x2: 0, y2: height },
-                    "bottom-to-top": { x1: 0, y1: height, x2: 0, y2: 0 },
-                    "left-to-right": { x1: 0, y1: 0, x2: width, y2: 0 },
-                    "right-to-left": { x1: width, y1: 0, x2: 0, y2: 0 },
-                };
-
-                const directionCoords = coords[gradientDirection];
                 const gradient = new fabric.Gradient({
                     type: "linear",
                     gradientUnits: "pixels",
@@ -131,31 +92,12 @@ const ApplyColor = () => {
                         { offset: 1, color: gradientFillColors.color2 },
                     ],
                 });
-
                 object.set("fill", gradient);
             }
-        };
+        });
 
-        const applyStyleRecursively = (object, style) => {
-            if (object.type === "group" && object._objects) {
-                // If the object is a group, iterate through its children
-                object._objects.forEach((child) => applyStyleRecursively(child, style));
-            } else {
-                // If the object is not a group, apply the style directly
-                applyStyleToObject(object, style);
-            }
-        };
-
-        const style = {
-            fill: fillColor,
-            backgroundColor: backgroundColor,
-        };
-
-        applyStyleRecursively(activeObject, style);
-
-        // Trigger re-render for the canvas
         canvas.renderAll();
-    }
+    }, [activeObject, canvas, colorType, colorField, fillColor, backgroundColor, gradientDirection, gradientFillColors]);
 
     const content = () => {
         return (
@@ -228,13 +170,13 @@ const ApplyColor = () => {
                                             id="gradientColor1"
                                             type="color"
                                             value={gradientFillColors.color1}
-                                            onChange={handleColorChange('color1')}
+                                            onChange={(e) => handleGradientColorChange('color1', e.target.value)}
                                             className="w-12 h-12 p-1 rounded-md"
                                         />
                                         <Input
                                             type="text"
                                             value={gradientFillColors.color1}
-                                            onChange={handleColorChange('color1')}
+                                            onChange={(e) => handleGradientColorChange('color1', e.target.value)}
                                             className="flex-grow"
                                         />
                                     </div>
@@ -246,13 +188,13 @@ const ApplyColor = () => {
                                             id="gradientColor2"
                                             type="color"
                                             value={gradientFillColors.color2}
-                                            onChange={handleColorChange('color2')}
+                                            onChange={(e) => handleGradientColorChange('color2', e.target.value)}
                                             className="w-12 h-12 p-1 rounded-md"
                                         />
                                         <Input
                                             type="text"
                                             value={gradientFillColors.color2}
-                                            onChange={handleColorChange('color2')}
+                                            onChange={(e) => handleGradientColorChange('color2', e.target.value)}
                                             className="flex-grow"
                                         />
                                     </div>
@@ -268,22 +210,13 @@ const ApplyColor = () => {
                         </Tabs>
                     </div>
 
-                    <Button className="my-2" onClick={() => { applyColor() }}>Apply</Button>
+                    <Button className="my-2" onClick={applyColor}>Apply</Button>
                 </div>
             </div>
         )
     }
 
-    return (
-        <div>
-            <Card className="p-2">
-                <CollapsibleComponent text={"Color Control"}>
-                    {content()}
-                </CollapsibleComponent>
-            </Card>
-            <Separator className="my-2" />
-        </div>
-    )
+    return content();
 }
 
 export default ApplyColor

@@ -1,4 +1,4 @@
-import { useContext, useEffect, useState } from 'react'
+import { useContext, useEffect, useState, useCallback } from 'react'
 import { Label } from '@/components/ui/label'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { Input } from '@/components/ui/input'
@@ -6,6 +6,7 @@ import { Button } from '@/components/ui/button'
 import ColorContext from './Context/colorContext/ColorContext'
 import CanvasContext from './Context/canvasContext/CanvasContext'
 import { fabric } from 'fabric'
+import { getGradientCoords } from '@/lib/canvas-utils'
 
 const ColorComponent = () => {
     const { canvas } = useContext(CanvasContext)
@@ -26,48 +27,27 @@ const ColorComponent = () => {
 
     useEffect(() => {
         if (previewBackgroundType === "gradient" && canvas) {
-            const width = canvas.width || 0
-            const height = canvas.height || 0
-
-            const linearCoords = {
-                "top-to-bottom": { x1: 0, y1: 0, x2: 0, y2: height },
-                "bottom-to-top": { x1: 0, y1: height, x2: 0, y2: 0 },
-                "left-to-right": { x1: 0, y1: 0, x2: width, y2: 0 },
-                "right-to-left": { x1: width, y1: 0, x2: 0, y2: 0 },
-            }
-
-            const coords = linearCoords[previewGradientDirection]
-            if (coords) {
-                setDirectionCoords(coords)
-            }
+            const artboard = canvas.getObjects().find((o) => o.name === "__artboard")
+            const w = artboard ? artboard.width * artboard.scaleX : canvas.width || 0
+            const h = artboard ? artboard.height * artboard.scaleY : canvas.height || 0
+            const coords = getGradientCoords(previewGradientDirection, w, h)
+            if (coords) setDirectionCoords(coords)
         }
     }, [previewBackgroundType, previewGradientDirection, canvas, setDirectionCoords])
 
-    const applyChanges = () => {
-        setBackgroundType(previewBackgroundType)
-        setSolidColor(previewSolidColor)
-        setGradientColors(previewGradientColors)
-        setGradientDirection(previewGradientDirection)
-        applyToCanvas()
-    }
-
-    const applyToCanvas = () => {
+    const applyToCanvas = useCallback(() => {
         if (!canvas) return
 
+        const artboard = canvas.getObjects().find((o) => o.name === "__artboard")
+        if (!artboard) return
+
+        const abW = artboard.width * artboard.scaleX
+        const abH = artboard.height * artboard.scaleY
+
         if (previewBackgroundType === "color") {
-            canvas.backgroundColor = previewSolidColor
+            artboard.set("fill", previewSolidColor)
         } else if (previewBackgroundType === "gradient") {
-            const width = canvas.width || 0
-            const height = canvas.height || 0
-
-            const linearCoords = {
-                "top-to-bottom": { x1: 0, y1: 0, x2: 0, y2: height },
-                "bottom-to-top": { x1: 0, y1: height, x2: 0, y2: 0 },
-                "left-to-right": { x1: 0, y1: 0, x2: width, y2: 0 },
-                "right-to-left": { x1: width, y1: 0, x2: 0, y2: 0 },
-            }
-
-            const coords = linearCoords[previewGradientDirection]
+            const coords = getGradientCoords(previewGradientDirection, abW, abH)
             if (coords) {
                 setDirectionCoords(coords)
                 const gradient = new fabric.Gradient({
@@ -79,30 +59,38 @@ const ColorComponent = () => {
                         { offset: 1, color: previewGradientColors.color2 },
                     ],
                 })
-                canvas.backgroundColor = gradient
+                artboard.set("fill", gradient)
             }
         } else if (previewBackgroundType === "radial") {
             const gradient = new fabric.Gradient({
                 type: "radial",
                 gradientUnits: "pixels",
                 coords: {
-                    x1: canvas.width / 2,
-                    y1: canvas.height / 2,
+                    x1: abW / 2,
+                    y1: abH / 2,
                     r1: 0,
-                    x2: canvas.width / 2,
-                    y2: canvas.height / 2,
-                    r2: Math.min(canvas.width, canvas.height) / 2,
+                    x2: abW / 2,
+                    y2: abH / 2,
+                    r2: Math.min(abW, abH) / 2,
                 },
                 colorStops: [
                     { offset: 0, color: previewGradientColors.color1 },
                     { offset: 1, color: previewGradientColors.color2 },
                 ],
             })
-            canvas.backgroundColor = gradient
+            artboard.set("fill", gradient)
         }
 
         canvas.renderAll()
-    }
+    }, [canvas, previewBackgroundType, previewSolidColor, previewGradientDirection, previewGradientColors, setDirectionCoords])
+
+    const applyChanges = useCallback(() => {
+        setBackgroundType(previewBackgroundType)
+        setSolidColor(previewSolidColor)
+        setGradientColors(previewGradientColors)
+        setGradientDirection(previewGradientDirection)
+        applyToCanvas()
+    }, [previewBackgroundType, previewSolidColor, previewGradientColors, previewGradientDirection, setBackgroundType, setSolidColor, setGradientColors, setGradientDirection, applyToCanvas])
 
     const getPreviewStyle = () => {
         if (previewBackgroundType === "color") {

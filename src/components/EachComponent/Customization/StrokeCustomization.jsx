@@ -1,8 +1,8 @@
-import { useContext, useState, useRef, useEffect } from 'react'
+import { useContext, useState, useRef, useEffect, useCallback } from 'react'
 import { fabric } from 'fabric'
+import { getGradientCoords, applyToObjectRecursively } from '@/lib/canvas-utils'
 import ActiveObjectContext from '@/components/Context/activeObject/ObjectContext'
 import CanvasContext from '@/components/Context/canvasContext/CanvasContext'
-import { Card, CardContent } from '@/components/ui/card'
 import { Label } from '@/components/ui/label'
 import { Input } from '@/components/ui/input'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
@@ -10,7 +10,6 @@ import { Slider } from '@/components/ui/slider'
 import { Button } from '@/components/ui/button'
 import { Paintbrush, ContrastIcon as Gradient } from 'lucide-react'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
-import CollapsibleComponent from './CollapsibleComponent'
 
 const StrokeCustomization = () => {
     const { activeObject } = useContext(ActiveObjectContext);
@@ -27,47 +26,27 @@ const StrokeCustomization = () => {
     const [gradientDirection, setGradientDirection] = useState("to bottom");
 
 
-    // Utility function to handle styles of objects
-    const handleObjectStyle = (object) => {
-        // Determine fill type (solid or gradient)
-        if (object.stroke) {
-            if (typeof object.stroke === "string") {
-                setColorType("color");
-                setStrokeColor(object.stroke); // Solid color fill
-            } else if (object.stroke.colorStops) {
-                setColorType("gradient");
-                setGradientStrokeColors({
-                    color1: object.stroke.colorStops[0]?.color || "#f97316",
-                    color2: object.stroke.colorStops[1]?.color || "#e26286",
-                });
-            }
-        }
-        // Handle stroke width
-        if (object.strokeWidth) {
-            setStrokeWidth(object.strokeWidth || 0);
-        }
-    };
-
-    // Recursively process group objects
-    const processGroupObjects = (group) => {
-        group._objects.forEach((obj) => {
-            if (obj.type === "group") {
-                processGroupObjects(obj); // Handle nested groups
-            } else {
-                handleObjectStyle(obj); // Apply styles to each object
-            }
-        });
-    };
-
     // Effect to get previous values from active object
     useEffect(() => {
-        if (activeObject) {
-            if (activeObject.type === "group") {
-                processGroupObjects(activeObject); // Process grouped objects
-            } else {
-                handleObjectStyle(activeObject); // Process single object
+        if (!activeObject) return;
+
+        applyToObjectRecursively(activeObject, (object) => {
+            if (object.stroke) {
+                if (typeof object.stroke === "string") {
+                    setColorType("color");
+                    setStrokeColor(object.stroke);
+                } else if (object.stroke.colorStops) {
+                    setColorType("gradient");
+                    setGradientStrokeColors({
+                        color1: object.stroke.colorStops[0]?.color || "#f97316",
+                        color2: object.stroke.colorStops[1]?.color || "#e26286",
+                    });
+                }
             }
-        }
+            if (object.strokeWidth) {
+                setStrokeWidth(object.strokeWidth || 0);
+            }
+        });
     }, [activeObject]);
 
     const updatePreview = () => {
@@ -109,26 +88,19 @@ const StrokeCustomization = () => {
         setGradientStrokeColors(prev => ({ ...prev, [key]: e.target.value }));
     };
 
-    const applyStrokeStyle = () => {
-        if (!activeObject || activeObject.type === "line") return;
+    const applyStrokeStyle = useCallback(() => {
+        if (!activeObject || !canvas || activeObject.type === "line") return;
 
-        const width = activeObject?.width || 0;
-        const height = activeObject?.height || 0;
-
-        const coords = {
-            "to bottom": { x1: 0, y1: 0, x2: 0, y2: height },
-            "to top": { x1: 0, y1: height, x2: 0, y2: 0 },
-            "to right": { x1: 0, y1: 0, x2: width, y2: 0 },
-            "to left": { x1: width, y1: 0, x2: 0, y2: 0 },
-        };
-        const directionCoords = coords[gradientDirection];
-
-        const applyStrokeStyle = (object) => {
+        applyToObjectRecursively(activeObject, (object) => {
             object.set("strokeWidth", strokeWidth);
 
             if (colorType === "color") {
                 object.set("stroke", strokeColor);
             } else if (colorType === "gradient") {
+                const w = object?.width || 0;
+                const h = object?.height || 0;
+                const directionCoords = getGradientCoords(gradientDirection, w, h);
+
                 const gradient = new fabric.Gradient({
                     type: "linear",
                     gradientUnits: "pixels",
@@ -140,57 +112,25 @@ const StrokeCustomization = () => {
                 });
                 object.set("stroke", gradient);
             }
-        };
-
-        const processGroupObjects = (group) => {
-            group._objects.forEach((obj) => {
-                if (obj.type === "group") {
-                    processGroupObjects(obj);
-                } else {
-                    applyStrokeStyle(obj);
-                }
-            });
-        };
-
-        if (activeObject.type === "group") {
-            processGroupObjects(activeObject);
-        } else {
-            applyStrokeStyle(activeObject);
-        }
+        });
 
         canvas.renderAll();
-    };
+    }, [activeObject, canvas, strokeWidth, colorType, strokeColor, gradientDirection, gradientStrokeColors]);
 
-    const revertStroke = () => {
-        if (!activeObject) return;
+    const revertStroke = useCallback(() => {
+        if (!activeObject || !canvas) return;
 
-        const revertObject = (object) => {
+        applyToObjectRecursively(activeObject, (object) => {
             object.set("strokeWidth", 0);
             object.set("stroke", null);
-        };
-
-        const processGroupObjects = (group) => {
-            group._objects.forEach((obj) => {
-                if (obj.type === "group") {
-                    processGroupObjects(obj);
-                } else {
-                    revertObject(obj);
-                }
-            });
-        };
-
-        if (activeObject.type === "group") {
-            processGroupObjects(activeObject);
-        } else {
-            revertObject(activeObject);
-        }
+        });
 
         canvas.renderAll();
-    };
+    }, [activeObject, canvas]);
 
     const content = () => {
         return (
-            <CardContent className="p-0 mb-2">
+            <div>
                 <div className="space-y-2">
                     <div>
                         <Label htmlFor="stroke-width">Stroke Width</Label>
@@ -338,24 +278,14 @@ const StrokeCustomization = () => {
                         </Button>
                     </div>
                 </div>
-            </CardContent>
+            </div>
         )
     }
 
-    return (
-        <Card className="p-2">
-            <CollapsibleComponent text={"Stroke Control"}>
-                {content()}
-            </CollapsibleComponent>
-        </Card>
-    );
+    return content();
 };
 
 export default StrokeCustomization;
-
-
-
-
 
 
 
