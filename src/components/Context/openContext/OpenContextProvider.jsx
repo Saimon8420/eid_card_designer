@@ -2,7 +2,7 @@ import { useState, useMemo } from "react";
 import OpenContext from "./OpenContext";
 
 const OpenContextProvider = ({ children }) => {
-  const [leftSidebarTab, setLeftSidebarTab] = useState("shapes");
+  const [leftSidebarTab, setLeftSidebarTab] = useState("templates");
   const [sidebarVisible, setSidebarVisible] = useState(true);
   const [rightPanelVisible, setRightPanelVisible] = useState(true);
   const [activeModal, setActiveModal] = useState(null);

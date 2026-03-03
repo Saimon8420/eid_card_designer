@@ -59,17 +59,17 @@ const PositionCustomization = React.memo(() => {
     }, [canvas, activeObject]);
 
     return (
-        <div className="space-y-6">
-            <div className="space-y-4">
-                        <div className="space-y-1">
+        <div className="space-y-4 min-w-0">
+            <div className="space-y-3 min-w-0">
+                        <div className="space-y-1 min-w-0">
                             <Label htmlFor="position-left">Left</Label>
-                            <div className="flex items-center space-x-2">
+                            <div className="flex items-center gap-2 min-w-0">
                                 <Input
                                     id="position-left"
                                     type="number"
                                     value={objectPosition.left}
                                     onChange={(e) => handleInputChange('left', e.target.value)}
-                                    className="w-20"
+                                    className="w-16 shrink-0"
                                 />
                                 <Slider
                                     min={0}
@@ -77,19 +77,19 @@ const PositionCustomization = React.memo(() => {
                                     step={1}
                                     value={[objectPosition.left]}
                                     onValueChange={(value) => handleSliderChange('left', value)}
-                                    className="flex-grow"
+                                    className="min-w-0 flex-1"
                                 />
                             </div>
                         </div>
-                        <div className="space-y-1">
+                        <div className="space-y-1 min-w-0">
                             <Label htmlFor="position-top">Top</Label>
-                            <div className="flex items-center space-x-2">
+                            <div className="flex items-center gap-2 min-w-0">
                                 <Input
                                     id="position-top"
                                     type="number"
                                     value={objectPosition.top}
                                     onChange={(e) => handleInputChange('top', e.target.value)}
-                                    className="w-20"
+                                    className="w-16 shrink-0"
                                 />
                                 <Slider
                                     min={0}
@@ -97,7 +97,7 @@ const PositionCustomization = React.memo(() => {
                                     step={1}
                                     value={[objectPosition.top]}
                                     onValueChange={(value) => handleSliderChange('top', value)}
-                                    className="flex-grow"
+                                    className="min-w-0 flex-1"
                                 />
                             </div>
                         </div>

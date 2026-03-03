@@ -17,19 +17,50 @@
 }
 
 .dark ::-webkit-scrollbar-track {
-  background: hsl(220 14% 12%);
+  background: hsl(160 14% 10%);
 }
 
 .dark ::-webkit-scrollbar-thumb {
-  background: hsl(220 14% 25%);
+  background: hsl(160 14% 22%);
   border-radius: 3px;
 }
 
 .dark ::-webkit-scrollbar-thumb:hover {
-  background: hsl(220 14% 35%);
+  background: hsl(160 14% 30%);
+}
+
+/* Light mode scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: hsl(40 10% 94%);
+}
+
+::-webkit-scrollbar-thumb {
+  background: hsl(40 10% 82%);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(40 10% 72%);
 }
 
 /* Transition base */
 .transition-sidebar {
   transition: width 200ms ease-out, transform 200ms ease-out, opacity 200ms ease-out;
+}
+
+/* Selection styling */
+::selection {
+  background: hsl(45 90% 50% / 0.3);
+  color: inherit;
+}
+
+/* Focus ring override for Eid gold theme */
+*:focus-visible {
+  outline: 2px solid hsl(45 90% 50% / 0.5);
+  outline-offset: 2px;
 }

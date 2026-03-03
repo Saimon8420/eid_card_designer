@@ -1,5 +1,5 @@
 import { useContext, useState, useRef, useEffect, useCallback } from 'react'
-import { fabric } from 'fabric'
+// fabric is loaded dynamically via window.fabric
 import { getGradientCoords, applyToObjectRecursively } from '@/lib/canvas-utils'
 import ActiveObjectContext from '@/components/Context/activeObject/ObjectContext'
 import CanvasContext from '@/components/Context/canvasContext/CanvasContext'
@@ -101,7 +101,7 @@ const StrokeCustomization = () => {
                 const h = object?.height || 0;
                 const directionCoords = getGradientCoords(gradientDirection, w, h);
 
-                const gradient = new fabric.Gradient({
+                const gradient = new window.fabric.Gradient({
                     type: "linear",
                     gradientUnits: "pixels",
                     coords: directionCoords,
@@ -130,11 +130,11 @@ const StrokeCustomization = () => {
 
     const content = () => {
         return (
-            <div>
-                <div className="space-y-2">
-                    <div>
+            <div className="min-w-0">
+                <div className="space-y-2 min-w-0">
+                    <div className="min-w-0">
                         <Label htmlFor="stroke-width">Stroke Width</Label>
-                        <div className="flex items-center space-x-2">
+                        <div className="flex items-center gap-2 min-w-0">
                             <Slider
                                 id="stroke-width"
                                 min={0}
@@ -142,7 +142,7 @@ const StrokeCustomization = () => {
                                 step={1}
                                 value={[strokeWidth]}
                                 onValueChange={([value]) => handleStrokeWidthChange(value)}
-                                className="flex-grow"
+                                className="min-w-0 flex-1"
                             />
                             <Input
                                 type="number"
@@ -150,7 +150,7 @@ const StrokeCustomization = () => {
                                 max={50}
                                 value={strokeWidth}
                                 onChange={(e) => handleStrokeWidthChange(Number(e.target.value))}
-                                className="w-16"
+                                className="w-16 shrink-0"
                             />
                         </div>
                     </div>
@@ -168,10 +168,10 @@ const StrokeCustomization = () => {
                                 </TabsTrigger>
                             </TabsList>
                             <TabsContent value="color" className="space-y-4">
-                                <div className="space-y-1">
+                                <div className="space-y-1 min-w-0">
                                     <Label htmlFor="stroke-color">Stroke Color</Label>
-                                    <div className="flex items-center space-x-2">
-                                        <div className="relative">
+                                    <div className="flex items-center gap-2 min-w-0">
+                                        <div className="relative shrink-0">
                                             <Input
                                                 id="stroke-color"
                                                 type="color"
@@ -188,7 +188,7 @@ const StrokeCustomization = () => {
                                             type="text"
                                             value={strokeColor}
                                             onChange={handleStrokeColorChange}
-                                            className="flex-grow"
+                                            className="min-w-0 flex-1"
                                         />
                                     </div>
                                 </div>
@@ -209,10 +209,10 @@ const StrokeCustomization = () => {
                                     </Select>
                                 </div>
 
-                                <div className="space-y-1">
+                                <div className="space-y-1 min-w-0">
                                     <Label htmlFor="gradient-color-1">Gradient Color 1</Label>
-                                    <div className="flex items-center space-x-2">
-                                        <div className="relative">
+                                    <div className="flex items-center gap-2 min-w-0">
+                                        <div className="relative shrink-0">
                                             <Input
                                                 id="gradient-color-1"
                                                 type="color"
@@ -229,15 +229,15 @@ const StrokeCustomization = () => {
                                             type="text"
                                             value={gradientStrokeColors.color1}
                                             onChange={(e) => handleGradientColorChange('color1', e)}
-                                            className="flex-grow"
+                                            className="min-w-0 flex-1"
                                         />
                                     </div>
                                 </div>
 
-                                <div className="space-y-1">
+                                <div className="space-y-1 min-w-0">
                                     <Label htmlFor="gradient-color-2">Gradient Color 2</Label>
-                                    <div className="flex items-center space-x-2">
-                                        <div className="relative">
+                                    <div className="flex items-center gap-2 min-w-0">
+                                        <div className="relative shrink-0">
                                             <Input
                                                 id="gradient-color-2"
                                                 type="color"
@@ -254,7 +254,7 @@ const StrokeCustomization = () => {
                                             type="text"
                                             value={gradientStrokeColors.color2}
                                             onChange={(e) => handleGradientColorChange('color2', e)}
-                                            className="flex-grow"
+                                            className="min-w-0 flex-1"
                                         />
                                     </div>
                                 </div>

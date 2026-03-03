@@ -7,7 +7,7 @@ import ColorComponent from "./ColorComponent";
 import { Label } from "./ui/label";
 import { Input } from "./ui/input";
 import { Slider } from "./ui/slider";
-import { fabric } from "fabric";
+// fabric is loaded dynamically via window.fabric
 
 const CanvasSetting = () => {
   const { canvas, artboardRef, artboardWidth, artboardHeight, setArtboardWidth, setArtboardHeight } = useContext(CanvasContext);
@@ -108,7 +108,7 @@ const CanvasSetting = () => {
       const scaleY = abH / imgElement.height;
       const scale = Math.max(scaleX, scaleY);
 
-      const clipRect = new fabric.Rect({
+      const clipRect = new window.fabric.Rect({
         left: abLeft,
         top: abTop,
         width: abW,
@@ -116,7 +116,7 @@ const CanvasSetting = () => {
         absolutePositioned: true,
       });
 
-      const img = new fabric.Image(imgElement, {
+      const img = new window.fabric.Image(imgElement, {
         left: abLeft,
         top: abTop,
         scaleX: scale,
@@ -165,7 +165,7 @@ const CanvasSetting = () => {
       const scaleY = abH / imgElement.height;
       const scale = Math.max(scaleX, scaleY);
 
-      const clipRect = new fabric.Rect({
+      const clipRect = new window.fabric.Rect({
         left: abLeft,
         top: abTop,
         width: abW,
@@ -173,7 +173,7 @@ const CanvasSetting = () => {
         absolutePositioned: true,
       });
 
-      const img = new fabric.Image(imgElement, {
+      const img = new window.fabric.Image(imgElement, {
         left: abLeft,
         top: abTop,
         scaleX: scale,

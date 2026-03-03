@@ -10,6 +10,9 @@ const coreFonts = [
   "Lato:300,400,700",
   "Playfair Display:400,500,700",
   "Nunito:300,400,600,700",
+  "Amiri:400,700",
+  "Scheherazade New:400,700",
+  "Noto Sans Bengali:400,700",
 ];
 
 const extendedFonts = [
@@ -58,7 +61,8 @@ const extendedFonts = [
 
 export const allFontFamilies = [
   "Roboto", "Inter", "Poppins", "Open Sans", "Montserrat", "Lato",
-  "Playfair Display", "Nunito", "Raleway", "Merriweather", "Oswald",
+  "Playfair Display", "Nunito", "Amiri", "Scheherazade New", "Noto Sans Bengali",
+  "Raleway", "Merriweather", "Oswald",
   "Source Sans Pro", "Ubuntu", "Noto Sans", "Work Sans", "Bebas Neue",
   "Arimo", "PT Sans", "PT Serif", "Titillium Web", "Fira Sans", "Karla",
   "Josefin Sans", "Cairo", "Rubik", "Mulish", "IBM Plex Sans", "Quicksand",

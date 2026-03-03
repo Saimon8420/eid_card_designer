@@ -1,7 +1,7 @@
 import { useContext, useEffect, useState, useCallback, useRef } from 'react'
 import ActiveObjectContext from '../Context/activeObject/ObjectContext';
 import CanvasContext from '../Context/canvasContext/CanvasContext';
-import { fabric } from 'fabric';
+// fabric is loaded dynamically via window.fabric
 import { getGradientCoords, applyToObjectRecursively } from '@/lib/canvas-utils';
 import { Label } from '../ui/label';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '../ui/select';
@@ -31,7 +31,7 @@ const ApplyColor = () => {
             if (object.fill) {
                 if (typeof object.fill === "string") {
                     setColorType("color");
-                } else if (object.fill instanceof fabric.Gradient) {
+                } else if (object.fill instanceof window.fabric.Gradient) {
                     setColorType("gradient");
                 }
             }
@@ -83,7 +83,7 @@ const ApplyColor = () => {
                 const height = object?.height || 0;
                 const directionCoords = getGradientCoords(gradientDirection, width, height);
 
-                const gradient = new fabric.Gradient({
+                const gradient = new window.fabric.Gradient({
                     type: "linear",
                     gradientUnits: "pixels",
                     coords: directionCoords,
@@ -124,21 +124,21 @@ const ApplyColor = () => {
                             </TabsList>
 
                             <TabsContent value="color" className="space-y-4">
-                                <div className="space-y-2">
+                                <div className="space-y-2 min-w-0">
                                     <Label htmlFor="solidColor">Color</Label>
-                                    <div className="flex items-center space-x-2">
+                                    <div className="flex items-center gap-2 min-w-0">
                                         <Input
                                             id="solidColor"
                                             type="color"
                                             value={colorField === "fill" ? fillColor : backgroundColor}
                                             onChange={(e) => handleSolidColorChange(e.target.value)}
-                                            className="w-12 h-12 p-1 rounded-md"
+                                            className="w-10 h-10 p-1 rounded-md shrink-0"
                                         />
                                         <Input
                                             type="text"
                                             value={colorField === "fill" ? fillColor : backgroundColor}
                                             onChange={(e) => handleSolidColorChange(e.target.value)}
-                                            className="flex-grow"
+                                            className="min-w-0 flex-1"
                                         />
                                     </div>
                                 </div>
@@ -163,39 +163,39 @@ const ApplyColor = () => {
                                         </SelectContent>
                                     </Select>
                                 </div>
-                                <div className="space-y-2">
+                                <div className="space-y-2 min-w-0">
                                     <Label htmlFor="gradientColor1">Color 1</Label>
-                                    <div className="flex items-center space-x-2">
+                                    <div className="flex items-center gap-2 min-w-0">
                                         <Input
                                             id="gradientColor1"
                                             type="color"
                                             value={gradientFillColors.color1}
                                             onChange={(e) => handleGradientColorChange('color1', e.target.value)}
-                                            className="w-12 h-12 p-1 rounded-md"
+                                            className="w-10 h-10 p-1 rounded-md shrink-0"
                                         />
                                         <Input
                                             type="text"
                                             value={gradientFillColors.color1}
                                             onChange={(e) => handleGradientColorChange('color1', e.target.value)}
-                                            className="flex-grow"
+                                            className="min-w-0 flex-1"
                                         />
                                     </div>
                                 </div>
-                                <div className="space-y-2">
+                                <div className="space-y-2 min-w-0">
                                     <Label htmlFor="gradientColor2">Color 2</Label>
-                                    <div className="flex items-center space-x-2">
+                                    <div className="flex items-center gap-2 min-w-0">
                                         <Input
                                             id="gradientColor2"
                                             type="color"
                                             value={gradientFillColors.color2}
                                             onChange={(e) => handleGradientColorChange('color2', e.target.value)}
-                                            className="w-12 h-12 p-1 rounded-md"
+                                            className="w-10 h-10 p-1 rounded-md shrink-0"
                                         />
                                         <Input
                                             type="text"
                                             value={gradientFillColors.color2}
                                             onChange={(e) => handleGradientColorChange('color2', e.target.value)}
-                                            className="flex-grow"
+                                            className="min-w-0 flex-1"
                                         />
                                     </div>
                                 </div>

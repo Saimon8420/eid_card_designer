@@ -1,7 +1,7 @@
 import React, { useContext } from "react";
+import { motion, AnimatePresence } from "motion/react";
 import { ScrollArea } from "../ui/scroll-area";
 import { Separator } from "../ui/separator";
-import { BlurFade } from "../ui/blur-fade";
 import OpenContext from "../Context/openContext/OpenContext";
 import ActiveObjectContext from "../Context/activeObject/ObjectContext";
 import CanvasSetting from "../CanvasSetting";
@@ -13,48 +13,55 @@ const RightPropertiesPanel = React.memo(() => {
   const { rightPanelVisible } = useContext(OpenContext);
   const { activeObject } = useContext(ActiveObjectContext);
 
-  if (!rightPanelVisible) return null;
-
   return (
-    <div className="w-[280px] bg-card border-l border-sidebar-border flex flex-col shrink-0 animate-slide-in-right">
-      <ScrollArea className="flex-1">
-        <BlurFade duration={0.3} delay={0.05} direction="up">
-          <div className="p-3 space-y-1">
-            {/* Layers */}
-            <CollapsibleComponent text="Layers" defaultOpen={true}>
-              <div className="mt-2">
-                <LayersPanel />
-              </div>
-            </CollapsibleComponent>
+    <AnimatePresence>
+      {rightPanelVisible && (
+        <motion.div
+          key="right-panel"
+          initial={{ x: 280, opacity: 0 }}
+          animate={{ x: 0, opacity: 1 }}
+          exit={{ x: 280, opacity: 0 }}
+          transition={{ duration: 0.2, ease: "easeOut" }}
+          className="w-[280px] bg-card border-l border-sidebar-border flex flex-col shrink-0 overflow-hidden"
+        >
+          <ScrollArea className="flex-1">
+            <div className="p-3 space-y-1 min-w-0 w-full">
+              {/* Layers */}
+              <CollapsibleComponent text="Layers" defaultOpen={true}>
+                <div className="mt-2">
+                  <LayersPanel />
+                </div>
+              </CollapsibleComponent>
 
-            <Separator />
+              <Separator />
 
-            {/* Canvas Settings */}
-            <CollapsibleComponent text="Canvas Setting" defaultOpen={false}>
-              <div className="mt-2">
-                <CanvasSetting />
-              </div>
-            </CollapsibleComponent>
+              {/* Canvas Settings */}
+              <CollapsibleComponent text="Canvas Setting" defaultOpen={false}>
+                <div className="mt-2">
+                  <CanvasSetting />
+                </div>
+              </CollapsibleComponent>
 
-            <Separator />
+              <Separator />
 
-            {/* Object Customization */}
-            {activeObject ? (
-              <CustomizeShape />
-            ) : (
-              <div className="py-8 text-center">
-                <p className="text-sm text-muted-foreground">
-                  Select an object to edit its properties
-                </p>
-              </div>
-            )}
-          </div>
-        </BlurFade>
-      </ScrollArea>
-    </div>
+              {/* Object Customization */}
+              {activeObject ? (
+                <CustomizeShape />
+              ) : (
+                <div className="py-8 text-center">
+                  <p className="text-sm text-muted-foreground">
+                    Select an object to edit its properties
+                  </p>
+                </div>
+              )}
+            </div>
+          </ScrollArea>
+        </motion.div>
+      )}
+    </AnimatePresence>
   );
 });
 
-RightPropertiesPanel.displayName = 'RightPropertiesPanel';
+RightPropertiesPanel.displayName = "RightPropertiesPanel";
 
 export default RightPropertiesPanel;

@@ -1,7 +1,7 @@
 import { useContext, useRef, useState } from 'react'
 import CanvasContext from '../Context/canvasContext/CanvasContext'
 import { Button } from '@/components/ui/button'
-import { fabric } from 'fabric'
+// fabric is loaded dynamically via window.fabric
 import { getArtboardCenter } from '@/lib/canvas-utils'
 import { ImageIcon, Trash2 } from 'lucide-react'
 import { Label } from '@/components/ui/label'
@@ -107,7 +107,7 @@ const UploadImage = () => {
     const addImageToCanvas = (file) => {
         const blobUrl = URL.createObjectURL(file)
         const center = getArtboardCenter(canvas)
-        fabric.Image.fromURL(blobUrl, (img) => {
+        window.fabric.Image.fromURL(blobUrl, (img) => {
             img.set({
                 left: center.left,
                 top: center.top,

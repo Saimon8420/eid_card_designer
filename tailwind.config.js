@@ -47,6 +47,9 @@ export default {
           border: 'hsl(var(--sidebar-border))',
         },
         'canvas-area': 'hsl(var(--canvas-area))',
+        'eid-gold': 'hsl(var(--eid-gold))',
+        'eid-emerald': 'hsl(var(--eid-emerald))',
+        'eid-deep-blue': 'hsl(var(--eid-deep-blue))',
       },
       borderRadius: {
         lg: 'var(--radius)',
@@ -79,6 +82,22 @@ export default {
           '65%, 85%': { transform: 'translateZ(0) rotate(270deg)' },
           '100%': { transform: 'translateZ(0) rotate(360deg)' },
         },
+        sparkle: {
+          '0%, 100%': { opacity: '0.4', transform: 'scale(0.8)' },
+          '50%': { opacity: '1', transform: 'scale(1.2)' },
+        },
+        'shimmer-text': {
+          '0%': { backgroundPosition: '200% 50%' },
+          '100%': { backgroundPosition: '-200% 50%' },
+        },
+        'pulse-glow': {
+          '0%, 100%': { boxShadow: '0 0 20px hsl(45 90% 50% / 0.1)' },
+          '50%': { boxShadow: '0 0 40px hsl(45 90% 50% / 0.25)' },
+        },
+        float: {
+          '0%, 100%': { transform: 'translateY(0)' },
+          '50%': { transform: 'translateY(-8px)' },
+        },
       },
       animation: {
         'fade-in': 'fade-in 0.2s ease-out',
@@ -87,6 +106,10 @@ export default {
         'slide-up': 'slide-up 0.2s ease-out',
         'shimmer-slide': 'shimmer-slide var(--speed) ease-in-out infinite alternate',
         'spin-around': 'spin-around calc(var(--speed) * 2) infinite linear',
+        sparkle: 'sparkle 2s ease-in-out infinite',
+        'shimmer-text': 'shimmer-text 4s ease-in-out infinite',
+        'pulse-glow': 'pulse-glow 3s ease-in-out infinite',
+        float: 'float 3s ease-in-out infinite',
       },
     },
   },

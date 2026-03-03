@@ -1,7 +1,9 @@
 import "./App.css";
-import AppLayout from "./components/Layouts/AppLayout";
+import { Routes, Route } from "react-router-dom";
 import { Toaster } from "./components/ui/toaster";
 import { useFontLoader } from "./hooks/useFontLoader";
+import LandingPage from "./pages/LandingPage";
+import EditorPage from "./pages/EditorPage";
 
 function App() {
   useFontLoader();
@@ -9,7 +11,11 @@ function App() {
   return (
     <div className="h-screen overflow-hidden bg-background text-foreground">
       <Toaster />
-      <AppLayout />
+      <Routes>
+        <Route path="/" element={<LandingPage />} />
+        <Route path="/editor" element={<EditorPage />} />
+        <Route path="/editor/:templateId" element={<EditorPage />} />
+      </Routes>
     </div>
   );
 }

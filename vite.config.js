@@ -6,7 +6,7 @@ export default defineConfig({
   plugins: [react()],
   server: {
     host: true,
-    port: 5178,
+    port: 5179,
   },
   resolve: {
     alias: {
@@ -19,6 +19,7 @@ export default defineConfig({
         manualChunks: {
           fabric: ["fabric"],
           lucide: ["lucide-react"],
+          router: ["react-router-dom"],
           radix: [
             "@radix-ui/react-dialog",
             "@radix-ui/react-popover",

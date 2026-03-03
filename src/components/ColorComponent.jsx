@@ -5,7 +5,7 @@ import { Input } from '@/components/ui/input'
 import { Button } from '@/components/ui/button'
 import ColorContext from './Context/colorContext/ColorContext'
 import CanvasContext from './Context/canvasContext/CanvasContext'
-import { fabric } from 'fabric'
+// fabric is loaded dynamically via window.fabric
 import { getGradientCoords } from '@/lib/canvas-utils'
 
 const ColorComponent = () => {
@@ -50,7 +50,7 @@ const ColorComponent = () => {
             const coords = getGradientCoords(previewGradientDirection, abW, abH)
             if (coords) {
                 setDirectionCoords(coords)
-                const gradient = new fabric.Gradient({
+                const gradient = new window.fabric.Gradient({
                     type: "linear",
                     gradientUnits: "pixels",
                     coords: coords,
@@ -62,7 +62,7 @@ const ColorComponent = () => {
                 artboard.set("fill", gradient)
             }
         } else if (previewBackgroundType === "radial") {
-            const gradient = new fabric.Gradient({
+            const gradient = new window.fabric.Gradient({
                 type: "radial",
                 gradientUnits: "pixels",
                 coords: {

@@ -6,7 +6,7 @@ const ThemeContext = createContext({
   toggleTheme: () => {},
 });
 
-export function ThemeProvider({ children, defaultTheme = "dark", storageKey = "react-canvas-theme" }) {
+export function ThemeProvider({ children, defaultTheme = "dark", storageKey = "eid-card-designer-theme" }) {
   const [theme, setTheme] = useState(() => {
     if (typeof window !== "undefined") {
       return localStorage.getItem(storageKey) || defaultTheme;

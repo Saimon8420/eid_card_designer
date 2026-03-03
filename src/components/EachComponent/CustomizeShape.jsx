@@ -44,7 +44,7 @@ const CustomizeShape = () => {
   };
 
   return (
-    <div className="space-y-1">
+    <div className="space-y-1 min-w-0 overflow-hidden">
       {/* Actions Bar */}
       <div className="flex items-center justify-between py-1">
         <span className="text-xs font-medium text-muted-foreground">

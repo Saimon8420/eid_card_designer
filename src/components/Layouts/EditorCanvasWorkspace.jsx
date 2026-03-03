@@ -19,6 +19,8 @@ import {
 } from "../ui/tooltip";
 import { ZoomIn, ZoomOut, Maximize } from "lucide-react";
 import { useTheme } from "@/hooks/useTheme";
+import { CARD_SIZES } from "@/data/constants";
+import { templates } from "@/data/templates";
 
 const ARTBOARD_PADDING = 60;
 const MIN_ZOOM = 0.1;
@@ -31,7 +33,7 @@ function getCanvasAreaColor() {
   return hsl ? `hsl(${hsl})` : "#1e1e22";
 }
 
-export function CanvasWorkspace({ selectedRatio }) {
+export function EditorCanvasWorkspace({ cardSize, templateId }) {
   const {
     canvasRef,
     canvas,
@@ -56,32 +58,25 @@ export function CanvasWorkspace({ selectedRatio }) {
   const workspaceRef = useRef(null);
   const clipRectRef = useRef(null);
 
-  // Zoom/Pan refs
   const isPanningRef = useRef(false);
   const lastPanPointRef = useRef(null);
   const spaceHeldRef = useRef(false);
-
-  // Clipboard for copy/paste
   const clipboardRef = useRef(null);
-
-  // Snap guides
   const activeGuidesRef = useRef([]);
-
-  // Debounce timer for history saves
   const saveTimerRef = useRef(null);
+  const templateLoadedRef = useRef(false);
 
-  // History hook
-  const { saveState, undo, redo, canUndo, canRedo, isRestoringRef } = useCanvasHistory({
-    clipRectRef,
-    artboardRef,
-    setArtboardWidth,
-    setArtboardHeight,
-  });
+  const { saveState, undo, redo, canUndo, canRedo, isRestoringRef } =
+    useCanvasHistory({
+      clipRectRef,
+      artboardRef,
+      setArtboardWidth,
+      setArtboardHeight,
+    });
 
   // Update canvas background when theme changes
   useEffect(() => {
     if (!canvas) return;
-    // Small delay to let CSS variables update after class toggle
     const timer = setTimeout(() => {
       canvas.backgroundColor = getCanvasAreaColor();
       canvas.requestRenderAll();
@@ -111,22 +106,35 @@ export function CanvasWorkspace({ selectedRatio }) {
       canvas.discardActiveObject();
       setActiveObject(null);
     };
-  }, [canvas, undo, redo, undoRef, redoRef, setCanUndoState, setCanRedoState, setActiveObject]);
+  }, [
+    canvas,
+    undo,
+    redo,
+    undoRef,
+    redoRef,
+    setCanUndoState,
+    setCanRedoState,
+    setActiveObject,
+  ]);
 
-  const debouncedSave = useCallback((fabricCanvas) => {
-    if (saveTimerRef.current) clearTimeout(saveTimerRef.current);
-    saveTimerRef.current = setTimeout(() => {
-      const state = saveState(fabricCanvas);
-      if (state) {
-        setCanUndoState(state.canUndo);
-        setCanRedoState(state.canRedo);
-      }
-    }, 300);
-  }, [saveState, setCanUndoState, setCanRedoState]);
+  const debouncedSave = useCallback(
+    (fabricCanvas) => {
+      if (saveTimerRef.current) clearTimeout(saveTimerRef.current);
+      saveTimerRef.current = setTimeout(() => {
+        const state = saveState(fabricCanvas);
+        if (state) {
+          setCanUndoState(state.canUndo);
+          setCanRedoState(state.canRedo);
+        }
+      }, 300);
+    },
+    [saveState, setCanUndoState, setCanRedoState]
+  );
 
-  const getRatioValue = (ratio) => {
-    const [width, height] = ratio.split(":").map(Number);
-    return width / height;
+  const getSizeRatio = (sizeId) => {
+    const size = CARD_SIZES.find((s) => s.id === sizeId);
+    if (!size) return 1;
+    return size.width / size.height;
   };
 
   // Load fabric.js
@@ -136,7 +144,6 @@ export function CanvasWorkspace({ selectedRatio }) {
     });
   }, []);
 
-  // Update the shared clip rect to match artboard bounds
   const updateClipRect = useCallback((artboard) => {
     if (!artboard || !window.fabric) return;
 
@@ -163,7 +170,6 @@ export function CanvasWorkspace({ selectedRatio }) {
     }
   }, []);
 
-  // Apply clipPath to all existing user objects
   const applyClipToAllObjects = useCallback((fabricCanvas) => {
     if (!fabricCanvas || !clipRectRef.current) return;
     fabricCanvas.getObjects().forEach((obj) => {
@@ -172,9 +178,8 @@ export function CanvasWorkspace({ selectedRatio }) {
     });
   }, []);
 
-  // Create or update the artboard rect
   const createArtboard = useCallback(
-    (fabricCanvas, workspaceW, workspaceH, ratio) => {
+    (fabricCanvas, workspaceW, workspaceH, sizeId) => {
       if (!fabricCanvas || !workspaceW || !workspaceH) return;
 
       const existing = fabricCanvas
@@ -184,7 +189,7 @@ export function CanvasWorkspace({ selectedRatio }) {
         fabricCanvas.remove(existing);
       }
 
-      const ratioValue = getRatioValue(ratio);
+      const ratioValue = getSizeRatio(sizeId);
 
       const availW = workspaceW - ARTBOARD_PADDING * 2;
       const availH = workspaceH - ARTBOARD_PADDING * 2;
@@ -243,7 +248,13 @@ export function CanvasWorkspace({ selectedRatio }) {
 
       fabricCanvas.renderAll();
     },
-    [artboardRef, setArtboardWidth, setArtboardHeight, updateClipRect, applyClipToAllObjects]
+    [
+      artboardRef,
+      setArtboardWidth,
+      setArtboardHeight,
+      updateClipRect,
+      applyClipToAllObjects,
+    ]
   );
 
   const repositionArtboardImage = (img, artboard) => {
@@ -267,6 +278,112 @@ export function CanvasWorkspace({ selectedRatio }) {
       });
     }
   };
+
+  // Load template onto canvas
+  const loadTemplate = useCallback(
+    (fabricCanvas, tplId) => {
+      if (!fabricCanvas || !tplId) return;
+      const template = templates.find((t) => t.id === tplId);
+      if (!template) return;
+
+      const json = template.canvasJSON;
+
+      fabricCanvas.loadFromJSON(json, () => {
+        // Re-find artboard and rebuild clip system
+        const artboard = fabricCanvas
+          .getObjects()
+          .find((o) => o.name === "__artboard");
+        if (artboard) {
+          artboard.set({ selectable: false, evented: false });
+
+          // Scale artboard to fit workspace
+          if (workspaceRef.current) {
+            const workspaceW = workspaceRef.current.offsetWidth;
+            const workspaceH = workspaceRef.current.offsetHeight;
+            const availW = workspaceW - ARTBOARD_PADDING * 2;
+            const availH = workspaceH - ARTBOARD_PADDING * 2;
+
+            // Template artboard is 1080x1080, scale to fit
+            const origW = artboard.width * artboard.scaleX;
+            const origH = artboard.height * artboard.scaleY;
+            const ratio = origW / origH;
+
+            let fitW, fitH;
+            if (availW / availH > ratio) {
+              fitH = availH;
+              fitW = fitH * ratio;
+            } else {
+              fitW = availW;
+              fitH = fitW / ratio;
+            }
+
+            const scaleFactor = fitW / origW;
+
+            // Reposition all objects relative to workspace center
+            const centerX = workspaceW / 2;
+            const centerY = workspaceH / 2;
+            const origCenterX = artboard.left;
+            const origCenterY = artboard.top;
+
+            fabricCanvas.getObjects().forEach((obj) => {
+              const dx = obj.left - origCenterX;
+              const dy = obj.top - origCenterY;
+              obj.set({
+                left: centerX + dx * scaleFactor,
+                top: centerY + dy * scaleFactor,
+                scaleX: (obj.scaleX || 1) * scaleFactor,
+                scaleY: (obj.scaleY || 1) * scaleFactor,
+              });
+              obj.setCoords();
+            });
+
+            artboard.set({
+              left: centerX,
+              top: centerY,
+            });
+
+            artboardRef.current = artboard;
+            setArtboardWidth(artboard.width * artboard.scaleX);
+            setArtboardHeight(artboard.height * artboard.scaleY);
+          }
+
+          // Add shadow
+          artboard.shadow = new window.fabric.Shadow({
+            color: "rgba(0,0,0,0.3)",
+            blur: 20,
+            offsetX: 0,
+            offsetY: 4,
+          });
+
+          fabricCanvas.sendToBack(artboard);
+
+          // Rebuild clip system
+          updateClipRect(artboard);
+          applyClipToAllObjects(fabricCanvas);
+
+          // Fix z-order
+          const bgImg = fabricCanvas
+            .getObjects()
+            .find((o) => o.name === "__artboard_bg");
+          if (bgImg) {
+            const artIdx = fabricCanvas.getObjects().indexOf(artboard);
+            bgImg.moveTo(artIdx + 1);
+          }
+        }
+
+        // Set workspace background
+        fabricCanvas.backgroundColor = getCanvasAreaColor();
+        fabricCanvas.renderAll();
+      });
+    },
+    [
+      artboardRef,
+      setArtboardWidth,
+      setArtboardHeight,
+      updateClipRect,
+      applyClipToAllObjects,
+    ]
+  );
 
   // --- Zoom helpers ---
   const handleZoomIn = useCallback(() => {
@@ -292,7 +409,6 @@ export function CanvasWorkspace({ selectedRatio }) {
     canvas.setViewportTransform([1, 0, 0, 1, 0, 0]);
     setZoomLevel(1);
 
-    // Recenter artboard
     if (workspaceRef.current) {
       const workspaceW = workspaceRef.current.offsetWidth;
       const workspaceH = workspaceRef.current.offsetHeight;
@@ -303,9 +419,13 @@ export function CanvasWorkspace({ selectedRatio }) {
         updateClipRect(artboard);
         applyClipToAllObjects(canvas);
 
-        const bgImg = canvas.getObjects().find((o) => o.name === "__artboard_bg");
+        const bgImg = canvas
+          .getObjects()
+          .find((o) => o.name === "__artboard_bg");
         if (bgImg) repositionArtboardImage(bgImg, artboard);
-        const overlayImg = canvas.getObjects().find((o) => o.name === "__artboard_overlay");
+        const overlayImg = canvas
+          .getObjects()
+          .find((o) => o.name === "__artboard_overlay");
         if (overlayImg) repositionArtboardImage(overlayImg, artboard);
       }
     }
@@ -346,17 +466,31 @@ export function CanvasWorkspace({ selectedRatio }) {
         }
       });
 
-      // Create initial artboard
-      createArtboard(fc, workspaceW, workspaceH, selectedRatio);
-
-      // Save initial history state
-      setTimeout(() => {
-        const state = saveState(fc);
-        if (state) {
-          setCanUndoState(state.canUndo);
-          setCanRedoState(state.canRedo);
-        }
-      }, 100);
+      // If template, load it; otherwise create blank artboard
+      if (templateId && !templateLoadedRef.current) {
+        templateLoadedRef.current = true;
+        // Create artboard first as fallback, then load template
+        createArtboard(fc, workspaceW, workspaceH, cardSize);
+        setTimeout(() => {
+          loadTemplate(fc, templateId);
+          setTimeout(() => {
+            const state = saveState(fc);
+            if (state) {
+              setCanUndoState(state.canUndo);
+              setCanRedoState(state.canRedo);
+            }
+          }, 200);
+        }, 100);
+      } else {
+        createArtboard(fc, workspaceW, workspaceH, cardSize);
+        setTimeout(() => {
+          const state = saveState(fc);
+          if (state) {
+            setCanUndoState(state.canUndo);
+            setCanRedoState(state.canRedo);
+          }
+        }, 100);
+      }
     }
   }, []);
 
@@ -364,7 +498,6 @@ export function CanvasWorkspace({ selectedRatio }) {
   useEffect(() => {
     const updateCanvasSize = () => {
       if (!workspaceRef.current || !canvas) return;
-      // Guard: skip if canvas was disposed (StrictMode double-mount)
       if (!canvas.lowerCanvasEl) return;
 
       const newWidth = workspaceRef.current.offsetWidth;
@@ -375,16 +508,12 @@ export function CanvasWorkspace({ selectedRatio }) {
       setCanvasWidth(newWidth);
       setCanvasHeight(newHeight);
 
-      // Only recenter artboard when not zoomed
       if (Math.abs(zoomLevel - 1) < 0.01) {
         const artboard = canvas
           .getObjects()
           .find((o) => o.name === "__artboard");
         if (artboard) {
-          artboard.set({
-            left: newWidth / 2,
-            top: newHeight / 2,
-          });
+          artboard.set({ left: newWidth / 2, top: newHeight / 2 });
           artboard.setCoords();
           artboardRef.current = artboard;
 
@@ -394,15 +523,11 @@ export function CanvasWorkspace({ selectedRatio }) {
           const bgImg = canvas
             .getObjects()
             .find((o) => o.name === "__artboard_bg");
-          if (bgImg) {
-            repositionArtboardImage(bgImg, artboard);
-          }
+          if (bgImg) repositionArtboardImage(bgImg, artboard);
           const overlayImg = canvas
             .getObjects()
             .find((o) => o.name === "__artboard_overlay");
-          if (overlayImg) {
-            repositionArtboardImage(overlayImg, artboard);
-          }
+          if (overlayImg) repositionArtboardImage(overlayImg, artboard);
         }
       }
 
@@ -424,19 +549,19 @@ export function CanvasWorkspace({ selectedRatio }) {
     zoomLevel,
   ]);
 
-  // Handle aspect ratio changes
+  // Handle card size changes
   useEffect(() => {
     if (!canvas || !canvas.lowerCanvasEl || !workspaceRef.current) return;
     const workspaceW = workspaceRef.current.offsetWidth;
     const workspaceH = workspaceRef.current.offsetHeight;
-    createArtboard(canvas, workspaceW, workspaceH, selectedRatio);
-  }, [selectedRatio, canvas, createArtboard]);
+    createArtboard(canvas, workspaceW, workspaceH, cardSize);
+  }, [cardSize, canvas, createArtboard]);
 
   // Canvas event listeners (mouse/touch for active object)
   useEffect(() => {
     if (!canvas) return;
 
-    const handleMouseDown = (event) => {
+    const handleMouseDown = () => {
       const activeObject = canvas.getActiveObject();
       setActiveObject(activeObject || null);
     };
@@ -454,7 +579,6 @@ export function CanvasWorkspace({ selectedRatio }) {
   useEffect(() => {
     if (!canvas) return;
 
-    // Ctrl+Scroll zoom
     const handleWheel = (opt) => {
       const e = opt.e;
       if (!e.ctrlKey && !e.metaKey) return;
@@ -471,7 +595,6 @@ export function CanvasWorkspace({ selectedRatio }) {
       canvas.renderAll();
     };
 
-    // Space+Drag pan
     const handleMouseDownPan = (opt) => {
       if (!spaceHeldRef.current) return;
       isPanningRef.current = true;
@@ -597,7 +720,7 @@ export function CanvasWorkspace({ selectedRatio }) {
       canvas.renderAll();
     };
 
-    const handleAfterRender = (opt) => {
+    const handleAfterRender = () => {
       if (activeGuidesRef.current.length > 0) {
         drawGuides(canvas.getContext(), activeGuidesRef.current, canvas);
       }
@@ -625,14 +748,12 @@ export function CanvasWorkspace({ selectedRatio }) {
 
       const isCtrl = e.ctrlKey || e.metaKey;
 
-      // Delete / Backspace
       if (e.key === "Delete" || e.key === "Backspace") {
         e.preventDefault();
         removeActiveObjects(canvas, setActiveObject);
         return;
       }
 
-      // Ctrl+A — select all user objects
       if (isCtrl && e.key === "a") {
         e.preventDefault();
         const userObjs = getUserObjects(canvas);
@@ -645,7 +766,6 @@ export function CanvasWorkspace({ selectedRatio }) {
         return;
       }
 
-      // Ctrl+C — copy
       if (isCtrl && e.key === "c" && !e.shiftKey) {
         e.preventDefault();
         const activeObj = canvas.getActiveObject();
@@ -657,7 +777,6 @@ export function CanvasWorkspace({ selectedRatio }) {
         return;
       }
 
-      // Ctrl+V — paste
       if (isCtrl && e.key === "v" && !e.shiftKey) {
         e.preventDefault();
         if (!clipboardRef.current) return;
@@ -678,43 +797,42 @@ export function CanvasWorkspace({ selectedRatio }) {
         return;
       }
 
-      // Ctrl+D — duplicate
       if (isCtrl && e.key === "d") {
         e.preventDefault();
         duplicateActiveObject(canvas, setActiveObject);
         return;
       }
 
-      // Ctrl+G — group
       if (isCtrl && e.key === "g" && !e.shiftKey) {
         e.preventDefault();
         groupSelectedObjects(canvas, setActiveObject);
         return;
       }
 
-      // Ctrl+Shift+G — ungroup
       if (isCtrl && e.key === "G" && e.shiftKey) {
         e.preventDefault();
         ungroupSelectedObjects(canvas, setActiveObject);
         return;
       }
 
-      // Ctrl+Z — undo
       if (isCtrl && e.key === "z" && !e.shiftKey) {
         e.preventDefault();
         undoRef.current?.();
         return;
       }
 
-      // Ctrl+Shift+Z or Ctrl+Y — redo
-      if ((isCtrl && e.key === "Z" && e.shiftKey) || (isCtrl && e.key === "y")) {
+      if (
+        (isCtrl && e.key === "Z" && e.shiftKey) ||
+        (isCtrl && e.key === "y")
+      ) {
         e.preventDefault();
         redoRef.current?.();
         return;
       }
 
-      // Arrow keys — nudge
-      if (["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight"].includes(e.key)) {
+      if (
+        ["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight"].includes(e.key)
+      ) {
         const activeObj = canvas.getActiveObject();
         if (!activeObj) return;
         if (activeObj.name && activeObj.name.startsWith("__artboard")) return;
@@ -737,7 +855,6 @@ export function CanvasWorkspace({ selectedRatio }) {
         }
         activeObj.setCoords();
         canvas.renderAll();
-        // Trigger modified for undo history
         canvas.fire("object:modified", { target: activeObj });
         return;
       }
@@ -821,4 +938,4 @@ export function CanvasWorkspace({ selectedRatio }) {
   );
 }
 
-export default CanvasWorkspace;
+export default EditorCanvasWorkspace;
