@@ -9,7 +9,9 @@ import {
   duplicateActiveObject,
   groupSelectedObjects,
   ungroupSelectedObjects,
+  loadSvgOverlays,
 } from "@/lib/canvas-utils";
+import { islamicAssets } from "@/data/islamic-assets";
 import { calculateSnap, drawGuides } from "@/lib/snap-utils";
 import { Button } from "../ui/button";
 import {
@@ -345,6 +347,15 @@ export function EditorCanvasWorkspace({ cardSize, templateId }) {
             artboardRef.current = artboard;
             setArtboardWidth(artboard.width * artboard.scaleX);
             setArtboardHeight(artboard.height * artboard.scaleY);
+
+            // Load SVG illustration overlays if template has them
+            if (template.svgOverlays) {
+              const resolved = template.svgOverlays.map((o) => ({
+                ...o,
+                svg: islamicAssets.find((a) => a.id === o.assetId)?.svg,
+              }));
+              loadSvgOverlays(fabricCanvas, resolved, scaleFactor, centerX, centerY);
+            }
           }
 
           // Add shadow

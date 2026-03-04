@@ -11,6 +11,7 @@ export const ASSET_CATEGORIES = [
   { id: "calligraphy", label: "Text Art" },
   { id: "borders", label: "Borders" },
   { id: "ornaments", label: "Ornaments" },
+  { id: "illustrations", label: "Illustrations" },
 ];
 
 export const islamicAssets = [
@@ -1188,5 +1189,341 @@ export const islamicAssets = [
     name: "Tassle",
     category: "ornaments",
     svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="currentColor"><line x1="50" y1="0" x2="50" y2="18" stroke="currentColor" stroke-width="2"/><circle cx="50" cy="22" r="6"/><rect x="42" y="28" width="16" height="10" rx="3"/><line x1="43" y1="38" x2="40" y2="90" stroke="currentColor" stroke-width="2"/><line x1="46" y1="38" x2="44" y2="92" stroke="currentColor" stroke-width="2"/><line x1="50" y1="38" x2="50" y2="95" stroke="currentColor" stroke-width="2"/><line x1="54" y1="38" x2="56" y2="92" stroke="currentColor" stroke-width="2"/><line x1="57" y1="38" x2="60" y2="90" stroke="currentColor" stroke-width="2"/></svg>`,
+  },
+
+  // ============================================================
+  // --- ILLUSTRATIONS (detailed Islamic illustrations) ---
+  // ============================================================
+
+  // ── Mosque Illustrations ──────────────────────────────────────
+  {
+    id: "illust-grand-mosque",
+    name: "Grand Mosque",
+    category: "illustrations",
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 160" fill="currentColor"><path d="M100 10c-20 0-35 18-35 35h70c0-17-15-35-35-35z"/><circle cx="100" cy="8" r="3"/><rect x="68" y="45" width="64" height="5"/><rect x="72" y="50" width="56" height="60"/><rect x="60" y="110" width="80" height="8" rx="2"/><rect x="50" y="118" width="100" height="4"/><rect x="45" y="122" width="110" height="38" rx="2"/><rect x="88" y="130" width="24" height="30" rx="12 12 0 0"/><rect x="55" y="135" width="14" height="18" rx="7 7 0 0" opacity="0.6"/><rect x="131" y="135" width="14" height="18" rx="7 7 0 0" opacity="0.6"/><rect x="22" y="40" width="8" height="120"/><rect x="170" y="40" width="8" height="120"/><path d="M26 40c-6 0-10-8-10-15s4-15 10-15 10 8 10 15-4 15-10 15z"/><path d="M174 40c-6 0-10-8-10-15s4-15 10-15 10 8 10 15-4 15-10 15z"/><circle cx="26" cy="8" r="2.5"/><circle cx="174" cy="8" r="2.5"/><line x1="26" y1="5" x2="26" y2="0" stroke="currentColor" stroke-width="1.5"/><line x1="174" y1="5" x2="174" y2="0" stroke="currentColor" stroke-width="1.5"/></svg>`,
+  },
+  {
+    id: "illust-mosque-skyline",
+    name: "Mosque Skyline",
+    category: "illustrations",
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 100" fill="currentColor"><rect x="0" y="70" width="240" height="30"/><path d="M30 70V40h8v30z"/><path d="M34 40c-5 0-8-6-8-12s3-12 8-12 8 6 8 12-3 12-8 12z"/><circle cx="34" cy="14" r="2"/><path d="M70 70V30c0-15 15-25 30-25s30 10 30 25v40z"/><rect x="90" y="50" width="20" height="20" rx="10 10 0 0" opacity="0.15"/><path d="M145 70V45h6v25z"/><path d="M148 45c-4 0-7-5-7-10s3-10 7-10 7 5 7 10-3 10-7 10z"/><circle cx="148" cy="23" r="1.5"/><path d="M170 70V35c0-12 12-20 25-20s25 8 25 20v35z"/><rect x="187" y="52" width="16" height="18" rx="8 8 0 0" opacity="0.15"/><circle cx="100" cy="8" r="2.5"/><line x1="100" y1="5" x2="100" y2="0" stroke="currentColor" stroke-width="1.5"/><circle cx="195" cy="17" r="2"/><line x1="195" y1="15" x2="195" y2="10" stroke="currentColor" stroke-width="1.5"/></svg>`,
+  },
+  {
+    id: "illust-mosque-dome",
+    name: "Mosque Dome Detail",
+    category: "illustrations",
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="currentColor"><path d="M60 15c-30 0-50 25-50 50h100c0-25-20-50-50-50z"/><rect x="12" y="65" width="96" height="8" rx="2"/><rect x="8" y="73" width="104" height="6"/><rect x="52" y="79" width="16" height="30"/><rect x="20" y="79" width="12" height="20" rx="6 6 0 0" opacity="0.6"/><rect x="88" y="79" width="12" height="20" rx="6 6 0 0" opacity="0.6"/><rect x="20" y="99" width="80" height="6"/><rect x="15" y="105" width="90" height="15" rx="2"/><circle cx="60" cy="12" r="4"/><line x1="60" y1="8" x2="60" y2="0" stroke="currentColor" stroke-width="2"/><path d="M60 30a15 15 0 0 1 15 15H45a15 15 0 0 1 15-15z" opacity="0.15"/></svg>`,
+  },
+  {
+    id: "illust-masjid-nabawi",
+    name: "Masjid Nabawi Style",
+    category: "illustrations",
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 130" fill="currentColor"><rect x="40" y="90" width="160" height="40" rx="2"/><path d="M120 30c-25 0-45 20-45 40h90c0-20-20-40-45-40z"/><rect x="78" y="70" width="84" height="8" rx="2"/><rect x="75" y="78" width="90" height="12"/><circle cx="120" cy="28" r="3.5"/><line x1="120" y1="24" x2="120" y2="15" stroke="currentColor" stroke-width="2"/><rect x="108" y="100" width="24" height="30" rx="12 12 0 0"/><rect x="55" y="100" width="14" height="22" rx="7 7 0 0" opacity="0.5"/><rect x="171" y="100" width="14" height="22" rx="7 7 0 0" opacity="0.5"/><rect x="28" y="30" width="7" height="100"/><rect x="205" y="30" width="7" height="100"/><path d="M31.5 30c-5 0-9-7-9-14s4-14 9-14 9 7 9 14-4 14-9 14z"/><path d="M208.5 30c-5 0-9-7-9-14s4-14 9-14 9 7 9 14-4 14-9 14z"/><circle cx="31.5" cy="0" r="2"/><circle cx="208.5" cy="0" r="2"/><rect x="10" y="25" width="6" height="105"/><rect x="224" y="25" width="6" height="105"/><path d="M13 25c-4 0-7-6-7-12s3-12 7-12 7 6 7 12-3 12-7 12z"/><path d="M227 25c-4 0-7-6-7-12s3-12 7-12 7 6 7 12-3 12-7 12z"/><circle cx="13" cy="0" r="1.5"/><circle cx="227" cy="0" r="1.5"/></svg>`,
+  },
+
+  // ── Lantern Illustrations ─────────────────────────────────────
+  {
+    id: "illust-hanging-lanterns",
+    name: "Hanging Lanterns Row",
+    category: "illustrations",
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 120" fill="currentColor"><g><line x1="40" y1="0" x2="40" y2="20" stroke="currentColor" stroke-width="1.5"/><rect x="32" y="18" width="16" height="4" rx="2"/><rect x="30" y="22" width="20" height="35" rx="3"/><path d="M30 40h20" stroke="currentColor" stroke-width="0.5" fill="none"/><path d="M30 48h20" stroke="currentColor" stroke-width="0.5" fill="none"/><rect x="34" y="57" width="12" height="4" rx="2"/><path d="M40 61v8" stroke="currentColor" stroke-width="1.5"/><circle cx="40" cy="71" r="2"/></g><g><line x1="100" y1="0" x2="100" y2="12" stroke="currentColor" stroke-width="1.5"/><rect x="90" y="10" width="20" height="5" rx="2.5"/><rect x="87" y="15" width="26" height="45" rx="4"/><path d="M87 28h26" stroke="currentColor" stroke-width="0.5" fill="none"/><path d="M87 38h26" stroke="currentColor" stroke-width="0.5" fill="none"/><path d="M87 48h26" stroke="currentColor" stroke-width="0.5" fill="none"/><rect x="92" y="60" width="16" height="5" rx="2.5"/><path d="M100 65v10" stroke="currentColor" stroke-width="1.5"/><circle cx="100" cy="77" r="2.5"/></g><g><line x1="160" y1="0" x2="160" y2="16" stroke="currentColor" stroke-width="1.5"/><rect x="153" y="14" width="14" height="4" rx="2"/><rect x="151" y="18" width="18" height="30" rx="2.5"/><path d="M151 30h18" stroke="currentColor" stroke-width="0.5" fill="none"/><path d="M151 38h18" stroke="currentColor" stroke-width="0.5" fill="none"/><rect x="155" y="48" width="10" height="3" rx="1.5"/><path d="M160 51v7" stroke="currentColor" stroke-width="1.5"/><circle cx="160" cy="60" r="2"/></g></svg>`,
+  },
+  {
+    id: "illust-ornate-lantern",
+    name: "Ornate Lantern",
+    category: "illustrations",
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 150" fill="currentColor"><line x1="40" y1="0" x2="40" y2="15" stroke="currentColor" stroke-width="2"/><circle cx="40" cy="18" r="4"/><rect x="28" y="22" width="24" height="6" rx="3"/><path d="M25 28c0 0-5 15-5 35s5 35 5 35h30c0 0 5-15 5-35s-5-35-5-35z"/><path d="M25 48h30" stroke="currentColor" stroke-width="0.8" fill="none" opacity="0.4"/><path d="M23 63h34" stroke="currentColor" stroke-width="0.8" fill="none" opacity="0.4"/><path d="M25 78h30" stroke="currentColor" stroke-width="0.8" fill="none" opacity="0.4"/><rect x="33" y="55" width="14" height="20" rx="7 7 0 0" fill="none" stroke="currentColor" stroke-width="1" opacity="0.3"/><rect x="28" y="98" width="24" height="6" rx="3"/><path d="M34 104v10l6 8 6-8v-10" stroke="currentColor" stroke-width="1.5" fill="none"/><circle cx="40" cy="125" r="3"/><path d="M37 128l-3 10M40 128v12M43 128l3 10" stroke="currentColor" stroke-width="1"/></svg>`,
+  },
+  {
+    id: "illust-lantern-cluster",
+    name: "Lantern Cluster",
+    category: "illustrations",
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 140" fill="currentColor"><g opacity="0.7"><line x1="30" y1="0" x2="30" y2="25" stroke="currentColor" stroke-width="1.5"/><rect x="22" y="24" width="16" height="40" rx="8"/><rect x="25" y="64" width="10" height="3" rx="1.5"/><circle cx="30" cy="72" r="2"/></g><g><line x1="70" y1="0" x2="70" y2="15" stroke="currentColor" stroke-width="1.5"/><rect x="58" y="13" width="24" height="55" rx="4"/><path d="M58 30h24M58 43h24M58 56h24" stroke="currentColor" stroke-width="0.5" fill="none" opacity="0.3"/><rect x="63" y="68" width="14" height="4" rx="2"/><path d="M70 72v8" stroke="currentColor" stroke-width="1.5"/><circle cx="70" cy="83" r="2.5"/></g><g><line x1="110" y1="0" x2="110" y2="10" stroke="currentColor" stroke-width="1.5"/><rect x="100" y="8" width="20" height="50" rx="10"/><path d="M100 25h20M100 38h20" stroke="currentColor" stroke-width="0.5" fill="none" opacity="0.3"/><rect x="104" y="58" width="12" height="3" rx="1.5"/><circle cx="110" cy="66" r="2"/></g><g opacity="0.7"><line x1="150" y1="0" x2="150" y2="20" stroke="currentColor" stroke-width="1.5"/><rect x="143" y="18" width="14" height="35" rx="7"/><rect x="146" y="53" width="8" height="3" rx="1.5"/><circle cx="150" cy="60" r="2"/></g></svg>`,
+  },
+
+  // ── Moon & Stars Illustrations ────────────────────────────────
+  {
+    id: "illust-crescent-stars-scene",
+    name: "Crescent & Stars Scene",
+    category: "illustrations",
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 120" fill="currentColor"><circle cx="80" cy="50" r="40"/><circle cx="95" cy="38" r="35" fill="white"/><path d="M30 25l2.5 7.7h8.1l-6.6 4.8 2.5 7.7-6.5-4.7-6.5 4.7 2.5-7.7-6.6-4.8h8.1z" opacity="0.8"/><path d="M130 15l2 6h6.3l-5.1 3.7 2 6-5.2-3.8-5.2 3.8 2-6-5.1-3.7h6.3z" opacity="0.6"/><path d="M45 80l1.5 4.6h4.8l-3.9 2.8 1.5 4.6-3.9-2.8-3.9 2.8 1.5-4.6-3.9-2.8h4.8z" opacity="0.5"/><path d="M120 70l1.5 4.6h4.8l-3.9 2.8 1.5 4.6-3.9-2.8-3.9 2.8 1.5-4.6-3.9-2.8h4.8z" opacity="0.7"/><circle cx="20" cy="60" r="1.5" opacity="0.4"/><circle cx="145" cy="50" r="1.5" opacity="0.4"/><circle cx="60" cy="10" r="1.5" opacity="0.3"/><circle cx="110" cy="95" r="1.5" opacity="0.3"/></svg>`,
+  },
+  {
+    id: "illust-night-sky",
+    name: "Night Sky Scene",
+    category: "illustrations",
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 100" fill="currentColor"><circle cx="160" cy="30" r="25"/><circle cx="172" cy="22" r="22" fill="white"/><path d="M20 15l2 6h6l-5 3.5 2 6-5-3.5-5 3.5 2-6-5-3.5h6z" opacity="0.7"/><path d="M50 30l1.5 4.5h4.7l-3.8 2.8 1.5 4.5-3.9-2.8-3.9 2.8 1.5-4.5-3.8-2.8h4.7z" opacity="0.5"/><path d="M90 10l1.5 4.5h4.7l-3.8 2.8 1.5 4.5-3.9-2.8-3.9 2.8 1.5-4.5-3.8-2.8h4.7z" opacity="0.6"/><path d="M120 50l1 3h3.2l-2.6 1.9 1 3-2.6-1.9-2.6 1.9 1-3-2.6-1.9h3.2z" opacity="0.4"/><circle cx="30" cy="50" r="1.5" opacity="0.3"/><circle cx="70" cy="60" r="1" opacity="0.3"/><circle cx="100" cy="40" r="1.5" opacity="0.25"/><circle cx="140" cy="65" r="1" opacity="0.3"/><circle cx="180" cy="60" r="1" opacity="0.2"/><circle cx="60" cy="15" r="1" opacity="0.2"/><circle cx="110" cy="25" r="1" opacity="0.2"/></svg>`,
+  },
+
+  // ── Kaaba Illustration ────────────────────────────────────────
+  {
+    id: "illust-kaaba",
+    name: "Kaaba",
+    category: "illustrations",
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="currentColor"><path d="M20 40l40-20 40 20v60H20z"/><rect x="20" y="60" width="80" height="12" opacity="0.3"/><line x1="60" y1="20" x2="60" y2="100" stroke="currentColor" stroke-width="0.5" opacity="0.2"/><rect x="50" y="75" width="20" height="25" rx="10 10 0 0" fill="none" stroke="currentColor" stroke-width="1.5" opacity="0.4"/><path d="M20 100h80" stroke="currentColor" stroke-width="2"/><path d="M15 105h90" stroke="currentColor" stroke-width="1" opacity="0.3"/></svg>`,
+  },
+  {
+    id: "illust-kaaba-detail",
+    name: "Kaaba Detailed",
+    category: "illustrations",
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 140" fill="currentColor"><path d="M25 45l45-22 45 22v70H25z"/><rect x="25" y="65" width="90" height="14" opacity="0.25"/><rect x="25" y="65" width="90" height="2" opacity="0.5"/><rect x="25" y="77" width="90" height="2" opacity="0.5"/><rect x="60" y="85" width="20" height="30" rx="10 10 0 0" fill="none" stroke="currentColor" stroke-width="2" opacity="0.4"/><rect x="35" y="50" width="12" height="15" rx="6 6 0 0" fill="none" stroke="currentColor" stroke-width="1" opacity="0.3"/><rect x="93" y="50" width="12" height="15" rx="6 6 0 0" fill="none" stroke="currentColor" stroke-width="1" opacity="0.3"/><path d="M25 115h90" stroke="currentColor" stroke-width="2.5"/><circle cx="70" cy="25" r="8" fill="none" stroke="currentColor" stroke-width="1.5" opacity="0.3"/></svg>`,
+  },
+
+  // ── Prayer / Worship Illustrations ────────────────────────────
+  {
+    id: "illust-prayer-hands",
+    name: "Prayer Hands (Dua)",
+    category: "illustrations",
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 120" fill="currentColor"><path d="M35 90c0-30 5-50 15-65 3-5 5-5 5-5v70z" opacity="0.9"/><path d="M65 90c0-30-5-50-15-65-3-5-5-5-5-5v70z" opacity="0.9"/><path d="M30 90c0-25 4-45 12-60" fill="none" stroke="currentColor" stroke-width="1.5" opacity="0.4"/><path d="M70 90c0-25-4-45-12-60" fill="none" stroke="currentColor" stroke-width="1.5" opacity="0.4"/><ellipse cx="50" cy="95" rx="25" ry="8" opacity="0.15"/><path d="M42 25c0 0-3-4-2-8s5-6 8-4" fill="none" stroke="currentColor" stroke-width="1" opacity="0.5"/><path d="M58 25c0 0 3-4 2-8s-5-6-8-4" fill="none" stroke="currentColor" stroke-width="1" opacity="0.5"/></svg>`,
+  },
+  {
+    id: "illust-prayer-mat",
+    name: "Prayer Mat",
+    category: "illustrations",
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 80" fill="currentColor"><rect x="10" y="10" width="100" height="60" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><rect x="15" y="15" width="90" height="50" rx="2" fill="none" stroke="currentColor" stroke-width="1" opacity="0.4"/><path d="M60 15c-15 0-25 10-25 20h50c0-10-10-20-25-20z" opacity="0.2"/><rect x="30" y="45" width="60" height="1" opacity="0.2"/><rect x="35" y="50" width="50" height="1" opacity="0.15"/><circle cx="60" cy="55" r="3" fill="none" stroke="currentColor" stroke-width="1" opacity="0.3"/><rect x="20" y="10" width="1" height="60" opacity="0.1"/><rect x="99" y="10" width="1" height="60" opacity="0.1"/></svg>`,
+  },
+  {
+    id: "illust-quran-stand",
+    name: "Quran on Stand",
+    category: "illustrations",
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 130" fill="currentColor"><path d="M30 100l30-20 30 20z" fill="none" stroke="currentColor" stroke-width="2"/><line x1="60" y1="80" x2="60" y2="50" stroke="currentColor" stroke-width="2"/><path d="M30 50c0-5 10-10 28-10h4c18 0 28 5 28 10v5H30z" opacity="0.8"/><path d="M30 55h60v30c0 3-10 6-30 6s-30-3-30-6z" opacity="0.6"/><path d="M60 45v42" stroke="currentColor" stroke-width="1" opacity="0.3"/><rect x="35" y="60" width="20" height="1" opacity="0.3"/><rect x="65" y="60" width="20" height="1" opacity="0.3"/><rect x="37" y="65" width="16" height="1" opacity="0.2"/><rect x="67" y="65" width="16" height="1" opacity="0.2"/><rect x="35" y="70" width="20" height="1" opacity="0.3"/><rect x="65" y="70" width="20" height="1" opacity="0.3"/><path d="M20 115h80" stroke="currentColor" stroke-width="1.5" opacity="0.3"/></svg>`,
+  },
+  {
+    id: "illust-quran-open",
+    name: "Open Quran",
+    category: "illustrations",
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 100" fill="currentColor"><path d="M80 20C65 20 15 15 10 25v55c5-8 55-5 70-3z" opacity="0.7"/><path d="M80 20c15 0 65-5 70 5v55c-5-8-55-5-70-3z" opacity="0.7"/><path d="M80 20v57" stroke="currentColor" stroke-width="1.5" opacity="0.3"/><rect x="25" y="35" width="35" height="1" opacity="0.2"/><rect x="25" y="42" width="40" height="1" opacity="0.2"/><rect x="25" y="49" width="35" height="1" opacity="0.2"/><rect x="25" y="56" width="42" height="1" opacity="0.2"/><rect x="25" y="63" width="38" height="1" opacity="0.2"/><rect x="100" y="35" width="35" height="1" opacity="0.2"/><rect x="98" y="42" width="40" height="1" opacity="0.2"/><rect x="100" y="49" width="35" height="1" opacity="0.2"/><rect x="98" y="56" width="42" height="1" opacity="0.2"/><rect x="100" y="63" width="38" height="1" opacity="0.2"/><path d="M10 80c10-6 60-4 70-3M150 80c-10-6-60-4-70-3" fill="none" stroke="currentColor" stroke-width="1" opacity="0.3"/></svg>`,
+  },
+  {
+    id: "illust-tasbih",
+    name: "Tasbih (Prayer Beads)",
+    category: "illustrations",
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 120" fill="currentColor"><circle cx="50" cy="55" r="35" fill="none" stroke="currentColor" stroke-width="1" opacity="0.15"/><g opacity="0.8"><circle cx="50" cy="20" r="4"/><circle cx="62" cy="22" r="4"/><circle cx="73" cy="28" r="4"/><circle cx="80" cy="38" r="4"/><circle cx="84" cy="50" r="4"/><circle cx="82" cy="62" r="4"/><circle cx="76" cy="72" r="4"/><circle cx="66" cy="80" r="4"/><circle cx="54" cy="84" r="4"/><circle cx="42" cy="82" r="4"/><circle cx="32" cy="76" r="4"/><circle cx="24" cy="66" r="4"/><circle cx="20" cy="54" r="4"/><circle cx="20" cy="42" r="4"/><circle cx="26" cy="32" r="4"/><circle cx="36" cy="24" r="4"/></g><line x1="50" y1="16" x2="50" y2="5" stroke="currentColor" stroke-width="1.5"/><circle cx="50" cy="3" r="3" fill="none" stroke="currentColor" stroke-width="1.5"/><ellipse cx="50" cy="108" rx="6" ry="10" fill="none" stroke="currentColor" stroke-width="1.5"/><line x1="50" y1="3" x2="50" y2="-5" stroke="currentColor" stroke-width="1.5" opacity="0.5"/></svg>`,
+  },
+
+  // ── Architectural Illustrations ───────────────────────────────
+  {
+    id: "illust-mihrab",
+    name: "Mihrab (Prayer Niche)",
+    category: "illustrations",
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 140" fill="currentColor"><rect x="10" y="5" width="80" height="130" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 15c0 0 0-0 30-0s30 0 30 0v60c0 20-15 35-30 35s-30-15-30-35z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M30 25c0 0 0-0 20-0s20 0 20 0v45c0 15-10 25-20 25s-20-10-20-25z" fill="none" stroke="currentColor" stroke-width="1.5" opacity="0.5"/><circle cx="50" cy="50" r="8" fill="none" stroke="currentColor" stroke-width="1" opacity="0.3"/><path d="M50 42v-15" stroke="currentColor" stroke-width="1" opacity="0.3"/><circle cx="50" cy="25" r="3" opacity="0.2"/><line x1="10" y1="120" x2="90" y2="120" stroke="currentColor" stroke-width="1" opacity="0.3"/><line x1="10" y1="125" x2="90" y2="125" stroke="currentColor" stroke-width="1" opacity="0.2"/></svg>`,
+  },
+  {
+    id: "illust-islamic-arch",
+    name: "Islamic Arch Window",
+    category: "illustrations",
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 140" fill="currentColor"><rect x="10" y="10" width="80" height="125" rx="2" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M18 20h64v70c0 25-15 40-32 40s-32-15-32-40z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M25 28h50v55c0 20-12 32-25 32s-25-12-25-32z" fill="none" stroke="currentColor" stroke-width="1" opacity="0.4"/><path d="M50 28v87" stroke="currentColor" stroke-width="0.8" opacity="0.2"/><path d="M18 60h64" stroke="currentColor" stroke-width="0.8" opacity="0.2"/><circle cx="50" cy="50" r="10" fill="none" stroke="currentColor" stroke-width="1" opacity="0.25"/><circle cx="50" cy="50" r="5" opacity="0.1"/></svg>`,
+  },
+  {
+    id: "illust-islamic-door",
+    name: "Islamic Door",
+    category: "illustrations",
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 150" fill="currentColor"><rect x="10" y="5" width="80" height="140" rx="2" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M10 5h80v50c0 25-20 40-40 40s-40-15-40-40z" fill="none" stroke="currentColor" stroke-width="2"/><rect x="18" y="100" width="28" height="45" rx="14 14 0 0" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="54" y="100" width="28" height="45" rx="14 14 0 0" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="44" cy="125" r="2.5"/><circle cx="56" cy="125" r="2.5"/><path d="M50 5v90" stroke="currentColor" stroke-width="1" opacity="0.3"/><circle cx="50" cy="40" r="12" fill="none" stroke="currentColor" stroke-width="1" opacity="0.3"/><circle cx="50" cy="40" r="6" opacity="0.1"/></svg>`,
+  },
+  {
+    id: "illust-minaret",
+    name: "Minaret Tower",
+    category: "illustrations",
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 180" fill="currentColor"><rect x="20" y="50" width="20" height="120" rx="1"/><rect x="15" y="45" width="30" height="8" rx="2"/><rect x="18" y="80" width="24" height="6" rx="1" opacity="0.3"/><rect x="12" y="78" width="36" height="3" rx="1" opacity="0.5"/><rect x="18" y="120" width="24" height="6" rx="1" opacity="0.3"/><rect x="12" y="118" width="36" height="3" rx="1" opacity="0.5"/><rect x="22" y="145" width="16" height="25" rx="8 8 0 0" fill="none" stroke="currentColor" stroke-width="1" opacity="0.3"/><path d="M30 45c-8 0-14-10-14-18s6-18 14-18 14 10 14 18-6 18-14 18z"/><circle cx="30" cy="7" r="4"/><line x1="30" y1="3" x2="30" y2="-5" stroke="currentColor" stroke-width="2"/><circle cx="30" cy="-7" r="2"/></svg>`,
+  },
+
+  // ── Nature & Decorative Illustrations ─────────────────────────
+  {
+    id: "illust-date-palm",
+    name: "Date Palm Tree",
+    category: "illustrations",
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 150" fill="currentColor"><rect x="55" y="60" width="10" height="85" rx="3"/><path d="M60 60c-5-15-25-25-45-20 15 0 30 10 40 25z" opacity="0.8"/><path d="M60 60c5-15 25-25 45-20-15 0-30 10-40 25z" opacity="0.8"/><path d="M60 55c-8-18-35-22-50-15 18-2 38 5 48 20z" opacity="0.6"/><path d="M60 55c8-18 35-22 50-15-18-2-38 5-48 20z" opacity="0.6"/><path d="M60 50c-3-20-20-30-35-28 12 2 25 12 33 30z" opacity="0.7"/><path d="M60 50c3-20 20-30 35-28-12 2-25 12-33 30z" opacity="0.7"/><circle cx="40" cy="55" r="3" opacity="0.5"/><circle cx="80" cy="55" r="3" opacity="0.5"/><circle cx="35" cy="50" r="2.5" opacity="0.4"/><circle cx="85" cy="50" r="2.5" opacity="0.4"/><ellipse cx="60" cy="148" rx="20" ry="3" opacity="0.15"/></svg>`,
+  },
+  {
+    id: "illust-desert-scene",
+    name: "Desert Scene with Mosque",
+    category: "illustrations",
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 100" fill="currentColor"><path d="M0 80Q30 60 60 75Q90 55 120 70Q150 50 180 65Q210 55 240 70V100H0z" opacity="0.3"/><path d="M0 90Q40 70 80 85Q120 70 160 80Q200 68 240 82V100H0z" opacity="0.5"/><path d="M140 60c-10 0-18 8-18 16h36c0-8-8-16-18-16z" opacity="0.8"/><rect x="136" y="76" width="8" height="14"/><circle cx="140" cy="58" r="2"/><rect x="125" y="76" width="30" height="4" rx="1"/><rect x="160" y="55" width="4" height="35"/><path d="M162 55c-3 0-5-4-5-8s2-8 5-8 5 4 5 8-2 8-5 8z" opacity="0.8"/><circle cx="162" cy="38" r="1.5"/><circle cx="200" cy="30" r="15"/><circle cx="210" cy="24" r="13" fill="white"/></svg>`,
+  },
+  {
+    id: "illust-rosette",
+    name: "Islamic Rosette",
+    category: "illustrations",
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="currentColor"><circle cx="50" cy="50" r="45" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="50" cy="50" r="38" fill="none" stroke="currentColor" stroke-width="1" opacity="0.4"/><circle cx="50" cy="50" r="20" fill="none" stroke="currentColor" stroke-width="1.5" opacity="0.6"/><circle cx="50" cy="50" r="8" opacity="0.15"/><path d="M50 5v90M5 50h90" stroke="currentColor" stroke-width="0.8" opacity="0.15"/><path d="M18 18l64 64M82 18l-64 64" stroke="currentColor" stroke-width="0.8" opacity="0.15"/><circle cx="50" cy="12" r="3" opacity="0.3"/><circle cx="50" cy="88" r="3" opacity="0.3"/><circle cx="12" cy="50" r="3" opacity="0.3"/><circle cx="88" cy="50" r="3" opacity="0.3"/><circle cx="23" cy="23" r="2.5" opacity="0.25"/><circle cx="77" cy="23" r="2.5" opacity="0.25"/><circle cx="23" cy="77" r="2.5" opacity="0.25"/><circle cx="77" cy="77" r="2.5" opacity="0.25"/></svg>`,
+  },
+  {
+    id: "illust-geometric-mandala",
+    name: "Geometric Mandala",
+    category: "illustrations",
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="currentColor"><circle cx="60" cy="60" r="55" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="60" cy="60" r="45" fill="none" stroke="currentColor" stroke-width="1.5" opacity="0.5"/><circle cx="60" cy="60" r="35" fill="none" stroke="currentColor" stroke-width="1" opacity="0.4"/><circle cx="60" cy="60" r="25" fill="none" stroke="currentColor" stroke-width="1.5" opacity="0.6"/><circle cx="60" cy="60" r="12" fill="none" stroke="currentColor" stroke-width="1" opacity="0.3"/><circle cx="60" cy="60" r="5" opacity="0.2"/><rect x="35" y="35" width="50" height="50" fill="none" stroke="currentColor" stroke-width="1" opacity="0.2" transform="rotate(45 60 60)"/><rect x="40" y="40" width="40" height="40" fill="none" stroke="currentColor" stroke-width="0.8" opacity="0.15" transform="rotate(22.5 60 60)"/><path d="M60 5v110M5 60h110" stroke="currentColor" stroke-width="0.5" opacity="0.1"/><path d="M21 21l78 78M99 21l-78 78" stroke="currentColor" stroke-width="0.5" opacity="0.1"/><circle cx="60" cy="8" r="3" opacity="0.3"/><circle cx="60" cy="112" r="3" opacity="0.3"/><circle cx="8" cy="60" r="3" opacity="0.3"/><circle cx="112" cy="60" r="3" opacity="0.3"/></svg>`,
+  },
+
+  // ── Divider & Separator Illustrations ─────────────────────────
+  {
+    id: "illust-ornate-divider",
+    name: "Ornate Divider",
+    category: "illustrations",
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 30" fill="currentColor"><line x1="10" y1="15" x2="80" y2="15" stroke="currentColor" stroke-width="1.5"/><line x1="120" y1="15" x2="190" y2="15" stroke="currentColor" stroke-width="1.5"/><rect x="92" y="7" width="16" height="16" rx="0" transform="rotate(45 100 15)" opacity="0.3"/><circle cx="100" cy="15" r="5"/><circle cx="82" cy="15" r="2.5" opacity="0.5"/><circle cx="118" cy="15" r="2.5" opacity="0.5"/><circle cx="68" cy="15" r="1.5" opacity="0.3"/><circle cx="132" cy="15" r="1.5" opacity="0.3"/></svg>`,
+  },
+  {
+    id: "illust-floral-divider",
+    name: "Floral Divider",
+    category: "illustrations",
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 40" fill="currentColor"><line x1="5" y1="20" x2="75" y2="20" stroke="currentColor" stroke-width="1"/><line x1="145" y1="20" x2="215" y2="20" stroke="currentColor" stroke-width="1"/><circle cx="110" cy="20" r="8"/><circle cx="110" cy="20" r="12" fill="none" stroke="currentColor" stroke-width="1" opacity="0.3"/><path d="M98 20c0-6-8-10-16-8 6 1 10 5 12 10z" opacity="0.6"/><path d="M122 20c0-6 8-10 16-8-6 1-10 5-12 10z" opacity="0.6"/><path d="M98 20c0 6-8 10-16 8 6-1 10-5 12-10z" opacity="0.6"/><path d="M122 20c0 6 8 10 16 8-6-1-10-5-12-10z" opacity="0.6"/><circle cx="80" cy="20" r="2" opacity="0.4"/><circle cx="140" cy="20" r="2" opacity="0.4"/></svg>`,
+  },
+  {
+    id: "illust-islamic-border-top",
+    name: "Islamic Top Border",
+    category: "illustrations",
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 50" fill="currentColor"><path d="M0 45h200" stroke="currentColor" stroke-width="1.5"/><path d="M0 40h200" stroke="currentColor" stroke-width="0.5" opacity="0.3"/><path d="M25 45c0-15 10-25 25-25s25 10 25 20"/><path d="M75 40c0-15 10-25 25-25s25 10 25 20"/><path d="M125 40c0-15 10-25 25-25s25 10 25 20"/><circle cx="50" cy="15" r="3" opacity="0.4"/><circle cx="100" cy="10" r="3" opacity="0.4"/><circle cx="150" cy="10" r="3" opacity="0.4"/></svg>`,
+  },
+  {
+    id: "illust-star-divider",
+    name: "Star Divider",
+    category: "illustrations",
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 24" fill="currentColor"><line x1="5" y1="12" x2="70" y2="12" stroke="currentColor" stroke-width="1" opacity="0.5"/><line x1="130" y1="12" x2="195" y2="12" stroke="currentColor" stroke-width="1" opacity="0.5"/><path d="M100 2l3 7.5h8l-6.5 4.7 2.5 7.6L100 17l-7 4.8 2.5-7.6L89 9.5h8z"/><circle cx="76" cy="12" r="2" opacity="0.4"/><circle cx="124" cy="12" r="2" opacity="0.4"/><circle cx="85" cy="12" r="1.5" opacity="0.3"/><circle cx="115" cy="12" r="1.5" opacity="0.3"/></svg>`,
+  },
+
+  // ── Frame Illustrations ───────────────────────────────────────
+  {
+    id: "illust-arch-frame",
+    name: "Arch Frame",
+    category: "illustrations",
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 160" fill="currentColor"><rect x="5" y="5" width="110" height="150" rx="3" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M15 15h90v80c0 30-20 50-45 50s-45-20-45-50z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M22 22h76v65c0 25-17 42-38 42s-38-17-38-42z" fill="none" stroke="currentColor" stroke-width="1" opacity="0.3"/><circle cx="60" cy="55" r="12" fill="none" stroke="currentColor" stroke-width="1" opacity="0.2"/><circle cx="60" cy="55" r="5" opacity="0.08"/><rect x="10" y="130" width="100" height="1" opacity="0.2"/><rect x="10" y="140" width="100" height="1" opacity="0.15"/></svg>`,
+  },
+  {
+    id: "illust-double-arch-frame",
+    name: "Double Arch Frame",
+    category: "illustrations",
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 140" fill="currentColor"><rect x="5" y="5" width="150" height="130" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15 15h55v65c0 20-12 35-27.5 35S15 100 15 80z" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M90 15h55v65c0 20-12 35-27.5 35S90 100 90 80z" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="82" y="15" width="2" height="105" opacity="0.3"/><circle cx="42.5" cy="45" r="8" fill="none" stroke="currentColor" stroke-width="0.8" opacity="0.2"/><circle cx="117.5" cy="45" r="8" fill="none" stroke="currentColor" stroke-width="0.8" opacity="0.2"/><rect x="15" y="120" width="130" height="1" opacity="0.2"/></svg>`,
+  },
+  {
+    id: "illust-ornate-frame",
+    name: "Ornate Corner Frame",
+    category: "illustrations",
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="currentColor"><rect x="10" y="10" width="100" height="100" fill="none" stroke="currentColor" stroke-width="2"/><rect x="16" y="16" width="88" height="88" fill="none" stroke="currentColor" stroke-width="1" opacity="0.3"/><path d="M10 30h8v-12h12v-8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M110 30h-8v-12h-12v-8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 90h8v12h12v8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M110 90h-8v12h-12v8" fill="none" stroke="currentColor" stroke-width="2"/><rect x="55" y="5" width="10" height="10" transform="rotate(45 60 10)" opacity="0.3"/><rect x="55" y="105" width="10" height="10" transform="rotate(45 60 110)" opacity="0.3"/><rect x="0" y="55" width="10" height="10" transform="rotate(45 5 60)" opacity="0.3"/><rect x="105" y="55" width="10" height="10" transform="rotate(45 110 60)" opacity="0.3"/></svg>`,
+  },
+
+  // ── Additional Illustrations ──────────────────────────────────
+  {
+    id: "illust-dome-interior",
+    name: "Dome Interior View",
+    category: "illustrations",
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 140" fill="currentColor"><circle cx="70" cy="70" r="65" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="70" cy="70" r="55" fill="none" stroke="currentColor" stroke-width="1" opacity="0.4"/><circle cx="70" cy="70" r="40" fill="none" stroke="currentColor" stroke-width="1.5" opacity="0.5"/><circle cx="70" cy="70" r="22" fill="none" stroke="currentColor" stroke-width="1" opacity="0.6"/><circle cx="70" cy="70" r="8" opacity="0.15"/><path d="M70 5v130M5 70h130" stroke="currentColor" stroke-width="0.5" opacity="0.1"/><path d="M24 24l92 92M116 24l-92 92" stroke="currentColor" stroke-width="0.5" opacity="0.1"/><path d="M70 15l4 12-4-3-4 3z" opacity="0.3"/><path d="M70 125l4-12-4 3-4-3z" opacity="0.3"/><path d="M15 70l12 4-3-4 3-4z" opacity="0.3"/><path d="M125 70l-12 4 3-4-3-4z" opacity="0.3"/></svg>`,
+  },
+  {
+    id: "illust-oil-lamp",
+    name: "Traditional Oil Lamp",
+    category: "illustrations",
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 120" fill="currentColor"><path d="M40 15c-3-8-2-12 0-14 2 2 3 6 0 14z" opacity="0.4"/><ellipse cx="40" cy="18" rx="6" ry="4" opacity="0.6"/><path d="M30 22h20v6H30z" rx="2"/><path d="M25 28c0 0-8 20-8 40s5 20 5 20h36c0 0 5 0 5-20s-8-40-8-40z"/><path d="M25 48h30" stroke="currentColor" stroke-width="0.5" fill="none" opacity="0.3"/><path d="M22 60h36" stroke="currentColor" stroke-width="0.5" fill="none" opacity="0.3"/><path d="M22 72h36" stroke="currentColor" stroke-width="0.5" fill="none" opacity="0.3"/><rect x="30" y="88" width="20" height="4" rx="2"/><rect x="28" y="92" width="24" height="5" rx="2.5" opacity="0.8"/><ellipse cx="40" cy="105" rx="18" ry="8" opacity="0.15"/></svg>`,
+  },
+  {
+    id: "illust-scroll",
+    name: "Islamic Scroll",
+    category: "illustrations",
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 160" fill="currentColor"><ellipse cx="25" cy="20" rx="12" ry="18"/><ellipse cx="115" cy="20" rx="12" ry="18"/><rect x="25" y="15" width="90" height="10"/><rect x="20" y="25" width="100" height="110" rx="2" opacity="0.7"/><rect x="30" y="40" width="80" height="1" opacity="0.2"/><rect x="30" y="52" width="80" height="1" opacity="0.2"/><rect x="30" y="64" width="80" height="1" opacity="0.2"/><rect x="30" y="76" width="80" height="1" opacity="0.2"/><rect x="30" y="88" width="80" height="1" opacity="0.2"/><rect x="30" y="100" width="80" height="1" opacity="0.2"/><rect x="30" y="112" width="60" height="1" opacity="0.2"/><ellipse cx="25" cy="140" rx="12" ry="18"/><ellipse cx="115" cy="140" rx="12" ry="18"/><rect x="25" y="135" width="90" height="10" opacity="0.7"/></svg>`,
+  },
+  {
+    id: "illust-wreath",
+    name: "Islamic Wreath Frame",
+    category: "illustrations",
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 140" fill="currentColor"><circle cx="70" cy="70" r="60" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="70" cy="70" r="52" fill="none" stroke="currentColor" stroke-width="0.8" opacity="0.3"/><path d="M70 12c-5 8-15 10-20 8 3 5 12 5 18 0z" opacity="0.5"/><path d="M70 12c5 8 15 10 20 8-3 5-12 5-18 0z" opacity="0.5"/><path d="M128 70c-8-5-10-15-8-20-5 3-5 12 0 18z" opacity="0.5"/><path d="M128 70c-8 5-10 15-8 20-5-3-5-12 0-18z" opacity="0.5"/><path d="M70 128c-5-8-15-10-20-8 3-5 12-5 18 0z" opacity="0.5"/><path d="M70 128c5-8 15-10 20-8-3-5-12-5-18 0z" opacity="0.5"/><path d="M12 70c8-5 10-15 8-20 5 3 5 12 0 18z" opacity="0.5"/><path d="M12 70c8 5 10 15 8 20 5-3 5-12 0-18z" opacity="0.5"/><circle cx="70" cy="12" r="3" opacity="0.4"/><circle cx="128" cy="70" r="3" opacity="0.4"/><circle cx="70" cy="128" r="3" opacity="0.4"/><circle cx="12" cy="70" r="3" opacity="0.4"/></svg>`,
+  },
+  {
+    id: "illust-arabesque-panel",
+    name: "Arabesque Panel",
+    category: "illustrations",
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 180" fill="currentColor"><rect x="5" y="5" width="110" height="170" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><rect x="12" y="12" width="96" height="156" rx="2" fill="none" stroke="currentColor" stroke-width="1" opacity="0.3"/><circle cx="60" cy="50" r="25" fill="none" stroke="currentColor" stroke-width="1.5" opacity="0.5"/><circle cx="60" cy="50" r="15" fill="none" stroke="currentColor" stroke-width="1" opacity="0.3"/><circle cx="60" cy="50" r="5" opacity="0.12"/><path d="M35 50h50M60 25v50" stroke="currentColor" stroke-width="0.5" opacity="0.15"/><circle cx="60" cy="110" r="25" fill="none" stroke="currentColor" stroke-width="1.5" opacity="0.5"/><circle cx="60" cy="110" r="15" fill="none" stroke="currentColor" stroke-width="1" opacity="0.3"/><circle cx="60" cy="110" r="5" opacity="0.12"/><path d="M35 110h50M60 85v50" stroke="currentColor" stroke-width="0.5" opacity="0.15"/><path d="M60 75v-1M60 85v-1" stroke="currentColor" stroke-width="1" opacity="0.3"/></svg>`,
+  },
+  {
+    id: "illust-dome-skyline",
+    name: "Multiple Domes Skyline",
+    category: "illustrations",
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 90" fill="currentColor"><rect x="0" y="65" width="260" height="25"/><path d="M40 65c0-18 12-30 25-30s25 12 25 30z" opacity="0.9"/><circle cx="65" cy="33" r="2.5"/><path d="M100 65c0-22 15-38 30-38s30 16 30 38z" opacity="0.9"/><circle cx="130" cy="25" r="3"/><line x1="130" y1="22" x2="130" y2="14" stroke="currentColor" stroke-width="1.5"/><path d="M180 65c0-15 10-26 20-26s20 11 20 26z" opacity="0.9"/><circle cx="200" cy="37" r="2"/><path d="M230 65c0-12 8-20 15-20s15 8 15 20z" opacity="0.8"/><path d="M10 65c0-12 8-20 15-20s15 8 15 20z" opacity="0.8"/><rect x="55" y="40" width="4" height="25" opacity="0.6"/><rect x="150" y="35" width="3" height="30" opacity="0.5"/></svg>`,
+  },
+  {
+    id: "illust-candle-row",
+    name: "Candle Row",
+    category: "illustrations",
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 80" fill="currentColor"><g opacity="0.8"><rect x="22" y="35" width="8" height="35" rx="2"/><path d="M26 35c-2-5-1.5-10 0-12 1.5 2 2 7 0 12z" opacity="0.5"/><ellipse cx="26" cy="72" rx="12" ry="4" opacity="0.15"/></g><g><rect x="56" y="25" width="8" height="45" rx="2"/><path d="M60 25c-2-5-1.5-10 0-12 1.5 2 2 7 0 12z" opacity="0.5"/><ellipse cx="60" cy="72" rx="12" ry="4" opacity="0.15"/></g><g opacity="0.9"><rect x="90" y="20" width="10" height="50" rx="2"/><path d="M95 20c-2.5-6-2-12 0-15 2 3 2.5 9 0 15z" opacity="0.5"/><ellipse cx="95" cy="72" rx="14" ry="5" opacity="0.15"/></g><g><rect x="126" y="25" width="8" height="45" rx="2"/><path d="M130 25c-2-5-1.5-10 0-12 1.5 2 2 7 0 12z" opacity="0.5"/><ellipse cx="130" cy="72" rx="12" ry="4" opacity="0.15"/></g><g opacity="0.8"><rect x="160" y="35" width="8" height="35" rx="2"/><path d="M164 35c-2-5-1.5-10 0-12 1.5 2 2 7 0 12z" opacity="0.5"/><ellipse cx="164" cy="72" rx="12" ry="4" opacity="0.15"/></g></svg>`,
+  },
+  {
+    id: "illust-geometric-tile",
+    name: "Geometric Tile",
+    category: "illustrations",
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="currentColor"><rect x="5" y="5" width="90" height="90" fill="none" stroke="currentColor" stroke-width="2"/><rect x="25" y="25" width="50" height="50" fill="none" stroke="currentColor" stroke-width="1.5" transform="rotate(45 50 50)"/><rect x="33" y="33" width="34" height="34" fill="none" stroke="currentColor" stroke-width="1" opacity="0.5" transform="rotate(45 50 50)"/><path d="M5 5l90 90M95 5l-90 90" stroke="currentColor" stroke-width="0.5" opacity="0.15"/><path d="M50 5v90M5 50h90" stroke="currentColor" stroke-width="0.5" opacity="0.15"/><circle cx="50" cy="50" r="12" fill="none" stroke="currentColor" stroke-width="1" opacity="0.4"/><circle cx="50" cy="50" r="4" opacity="0.15"/><circle cx="5" cy="5" r="3" opacity="0.2"/><circle cx="95" cy="5" r="3" opacity="0.2"/><circle cx="5" cy="95" r="3" opacity="0.2"/><circle cx="95" cy="95" r="3" opacity="0.2"/></svg>`,
+  },
+  {
+    id: "illust-fountain",
+    name: "Islamic Fountain",
+    category: "illustrations",
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 130" fill="currentColor"><path d="M70 20c0-10 2-18 0-20 -2 2-2 10 0 20z" opacity="0.3"/><path d="M70 25c-4-8-12-12-18-10 4 4 10 8 16 12z" opacity="0.25"/><path d="M70 25c4-8 12-12 18-10-4 4-10 8-16 12z" opacity="0.25"/><ellipse cx="70" cy="35" rx="30" ry="10" fill="none" stroke="currentColor" stroke-width="1.5"/><ellipse cx="70" cy="35" rx="30" ry="10" opacity="0.15"/><rect x="65" y="42" width="10" height="20"/><ellipse cx="70" cy="65" rx="45" ry="12" fill="none" stroke="currentColor" stroke-width="2"/><ellipse cx="70" cy="65" rx="45" ry="12" opacity="0.1"/><rect x="62" y="75" width="16" height="25" rx="2"/><ellipse cx="70" cy="105" rx="60" ry="15" fill="none" stroke="currentColor" stroke-width="2"/><ellipse cx="70" cy="105" rx="60" ry="15" opacity="0.08"/><rect x="10" y="115" width="120" height="8" rx="2" opacity="0.5"/></svg>`,
+  },
+  {
+    id: "illust-crescent-ornate",
+    name: "Ornate Crescent",
+    category: "illustrations",
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="currentColor"><circle cx="55" cy="60" r="45" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="55" cy="60" r="45"/><circle cx="72" cy="48" r="40" fill="white"/><circle cx="55" cy="60" r="42" fill="none" stroke="currentColor" stroke-width="0.8" opacity="0.3"/><path d="M90 30l2.5 7.7h8.1l-6.5 4.8 2.5 7.7-6.6-4.7-6.5 4.7 2.5-7.7-6.6-4.8h8.1z" opacity="0.8"/><circle cx="30" cy="25" r="2" opacity="0.3"/><circle cx="20" cy="50" r="1.5" opacity="0.2"/><circle cx="15" cy="75" r="2" opacity="0.25"/><circle cx="25" cy="95" r="1.5" opacity="0.2"/><circle cx="50" cy="105" r="1.5" opacity="0.15"/></svg>`,
+  },
+  {
+    id: "illust-hanging-stars",
+    name: "Hanging Stars",
+    category: "illustrations",
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 100" fill="currentColor"><line x1="30" y1="0" x2="30" y2="30" stroke="currentColor" stroke-width="1"/><path d="M30 30l3 9h9.5l-7.7 5.6 3 9-7.8-5.7-7.8 5.7 3-9-7.7-5.6h9.5z" opacity="0.8"/><line x1="70" y1="0" x2="70" y2="20" stroke="currentColor" stroke-width="1"/><path d="M70 20l2.5 7.5h8l-6.5 4.7 2.5 7.5-6.5-4.7-6.5 4.7 2.5-7.5-6.5-4.7h8z" opacity="0.7"/><line x1="110" y1="0" x2="110" y2="35" stroke="currentColor" stroke-width="1"/><path d="M110 35l3.5 10.5h11l-9 6.5 3.5 10.5-9-6.5-9 6.5 3.5-10.5-9-6.5h11z" opacity="0.9"/><line x1="150" y1="0" x2="150" y2="25" stroke="currentColor" stroke-width="1"/><path d="M150 25l2.5 7.5h8l-6.5 4.7 2.5 7.5-6.5-4.7-6.5 4.7 2.5-7.5-6.5-4.7h8z" opacity="0.6"/><line x1="185" y1="0" x2="185" y2="15" stroke="currentColor" stroke-width="1"/><path d="M185 15l2 6h6.3l-5.2 3.7 2 6-5.1-3.7-5.1 3.7 2-6-5.2-3.7h6.3z" opacity="0.7"/></svg>`,
+  },
+  {
+    id: "illust-pillar-pair",
+    name: "Islamic Pillar Pair",
+    category: "illustrations",
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 180" fill="currentColor"><rect x="15" y="15" width="30" height="6" rx="2"/><rect x="12" y="21" width="36" height="8" rx="2" opacity="0.8"/><rect x="20" y="29" width="20" height="130"/><rect x="22" y="55" width="16" height="3" rx="1" opacity="0.3"/><rect x="22" y="95" width="16" height="3" rx="1" opacity="0.3"/><rect x="22" y="135" width="16" height="3" rx="1" opacity="0.3"/><rect x="12" y="159" width="36" height="8" rx="2" opacity="0.8"/><rect x="15" y="167" width="30" height="6" rx="2"/><rect x="115" y="15" width="30" height="6" rx="2"/><rect x="112" y="21" width="36" height="8" rx="2" opacity="0.8"/><rect x="120" y="29" width="20" height="130"/><rect x="122" y="55" width="16" height="3" rx="1" opacity="0.3"/><rect x="122" y="95" width="16" height="3" rx="1" opacity="0.3"/><rect x="122" y="135" width="16" height="3" rx="1" opacity="0.3"/><rect x="112" y="159" width="36" height="8" rx="2" opacity="0.8"/><rect x="115" y="167" width="30" height="6" rx="2"/><path d="M48 15c0-5 20-12 32-12s32 7 32 12" fill="none" stroke="currentColor" stroke-width="1.5" opacity="0.3"/></svg>`,
+  },
+  {
+    id: "illust-calligraphy-frame",
+    name: "Calligraphy Frame",
+    category: "illustrations",
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 200" fill="currentColor"><path d="M80 10c-35 0-65 15-65 35v110c0 20 30 35 65 35s65-15 65-35V45c0-20-30-35-65-35z" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M80 22c-28 0-52 12-52 28v98c0 16 24 28 52 28s52-12 52-28V50c0-16-24-28-52-28z" fill="none" stroke="currentColor" stroke-width="1" opacity="0.3"/><circle cx="80" cy="35" r="5" fill="none" stroke="currentColor" stroke-width="1" opacity="0.4"/><circle cx="80" cy="165" r="5" fill="none" stroke="currentColor" stroke-width="1" opacity="0.4"/><rect x="40" y="60" width="80" height="1" opacity="0.15"/><rect x="40" y="80" width="80" height="1" opacity="0.15"/><rect x="40" y="100" width="80" height="1" opacity="0.15"/><rect x="40" y="120" width="80" height="1" opacity="0.15"/><rect x="40" y="140" width="80" height="1" opacity="0.15"/></svg>`,
+  },
+  {
+    id: "illust-minaret-pair",
+    name: "Twin Minarets",
+    category: "illustrations",
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 170" fill="currentColor"><rect x="15" y="50" width="16" height="110" rx="1"/><rect x="10" y="45" width="26" height="8" rx="2"/><rect x="8" y="78" width="30" height="3" rx="1" opacity="0.4"/><rect x="8" y="110" width="30" height="3" rx="1" opacity="0.4"/><path d="M23 45c-7 0-12-9-12-16s5-16 12-16 12 9 12 16-5 16-12 16z"/><circle cx="23" cy="10" r="3.5"/><line x1="23" y1="6.5" x2="23" y2="0" stroke="currentColor" stroke-width="1.5"/><rect x="109" y="50" width="16" height="110" rx="1"/><rect x="104" y="45" width="26" height="8" rx="2"/><rect x="102" y="78" width="30" height="3" rx="1" opacity="0.4"/><rect x="102" y="110" width="30" height="3" rx="1" opacity="0.4"/><path d="M117 45c-7 0-12-9-12-16s5-16 12-16 12 9 12 16-5 16-12 16z"/><circle cx="117" cy="10" r="3.5"/><line x1="117" y1="6.5" x2="117" y2="0" stroke="currentColor" stroke-width="1.5"/><path d="M31 50h78" stroke="currentColor" stroke-width="1" opacity="0.2"/></svg>`,
+  },
+  {
+    id: "illust-chain-border",
+    name: "Connected Circles Border",
+    category: "illustrations",
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 30" fill="currentColor"><circle cx="15" cy="15" r="10" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="15" cy="15" r="4" opacity="0.2"/><circle cx="50" cy="15" r="10" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="50" cy="15" r="4" opacity="0.2"/><circle cx="85" cy="15" r="10" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="85" cy="15" r="4" opacity="0.2"/><circle cx="120" cy="15" r="12" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="120" cy="15" r="5" opacity="0.25"/><circle cx="155" cy="15" r="10" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="155" cy="15" r="4" opacity="0.2"/><circle cx="190" cy="15" r="10" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="190" cy="15" r="4" opacity="0.2"/><line x1="25" y1="15" x2="40" y2="15" stroke="currentColor" stroke-width="1" opacity="0.4"/><line x1="60" y1="15" x2="75" y2="15" stroke="currentColor" stroke-width="1" opacity="0.4"/><line x1="95" y1="15" x2="108" y2="15" stroke="currentColor" stroke-width="1" opacity="0.4"/><line x1="132" y1="15" x2="145" y2="15" stroke="currentColor" stroke-width="1" opacity="0.4"/><line x1="165" y1="15" x2="180" y2="15" stroke="currentColor" stroke-width="1" opacity="0.4"/></svg>`,
+  },
+  {
+    id: "illust-islamic-window-twin",
+    name: "Twin Arched Windows",
+    category: "illustrations",
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 150" fill="currentColor"><rect x="5" y="5" width="150" height="140" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15 20h55v60c0 18-12 30-27.5 30S15 98 15 80z" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M90 20h55v60c0 18-12 30-27.5 30S90 98 90 80z" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M22 28h41v48c0 14-9 24-20.5 24S22 90 22 76z" fill="none" stroke="currentColor" stroke-width="0.8" opacity="0.3"/><path d="M97 28h41v48c0 14-9 24-20.5 24S97 90 97 76z" fill="none" stroke="currentColor" stroke-width="0.8" opacity="0.3"/><circle cx="42.5" cy="50" r="6" fill="none" stroke="currentColor" stroke-width="0.8" opacity="0.2"/><circle cx="117.5" cy="50" r="6" fill="none" stroke="currentColor" stroke-width="0.8" opacity="0.2"/><rect x="82" y="20" width="2" height="110" opacity="0.3"/><rect x="15" y="130" width="130" height="1" opacity="0.15"/></svg>`,
+  },
+  {
+    id: "illust-book-stand",
+    name: "Book on Carved Stand",
+    category: "illustrations",
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 130 140" fill="currentColor"><path d="M35 110l30-25 30 25z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M50 110l15-12 15 12z" fill="none" stroke="currentColor" stroke-width="1" opacity="0.3"/><line x1="65" y1="85" x2="65" y2="60" stroke="currentColor" stroke-width="2"/><path d="M25 55c0-6 15-15 38-15h4c23 0 38 9 38 15v8H25z" opacity="0.8"/><path d="M25 63h80v25c0 4-15 8-40 8s-40-4-40-8z" opacity="0.6"/><path d="M65 48v45" stroke="currentColor" stroke-width="1" opacity="0.25"/><rect x="32" y="70" width="25" height="1" opacity="0.25"/><rect x="73" y="70" width="25" height="1" opacity="0.25"/><rect x="34" y="77" width="20" height="1" opacity="0.2"/><rect x="76" y="77" width="20" height="1" opacity="0.2"/><circle cx="65" cy="48" r="4" fill="none" stroke="currentColor" stroke-width="1" opacity="0.3"/><path d="M25 120h80" stroke="currentColor" stroke-width="1.5" opacity="0.2"/></svg>`,
+  },
+  {
+    id: "illust-arabesque-border",
+    name: "Arabesque Border",
+    category: "illustrations",
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 40" fill="currentColor"><path d="M0 20h240" stroke="currentColor" stroke-width="1" opacity="0.3"/><path d="M0 15h240" stroke="currentColor" stroke-width="0.5" opacity="0.15"/><path d="M0 25h240" stroke="currentColor" stroke-width="0.5" opacity="0.15"/><circle cx="30" cy="20" r="8" fill="none" stroke="currentColor" stroke-width="1" opacity="0.5"/><circle cx="30" cy="20" r="3" opacity="0.2"/><circle cx="90" cy="20" r="8" fill="none" stroke="currentColor" stroke-width="1" opacity="0.5"/><circle cx="90" cy="20" r="3" opacity="0.2"/><circle cx="150" cy="20" r="8" fill="none" stroke="currentColor" stroke-width="1" opacity="0.5"/><circle cx="150" cy="20" r="3" opacity="0.2"/><circle cx="210" cy="20" r="8" fill="none" stroke="currentColor" stroke-width="1" opacity="0.5"/><circle cx="210" cy="20" r="3" opacity="0.2"/><rect x="55" y="16" width="8" height="8" transform="rotate(45 59 20)" opacity="0.3"/><rect x="115" y="16" width="8" height="8" transform="rotate(45 119 20)" opacity="0.3"/><rect x="175" y="16" width="8" height="8" transform="rotate(45 179 20)" opacity="0.3"/></svg>`,
+  },
+  {
+    id: "illust-islamic-garden",
+    name: "Islamic Garden Scene",
+    category: "illustrations",
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 100" fill="currentColor"><rect x="0" y="75" width="200" height="25" opacity="0.3"/><path d="M100 75V55" stroke="currentColor" stroke-width="3"/><path d="M100 55c-5-12-18-18-28-15 8 2 18 8 25 18z" opacity="0.7"/><path d="M100 55c5-12 18-18 28-15-8 2-18 8-25 18z" opacity="0.7"/><path d="M100 50c-3-15-12-22-20-20 6 3 14 10 18 22z" opacity="0.5"/><path d="M100 50c3-15 12-22 20-20-6 3-14 10-18 22z" opacity="0.5"/><path d="M40 75V60" stroke="currentColor" stroke-width="2"/><path d="M40 60c-4-10-12-14-18-12 5 1 12 6 16 14z" opacity="0.5"/><path d="M40 60c4-10 12-14 18-12-5 1-12 6-16 14z" opacity="0.5"/><path d="M160 75V60" stroke="currentColor" stroke-width="2"/><path d="M160 60c-4-10-12-14-18-12 5 1 12 6 16 14z" opacity="0.5"/><path d="M160 60c4-10 12-14 18-12-5 1-12 6-16 14z" opacity="0.5"/><circle cx="55" cy="65" r="4" opacity="0.15"/><circle cx="145" cy="68" r="3" opacity="0.12"/><circle cx="85" cy="70" r="2.5" opacity="0.1"/><circle cx="120" cy="72" r="2" opacity="0.1"/></svg>`,
+  },
+  {
+    id: "illust-eight-point-star",
+    name: "Eight-Point Star",
+    category: "illustrations",
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="currentColor"><rect x="25" y="25" width="50" height="50" transform="rotate(45 50 50)" fill="none" stroke="currentColor" stroke-width="2"/><rect x="25" y="25" width="50" height="50" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="50" cy="50" r="18" fill="none" stroke="currentColor" stroke-width="1.5" opacity="0.5"/><circle cx="50" cy="50" r="8" fill="none" stroke="currentColor" stroke-width="1" opacity="0.3"/><circle cx="50" cy="50" r="3" opacity="0.2"/><circle cx="50" cy="15" r="2.5" opacity="0.3"/><circle cx="50" cy="85" r="2.5" opacity="0.3"/><circle cx="15" cy="50" r="2.5" opacity="0.3"/><circle cx="85" cy="50" r="2.5" opacity="0.3"/></svg>`,
+  },
+  {
+    id: "illust-quran-verse-frame",
+    name: "Verse Display Frame",
+    category: "illustrations",
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 120" fill="currentColor"><rect x="5" y="5" width="170" height="110" rx="4" fill="none" stroke="currentColor" stroke-width="2.5"/><rect x="12" y="12" width="156" height="96" rx="2" fill="none" stroke="currentColor" stroke-width="1" opacity="0.3"/><path d="M5 30h8v-17h17v-8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M175 30h-8v-17h-17v-8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 90h8v17h17v8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M175 90h-8v17h-17v8" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="90" cy="10" r="4" fill="none" stroke="currentColor" stroke-width="1" opacity="0.4"/><circle cx="90" cy="110" r="4" fill="none" stroke="currentColor" stroke-width="1" opacity="0.4"/><rect x="30" y="40" width="120" height="1" opacity="0.1"/><rect x="30" y="55" width="120" height="1" opacity="0.1"/><rect x="30" y="70" width="120" height="1" opacity="0.1"/><rect x="30" y="85" width="100" height="1" opacity="0.1"/></svg>`,
   },
 ];

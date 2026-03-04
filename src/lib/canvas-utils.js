@@ -32,6 +32,37 @@ export function getArtboardDimensions(canvas) {
 }
 
 /**
+ * Load SVG illustration overlays onto the canvas.
+ * Overlays are positioned in the original 1080x1080 coordinate system
+ * and transformed to match the current scaled canvas.
+ */
+export function loadSvgOverlays(canvas, overlays, scaleFactor, centerX, centerY) {
+  if (!overlays?.length) return;
+  overlays.forEach(({ svg, left = 540, top = 540, scale = 3, fill = "#d4a843", opacity = 0.15 }) => {
+    if (!svg) return;
+    fabric.loadSVGFromString(svg, (objects, options) => {
+      if (!objects || !options) return;
+      const group = fabric.util.groupSVGElements(objects, options);
+      group.set({
+        left: centerX + (left - 540) * scaleFactor,
+        top: centerY + (top - 540) * scaleFactor,
+        originX: "center",
+        originY: "center",
+        scaleX: scale * scaleFactor,
+        scaleY: scale * scaleFactor,
+        fill,
+        opacity,
+        selectable: true,
+        evented: true,
+        strokeWidth: 0,
+      });
+      canvas.add(group);
+      canvas.renderAll();
+    });
+  });
+}
+
+/**
  * Add an SVG string to the Fabric.js canvas, centered on artboard.
  */
 export function addSvgStringToCanvas(canvas, svgString, overrides = {}, setActiveObject) {

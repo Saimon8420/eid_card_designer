@@ -2,6 +2,8 @@ import { useContext, useCallback } from "react";
 import CanvasContext from "../Context/canvasContext/CanvasContext";
 import ActiveObjectContext from "../Context/activeObject/ObjectContext";
 import { templates } from "@/data/templates";
+import { islamicAssets } from "@/data/islamic-assets";
+import { loadSvgOverlays } from "@/lib/canvas-utils";
 import { OCCASIONS, CATEGORIES } from "@/data/constants";
 
 function getCanvasAreaColor() {
@@ -79,6 +81,15 @@ const TemplateSwitcher = () => {
             artboardRef.current = artboard;
             setArtboardWidth(artboard.width * artboard.scaleX);
             setArtboardHeight(artboard.height * artboard.scaleY);
+
+            // Load SVG illustration overlays if template has them
+            if (template.svgOverlays) {
+              const resolved = template.svgOverlays.map((o) => ({
+                ...o,
+                svg: islamicAssets.find((a) => a.id === o.assetId)?.svg,
+              }));
+              loadSvgOverlays(canvas, resolved, scaleFactor, centerX, centerY);
+            }
           }
 
           artboard.shadow = new window.fabric.Shadow({
