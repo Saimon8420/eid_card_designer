@@ -72,7 +72,7 @@ const LandingPage = () => {
               </svg>
             </div>
             <span className="text-sm font-bold tracking-tight">
-              Eid Card Designer
+              Islamic Card Designer
             </span>
           </div>
         </BlurFade>
