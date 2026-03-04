@@ -9,10 +9,14 @@ export const ASSET_CATEGORIES = [
   { id: "frames", label: "Frames" },
   { id: "stars", label: "Stars" },
   { id: "calligraphy", label: "Text Art" },
+  { id: "borders", label: "Borders" },
+  { id: "ornaments", label: "Ornaments" },
 ];
 
 export const islamicAssets = [
-  // --- Crescents & Stars ---
+  // ============================================================
+  // --- CRESCENTS (15 items) ---
+  // ============================================================
   {
     id: "crescent-1",
     name: "Crescent Moon",
@@ -41,62 +45,260 @@ export const islamicAssets = [
     id: "crescent-hanging",
     name: "Hanging Crescent",
     category: "crescents",
-    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 120" fill="currentColor"><line x1="40" y1="0" x2="40" y2="30" stroke="currentColor" stroke-width="2"/><circle cx="40" cy="32" r="3"/><path d="M55 45C55 30 45 25 35 30s-15 18-5 28 20 12 25 2c2-4 2-9 0-15z"/><path d="M38 90l2 8 2-8z"/></svg>`,
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="currentColor"><line x1="50" y1="0" x2="50" y2="20" stroke="currentColor" stroke-width="2"/><circle cx="50" cy="22" r="3"/><path d="M62 40C62 28 54 24 46 28s-12 15-4 23 16 10 20 2c2-4 2-8 0-13z"/><path d="M48 72l2 6 2-6z"/></svg>`,
+  },
+  {
+    id: "crescent-double",
+    name: "Double Crescent",
+    category: "crescents",
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="currentColor"><path d="M40 10C22 10 8 24 8 42s14 32 32 32c5 0 10-1 14-3.5-6-5-10-12.5-10-21s4-16 10-21c-4-2.5-9-3.5-14-3.5z"/><path d="M65 30C52 30 42 40 42 53s10 23 23 23c3.5 0 7-.8 10-2.3-4.3-3.6-7-9-7-15.2s2.7-11.6 7-15.2c-3-1.5-6.5-2.3-10-2.3z"/></svg>`,
+  },
+  {
+    id: "crescent-with-mosque",
+    name: "Crescent Over Dome",
+    category: "crescents",
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="currentColor"><path d="M55 5C43 5 35 13 38 19c-8 2-6 10-6 10s6-4 12-2c-3 3-2 8-2 8s4-3 9-2c3 .6 4 3 4 3s1-2.4 4-3c5-1 9 2 9 2s1-5-2-8c6-2 12 2 12 2s2-8-6-10c3-6-5-14-17-14z"/><path d="M50 40c-18 0-30 14-30 28v30h60V68c0-14-12-28-30-28z"/><rect x="46" y="75" width="8" height="23" rx="4"/></svg>`,
+  },
+  {
+    id: "crescent-waning",
+    name: "Waning Crescent",
+    category: "crescents",
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="currentColor"><path d="M50 5c-24.9 0-45 20.1-45 45s20.1 45 45 45c-15-10-25-27-25-45S35 15 50 5z"/></svg>`,
+  },
+  {
+    id: "crescent-thick",
+    name: "Thick Crescent",
+    category: "crescents",
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="currentColor"><path d="M50 2C24 2 3 23 3 50s21 48 47 48c-12-12-18-28-18-48S38 14 50 2z"/></svg>`,
+  },
+  {
+    id: "crescent-dotted",
+    name: "Dotted Crescent",
+    category: "crescents",
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="currentColor"><path d="M55 8C32 8 14 26 14 50s18 42 41 42c8 0 16-2.5 22-6.5C69 80 64 70 64 58c0-15 8-28 20-34C78 14 67 8 55 8z" fill="none" stroke="currentColor" stroke-width="3" stroke-dasharray="4 4"/><circle cx="75" cy="18" r="2.5"/><circle cx="82" cy="30" r="2"/><circle cx="85" cy="44" r="2"/><circle cx="82" cy="58" r="2"/><circle cx="75" cy="70" r="2.5"/></svg>`,
+  },
+  {
+    id: "crescent-3stars",
+    name: "Crescent & 3 Stars",
+    category: "crescents",
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="currentColor"><path d="M42 10C22 10 6 26 6 46s16 36 36 36c6 0 12-1.5 17-4.5C52 72 47 63 47 52c0-14 9-26 22-30C63 14 53 10 42 10z"/><polygon points="78,15 80,21 86,21 81,25 83,31 78,27 73,31 75,25 70,21 76,21"/><polygon points="90,38 92,44 98,44 93,48 95,54 90,50 85,54 87,48 82,44 88,44"/><polygon points="82,62 84,68 90,68 85,72 87,78 82,74 77,78 79,72 74,68 80,68"/></svg>`,
+  },
+  {
+    id: "crescent-filled-large",
+    name: "Bold Crescent",
+    category: "crescents",
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="currentColor"><path d="M50 0C22.4 0 0 22.4 0 50s22.4 50 50 50c-8-14-12-30-12-50S42 14 50 0z"/></svg>`,
+  },
+  {
+    id: "crescent-ring",
+    name: "Crescent Ring",
+    category: "crescents",
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="3"><circle cx="50" cy="50" r="40"/><path d="M55 15C38 15 25 28 25 50s13 35 30 35c-10-8-15-20-15-35s5-27 15-35z" fill="currentColor" stroke="none"/></svg>`,
+  },
+  {
+    id: "crescent-star-large",
+    name: "Large Star Crescent",
+    category: "crescents",
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="currentColor"><path d="M38 8C18 8 2 24 2 44s16 36 36 36c6 0 12-1.5 17-4C48 71 43 62 43 51c0-14 9-25 22-30C59 13 49 8 38 8z"/><polygon points="75,20 80,35 95,35 83,45 87,60 75,50 63,60 67,45 55,35 70,35"/></svg>`,
+  },
+  {
+    id: "crescent-eclipse",
+    name: "Eclipse Crescent",
+    category: "crescents",
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="currentColor"><circle cx="50" cy="50" r="42" fill="none" stroke="currentColor" stroke-width="2"/><path d="M50 8C28 8 10 26 10 50s18 42 40 42c-14-10-22-26-22-42S36 18 50 8z"/></svg>`,
   },
 
-  // --- Mosques ---
+  // ============================================================
+  // --- MOSQUES (15 items) ---
+  // ============================================================
   {
     id: "mosque-1",
     name: "Mosque Silhouette",
     category: "mosques",
-    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 80" fill="currentColor"><path d="M60 5c-8 0-15 12-15 25h30C75 17 68 5 60 5zM10 40h100v35H10z"/><rect x="25" y="35" width="6" height="40"/><rect x="89" y="35" width="6" height="40"/><rect x="55" y="50" width="10" height="25" rx="5"/><path d="M20 40l-8 0v35h8z M100 40l8 0v35h-8z"/><rect x="14" y="20" width="4" height="20"/><rect x="102" y="20" width="4" height="20"/><circle cx="16" cy="18" r="4"/><circle cx="104" cy="18" r="4"/></svg>`,
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="currentColor"><path d="M50 8c-8 0-14 10-14 22h28C64 18 58 8 50 8z"/><rect x="8" y="38" width="84" height="28"/><rect x="22" y="32" width="5" height="34"/><rect x="73" y="32" width="5" height="34"/><rect x="45" y="45" width="10" height="21" rx="5"/><rect x="12" y="20" width="3.5" height="18"/><rect x="84.5" y="20" width="3.5" height="18"/><circle cx="13.7" cy="18" r="3.5"/><circle cx="86.3" cy="18" r="3.5"/><rect x="0" y="66" width="100" height="6"/></svg>`,
   },
   {
     id: "mosque-dome",
     name: "Mosque Dome",
     category: "mosques",
-    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 80" fill="currentColor"><path d="M50 10c-20 0-35 18-35 35v30h70V45c0-17-15-35-35-35z"/><rect x="47" y="2" width="6" height="12"/><circle cx="50" cy="2" r="4"/><rect x="20" y="55" width="12" height="20" rx="6"/><rect x="68" y="55" width="12" height="20" rx="6"/><rect x="44" y="50" width="12" height="25" rx="6"/></svg>`,
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="currentColor"><path d="M50 15c-20 0-35 16-35 32v28h70V47c0-16-15-32-35-32z"/><rect x="47" y="5" width="6" height="14"/><circle cx="50" cy="5" r="4"/><rect x="20" y="58" width="12" height="17" rx="6"/><rect x="68" y="58" width="12" height="17" rx="6"/><rect x="44" y="52" width="12" height="23" rx="6"/><rect x="0" y="75" width="100" height="6"/></svg>`,
   },
   {
     id: "minaret",
     name: "Minaret",
     category: "mosques",
-    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 120" fill="currentColor"><rect x="14" y="30" width="12" height="85"/><path d="M20 5l-10 25h20z"/><rect x="12" y="50" width="16" height="4" rx="2"/><rect x="12" y="70" width="16" height="4" rx="2"/><rect x="10" y="110" width="20" height="5"/><circle cx="20" cy="5" r="3"/></svg>`,
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="currentColor"><rect x="38" y="25" width="24" height="70"/><path d="M50 5L32 25h36z"/><rect x="35" y="45" width="30" height="4" rx="2"/><rect x="35" y="62" width="30" height="4" rx="2"/><rect x="32" y="92" width="36" height="5"/><circle cx="50" cy="5" r="4"/></svg>`,
   },
   {
     id: "mosque-skyline",
     name: "Mosque Skyline",
     category: "mosques",
-    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 80" fill="currentColor"><rect x="0" y="50" width="200" height="30"/><path d="M50 20c-12 0-20 12-20 30h40c0-18-8-30-20-30z"/><rect x="48" y="12" width="4" height="12"/><circle cx="50" cy="10" r="3"/><path d="M120 25c-10 0-18 10-18 25h36c0-15-8-25-18-25z"/><rect x="118" y="18" width="4" height="10"/><circle cx="120" cy="16" r="3"/><rect x="15" y="30" width="4" height="20"/><circle cx="17" cy="28" r="3"/><rect x="85" y="35" width="3" height="15"/><circle cx="86.5" cy="33" r="2.5"/><rect x="160" y="35" width="3" height="15"/><circle cx="161.5" cy="33" r="2.5"/><path d="M170 30c-8 0-14 8-14 20h28c0-12-6-20-14-20z"/></svg>`,
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="currentColor"><rect x="0" y="65" width="100" height="35"/><path d="M30 35c-8 0-14 10-14 22h28c0-12-6-22-14-22z"/><rect x="28" y="28" width="4" height="10"/><circle cx="30" cy="26" r="3"/><path d="M70 40c-7 0-12 8-12 18h24c0-10-5-18-12-18z"/><rect x="68" y="34" width="4" height="8"/><circle cx="70" cy="32" r="2.5"/><rect x="8" y="48" width="3" height="17"/><circle cx="9.5" cy="46" r="2.5"/><rect x="88" y="50" width="3" height="15"/><circle cx="89.5" cy="48" r="2.5"/></svg>`,
+  },
+  {
+    id: "mosque-twin-minaret",
+    name: "Twin Minaret Mosque",
+    category: "mosques",
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="currentColor"><path d="M50 20c-15 0-26 12-26 25v30h52V45c0-13-11-25-26-25z"/><rect x="46" y="10" width="8" height="14"/><circle cx="50" cy="10" r="5"/><rect x="44" y="55" width="12" height="20" rx="6"/><rect x="8" y="30" width="10" height="45"/><path d="M13 15L5 30h16z"/><circle cx="13" cy="14" r="3"/><rect x="82" y="30" width="10" height="45"/><path d="M87 15L79 30h16z"/><circle cx="87" cy="14" r="3"/><rect x="0" y="75" width="100" height="6"/></svg>`,
+  },
+  {
+    id: "mosque-simple-dome",
+    name: "Simple Dome",
+    category: "mosques",
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="currentColor"><path d="M50 20c-22 0-40 15-40 35v20h80V55c0-20-18-35-40-35z"/><rect x="46" y="8" width="8" height="16"/><path d="M50 8l-4-6h8z"/><rect x="42" y="60" width="16" height="15" rx="8"/></svg>`,
+  },
+  {
+    id: "mosque-3dome",
+    name: "Three Dome Mosque",
+    category: "mosques",
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="currentColor"><rect x="5" y="60" width="90" height="15"/><path d="M50 22c-12 0-20 10-20 22h40c0-12-8-22-20-22z"/><rect x="48" y="14" width="4" height="10"/><circle cx="50" cy="13" r="3"/><path d="M22 35c-8 0-13 8-13 16h26c0-8-5-16-13-16z"/><rect x="20.5" y="30" width="3" height="7"/><circle cx="22" cy="29" r="2"/><path d="M78 35c-8 0-13 8-13 16h26c0-8-5-16-13-16z"/><rect x="76.5" y="30" width="3" height="7"/><circle cx="78" cy="29" r="2"/><rect x="0" y="75" width="100" height="6"/></svg>`,
+  },
+  {
+    id: "mosque-window",
+    name: "Mosque Window",
+    category: "mosques",
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="3"><path d="M15 95V40c0-18 16-32 35-32s35 14 35 32v55"/><path d="M25 95V45c0-14 11-25 25-25s25 11 25 25v50"/><line x1="50" y1="20" x2="50" y2="95"/><path d="M25 60h50" /><circle cx="50" cy="35" r="6" fill="currentColor" stroke="none"/></svg>`,
+  },
+  {
+    id: "mosque-gate",
+    name: "Mosque Gate",
+    category: "mosques",
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="currentColor"><rect x="5" y="20" width="90" height="75"/><path d="M50 30c-14 0-24 12-24 25v40h48V55c0-13-10-25-24-25z" fill="none" stroke="currentColor" stroke-width="4"/><path d="M50 35c-10 0-18 9-18 19v41h36V54c0-10-8-19-18-19z" fill="none" stroke="currentColor" stroke-width="2"/><rect x="25" y="10" width="50" height="10" rx="3"/><rect x="46" y="2" width="8" height="12"/><circle cx="50" cy="2" r="4"/></svg>`,
+  },
+  {
+    id: "mosque-crescent-top",
+    name: "Mosque with Crescent",
+    category: "mosques",
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="currentColor"><path d="M50 25c-18 0-32 13-32 28v22h64V53c0-15-14-28-32-28z"/><rect x="46" y="60" width="8" height="15" rx="4"/><rect x="10" y="75" width="80" height="6"/><rect x="47" y="15" width="6" height="12"/><path d="M53 5c-4 0-7 3-7 7 3 0 5.5-1.5 6.5-4 .5 1.5 2 2.5 3.5 2.5C56 7.5 54.8 5 53 5z"/></svg>`,
+  },
+  {
+    id: "minaret-tall",
+    name: "Tall Minaret",
+    category: "mosques",
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="currentColor"><rect x="40" y="20" width="20" height="75"/><path d="M50 3L36 20h28z"/><circle cx="50" cy="3" r="3.5"/><rect x="37" y="38" width="26" height="3" rx="1.5"/><rect x="37" y="52" width="26" height="3" rx="1.5"/><rect x="37" y="66" width="26" height="3" rx="1.5"/><rect x="35" y="92" width="30" height="5" rx="2"/><rect x="46" y="78" width="8" height="14" rx="4"/></svg>`,
+  },
+  {
+    id: "mosque-panorama",
+    name: "Mosque Panorama",
+    category: "mosques",
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="currentColor"><rect x="0" y="72" width="100" height="28"/><path d="M50 30c-12 0-22 10-22 22h44c0-12-10-22-22-22z"/><rect x="48" y="22" width="4" height="10"/><circle cx="50" cy="20" r="3"/><rect x="5" y="45" width="6" height="27"/><path d="M8 35l-5 10h10z"/><circle cx="8" cy="33" r="2.5"/><rect x="89" y="45" width="6" height="27"/><path d="M92 35l-5 10h10z"/><circle cx="92" cy="33" r="2.5"/><path d="M22 50c-5 0-9 5-9 12h18c0-7-4-12-9-12z"/><path d="M78 50c-5 0-9 5-9 12h18c0-7-4-12-9-12z"/></svg>`,
+  },
+  {
+    id: "mosque-ornate-dome",
+    name: "Ornate Dome",
+    category: "mosques",
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="currentColor"><path d="M50 18c-22 0-38 15-38 32v25h76V50c0-17-16-32-38-32z"/><rect x="47" y="8" width="6" height="14"/><circle cx="50" cy="7" r="4"/><rect x="44" y="55" width="12" height="20" rx="6"/><rect x="22" y="58" width="8" height="17" rx="4"/><rect x="70" y="58" width="8" height="17" rx="4"/><path d="M16 50h4M80 50h4M25 35h3M72 35h3" stroke="currentColor" stroke-width="2"/><rect x="5" y="75" width="90" height="6"/></svg>`,
+  },
+  {
+    id: "mosque-single-tower",
+    name: "Single Tower Mosque",
+    category: "mosques",
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="currentColor"><rect x="20" y="50" width="60" height="25"/><path d="M50 28c-14 0-25 10-25 22h50c0-12-11-22-25-22z"/><rect x="47" y="18" width="6" height="12"/><circle cx="50" cy="17" r="4"/><rect x="44" y="58" width="12" height="17" rx="6"/><rect x="78" y="25" width="8" height="50"/><path d="M82 12L75 25h14z"/><circle cx="82" cy="11" r="3"/><rect x="15" y="75" width="70" height="6"/></svg>`,
+  },
+  {
+    id: "mosque-flat-roof",
+    name: "Flat Roof Mosque",
+    category: "mosques",
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="currentColor"><rect x="10" y="40" width="80" height="35"/><rect x="8" y="36" width="84" height="6" rx="2"/><path d="M50 20c-10 0-18 8-18 16h36c0-8-8-16-18-16z"/><rect x="48" y="12" width="4" height="10"/><circle cx="50" cy="11" r="3"/><rect x="44" y="55" width="12" height="20" rx="6"/><rect x="20" y="55" width="8" height="12" rx="4"/><rect x="72" y="55" width="8" height="12" rx="4"/><rect x="5" y="75" width="90" height="6"/></svg>`,
   },
 
-  // --- Lanterns ---
+  // ============================================================
+  // --- LANTERNS (15 items) ---
+  // ============================================================
   {
     id: "lantern-1",
     name: "Hanging Lantern",
     category: "lanterns",
-    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 100" fill="currentColor"><line x1="30" y1="0" x2="30" y2="15" stroke="currentColor" stroke-width="2"/><path d="M20 15h20l5 10H15z"/><rect x="15" y="25" width="30" height="45" rx="5"/><path d="M15 70h30l-5 15H20z"/><rect x="25" y="85" width="10" height="5" rx="2"/><rect x="22" y="35" width="16" height="3" rx="1.5"/><rect x="22" y="48" width="16" height="3" rx="1.5"/><rect x="22" y="61" width="16" height="3" rx="1.5"/></svg>`,
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="currentColor"><line x1="50" y1="0" x2="50" y2="12" stroke="currentColor" stroke-width="2"/><path d="M38 12h24l4 8H34z"/><rect x="34" y="20" width="32" height="48" rx="5"/><path d="M34 68h32l-5 16H39z"/><rect x="44" y="84" width="12" height="5" rx="2"/><rect x="40" y="30" width="20" height="3" rx="1.5"/><rect x="40" y="44" width="20" height="3" rx="1.5"/><rect x="40" y="58" width="20" height="3" rx="1.5"/></svg>`,
   },
   {
     id: "lantern-ornate",
     name: "Ornate Lantern",
     category: "lanterns",
-    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 110" fill="currentColor"><path d="M30 0v12"/><circle cx="30" cy="14" r="4"/><path d="M18 18h24c3 0 5 4 5 8v50c0 6-4 12-10 15h-14c-6-3-10-9-10-15V26c0-4 2-8 5-8z"/><ellipse cx="30" cy="95" rx="8" ry="4"/><rect x="26" y="91" width="8" height="6" rx="2"/><path d="M23 30h14M23 42h14M23 54h14M23 66h14" stroke="currentColor" stroke-width="2" fill="none" opacity="0.3"/></svg>`,
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="currentColor"><line x1="50" y1="0" x2="50" y2="10" stroke="currentColor" stroke-width="2"/><circle cx="50" cy="12" r="4"/><path d="M36 16h28c3 0 5 4 5 8v42c0 6-4 10-8 13H39c-4-3-8-7-8-13V24c0-4 2-8 5-8z"/><ellipse cx="50" cy="84" rx="8" ry="4"/><rect x="46" y="80" width="8" height="5" rx="2"/><path d="M42 28h16M42 40h16M42 52h16M42 64h16" stroke="currentColor" stroke-width="2" fill="none" opacity="0.3"/></svg>`,
   },
   {
     id: "lantern-simple",
     name: "Simple Lantern",
     category: "lanterns",
-    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 50 90" fill="currentColor"><line x1="25" y1="0" x2="25" y2="10" stroke="currentColor" stroke-width="2"/><rect x="10" y="10" width="30" height="8" rx="3"/><rect x="12" y="18" width="26" height="50" rx="4"/><rect x="10" y="68" width="30" height="8" rx="3"/><circle cx="25" cy="43" r="8" fill="none" stroke="currentColor" stroke-width="2"/></svg>`,
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="currentColor"><line x1="50" y1="0" x2="50" y2="10" stroke="currentColor" stroke-width="2"/><rect x="30" y="10" width="40" height="8" rx="3"/><rect x="32" y="18" width="36" height="52" rx="4"/><rect x="30" y="70" width="40" height="8" rx="3"/><circle cx="50" cy="44" r="10" fill="none" stroke="currentColor" stroke-width="2.5"/></svg>`,
   },
   {
     id: "lantern-pair",
     name: "Lantern Pair",
     category: "lanterns",
-    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 90" fill="currentColor"><line x1="25" y1="0" x2="25" y2="12" stroke="currentColor" stroke-width="1.5"/><rect x="15" y="12" width="20" height="6" rx="2"/><rect x="17" y="18" width="16" height="45" rx="3"/><rect x="15" y="63" width="20" height="6" rx="2"/><path d="M23 28h4M23 38h4M23 48h4" stroke="currentColor" stroke-width="1.5" fill="none" opacity="0.3"/><line x1="75" y1="0" x2="75" y2="12" stroke="currentColor" stroke-width="1.5"/><rect x="65" y="12" width="20" height="6" rx="2"/><rect x="67" y="18" width="16" height="45" rx="3"/><rect x="65" y="63" width="20" height="6" rx="2"/><path d="M73 28h4M73 38h4M73 48h4" stroke="currentColor" stroke-width="1.5" fill="none" opacity="0.3"/></svg>`,
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="currentColor"><line x1="28" y1="0" x2="28" y2="10" stroke="currentColor" stroke-width="1.5"/><rect x="18" y="10" width="20" height="5" rx="2"/><rect x="20" y="15" width="16" height="42" rx="3"/><rect x="18" y="57" width="20" height="5" rx="2"/><path d="M26 24h4M26 34h4M26 44h4" stroke="currentColor" stroke-width="1.5" fill="none" opacity="0.3"/><line x1="72" y1="0" x2="72" y2="10" stroke="currentColor" stroke-width="1.5"/><rect x="62" y="10" width="20" height="5" rx="2"/><rect x="64" y="15" width="16" height="42" rx="3"/><rect x="62" y="57" width="20" height="5" rx="2"/><path d="M70 24h4M70 34h4M70 44h4" stroke="currentColor" stroke-width="1.5" fill="none" opacity="0.3"/></svg>`,
+  },
+  {
+    id: "lantern-round",
+    name: "Round Lantern",
+    category: "lanterns",
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="currentColor"><line x1="50" y1="0" x2="50" y2="12" stroke="currentColor" stroke-width="2"/><rect x="40" y="12" width="20" height="6" rx="3"/><ellipse cx="50" cy="50" rx="22" ry="30"/><rect x="40" y="78" width="20" height="6" rx="3"/><path d="M50 85l-3 8h6z"/><path d="M36 35h28M36 50h28M36 65h28" stroke="currentColor" stroke-width="1.5" fill="none" opacity="0.2"/></svg>`,
+  },
+  {
+    id: "lantern-star-cutout",
+    name: "Star Cutout Lantern",
+    category: "lanterns",
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="currentColor"><line x1="50" y1="0" x2="50" y2="10" stroke="currentColor" stroke-width="2"/><rect x="35" y="10" width="30" height="6" rx="2"/><rect x="37" y="16" width="26" height="55" rx="4"/><rect x="35" y="71" width="30" height="6" rx="2"/><polygon points="50,30 53,38 62,38 55,43 57,52 50,47 43,52 45,43 38,38 47,38" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>`,
+  },
+  {
+    id: "lantern-tall",
+    name: "Tall Lantern",
+    category: "lanterns",
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="currentColor"><line x1="50" y1="0" x2="50" y2="8" stroke="currentColor" stroke-width="2"/><rect x="40" y="8" width="20" height="5" rx="2"/><rect x="42" y="13" width="16" height="65" rx="3"/><rect x="40" y="78" width="20" height="5" rx="2"/><path d="M50 85l-4 10h8z"/><rect x="45" y="22" width="10" height="3" rx="1"/><rect x="45" y="35" width="10" height="3" rx="1"/><rect x="45" y="48" width="10" height="3" rx="1"/><rect x="45" y="61" width="10" height="3" rx="1"/></svg>`,
+  },
+  {
+    id: "lantern-moroccan",
+    name: "Moroccan Lantern",
+    category: "lanterns",
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="currentColor"><line x1="50" y1="0" x2="50" y2="10" stroke="currentColor" stroke-width="2"/><circle cx="50" cy="12" r="3"/><path d="M38 18h24l6 12-6 30 6 12H32l6-12-6-30z"/><rect x="44" y="72" width="12" height="5" rx="2"/><path d="M50 78l-3 10h6z"/><circle cx="50" cy="38" r="6" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M44 50h12" stroke="currentColor" stroke-width="1.5" opacity="0.3"/></svg>`,
+  },
+  {
+    id: "lantern-diamond",
+    name: "Diamond Lantern",
+    category: "lanterns",
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="currentColor"><line x1="50" y1="0" x2="50" y2="15" stroke="currentColor" stroke-width="2"/><rect x="42" y="15" width="16" height="5" rx="2"/><polygon points="50,22 70,50 50,78 30,50"/><rect x="42" y="78" width="16" height="5" rx="2"/><path d="M50 84l-3 8h6z"/><polygon points="50,32 60,50 50,68 40,50" fill="none" stroke="currentColor" stroke-width="1.5" opacity="0.3"/></svg>`,
+  },
+  {
+    id: "lantern-classic",
+    name: "Classic Lantern",
+    category: "lanterns",
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="currentColor"><path d="M48 0v10h4V0z"/><path d="M42 10h16c2 0 3 1 3 3v2H39v-2c0-2 1-3 3-3z"/><path d="M39 15h22v4H39z"/><path d="M35 19h30c0 0 3 18 3 30s-3 22-3 22H35s-3-10-3-22 3-30 3-30z"/><path d="M39 71h22v4H39z"/><path d="M42 75h16c0 0-2 8-8 12-6-4-8-12-8-12z"/><path d="M42 30h16M42 42h16M42 54h16" stroke="currentColor" stroke-width="1.5" fill="none" opacity="0.25"/></svg>`,
+  },
+  {
+    id: "lantern-hanging-chain",
+    name: "Chain Lantern",
+    category: "lanterns",
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="currentColor"><circle cx="50" cy="4" r="2.5" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="50" cy="10" r="2.5" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="50" cy="16" r="2.5" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="38" y="20" width="24" height="6" rx="3"/><path d="M40 26c0 0-5 12-5 24s5 18 5 18h20c0 0 5-6 5-18s-5-24-5-24z"/><rect x="38" y="68" width="24" height="6" rx="3"/><path d="M46 74h8v6l-4 6-4-6z"/></svg>`,
+  },
+  {
+    id: "lantern-3-hanging",
+    name: "Three Lanterns",
+    category: "lanterns",
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="currentColor"><line x1="20" y1="0" x2="20" y2="18" stroke="currentColor" stroke-width="1.5"/><rect x="14" y="18" width="12" height="35" rx="3"/><rect x="12" y="53" width="16" height="4" rx="2"/><line x1="50" y1="0" x2="50" y2="10" stroke="currentColor" stroke-width="1.5"/><rect x="42" y="10" width="16" height="45" rx="4"/><rect x="40" y="55" width="20" height="5" rx="2"/><line x1="80" y1="0" x2="80" y2="14" stroke="currentColor" stroke-width="1.5"/><rect x="74" y="14" width="12" height="38" rx="3"/><rect x="72" y="52" width="16" height="4" rx="2"/></svg>`,
+  },
+  {
+    id: "lantern-candle",
+    name: "Candle Lantern",
+    category: "lanterns",
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="currentColor"><line x1="50" y1="0" x2="50" y2="12" stroke="currentColor" stroke-width="2"/><path d="M36 12h28l2 4H34z"/><rect x="34" y="16" width="32" height="50" rx="2" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M36 66h28l-2 6H38z"/><rect x="48" y="52" width="4" height="14"/><ellipse cx="50" cy="48" rx="4" ry="6" opacity="0.6"/></svg>`,
+  },
+  {
+    id: "lantern-teardrop",
+    name: "Teardrop Lantern",
+    category: "lanterns",
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="currentColor"><line x1="50" y1="0" x2="50" y2="12" stroke="currentColor" stroke-width="2"/><circle cx="50" cy="14" r="3"/><path d="M50 20c-14 2-22 18-22 35 0 14 10 22 22 24 12-2 22-10 22-24 0-17-8-33-22-35z"/><rect x="44" y="80" width="12" height="5" rx="2"/><path d="M47 86l3 7 3-7z"/></svg>`,
+  },
+  {
+    id: "lantern-geometric",
+    name: "Geometric Lantern",
+    category: "lanterns",
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="currentColor"><line x1="50" y1="0" x2="50" y2="12" stroke="currentColor" stroke-width="2"/><rect x="38" y="12" width="24" height="5" rx="2"/><path d="M38 17l-6 30 6 25h24l6-25-6-30z"/><rect x="38" y="72" width="24" height="5" rx="2"/><path d="M46 78h8l-4 10z"/><polygon points="50,28 58,42 50,56 42,42" fill="none" stroke="currentColor" stroke-width="1.5" opacity="0.3"/></svg>`,
   },
 
-  // --- Geometric Patterns ---
+  // ============================================================
+  // --- GEOMETRIC PATTERNS (15 items) ---
+  // ============================================================
   {
     id: "pattern-star-8",
     name: "8-Point Star",
@@ -113,7 +315,7 @@ export const islamicAssets = [
     id: "pattern-border",
     name: "Geometric Border",
     category: "patterns",
-    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 40" fill="currentColor"><path d="M0 20L10 10l10 10-10 10zM20 20l10-10 10 10-10 10zM40 20l10-10 10 10-10 10zM60 20l10-10 10 10-10 10zM80 20l10-10 10 10-10 10zM100 20l10-10 10 10-10 10zM120 20l10-10 10 10-10 10zM140 20l10-10 10 10-10 10zM160 20l10-10 10 10-10 10zM180 20l10-10 10 10-10 10z"/></svg>`,
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="currentColor"><path d="M0 50L10 40l10 10-10 10zM20 50l10-10 10 10-10 10zM40 50l10-10 10 10-10 10zM60 50l10-10 10 10-10 10zM80 50l10-10 10 10-10 10z"/></svg>`,
   },
   {
     id: "pattern-arabesque",
@@ -127,25 +329,87 @@ export const islamicAssets = [
     category: "patterns",
     svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 50 Q30 20 50 50 Q70 80 90 50"/><path d="M10 50 Q30 80 50 50 Q70 20 90 50"/><path d="M50 10 Q20 30 50 50 Q80 70 50 90"/><path d="M50 10 Q80 30 50 50 Q20 70 50 90"/></svg>`,
   },
+  {
+    id: "pattern-octagon",
+    name: "Octagon Pattern",
+    category: "patterns",
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2"><polygon points="30,5 70,5 95,30 95,70 70,95 30,95 5,70 5,30"/><polygon points="38,18 62,18 80,38 80,62 62,82 38,82 18,62 18,38"/><circle cx="50" cy="50" r="12"/></svg>`,
+  },
+  {
+    id: "pattern-flower-of-life",
+    name: "Flower of Life",
+    category: "patterns",
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="1.2"><circle cx="50" cy="50" r="20"/><circle cx="50" cy="30" r="20"/><circle cx="50" cy="70" r="20"/><circle cx="67" cy="40" r="20"/><circle cx="33" cy="40" r="20"/><circle cx="67" cy="60" r="20"/><circle cx="33" cy="60" r="20"/></svg>`,
+  },
+  {
+    id: "pattern-tessellation",
+    name: "Tessellation",
+    category: "patterns",
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="1.5"><polygon points="50,10 90,30 90,70 50,90 10,70 10,30"/><line x1="50" y1="10" x2="50" y2="90"/><line x1="10" y1="30" x2="90" y2="30"/><line x1="10" y1="70" x2="90" y2="70"/><line x1="10" y1="30" x2="50" y2="50"/><line x1="90" y1="30" x2="50" y2="50"/><line x1="10" y1="70" x2="50" y2="50"/><line x1="90" y1="70" x2="50" y2="50"/></svg>`,
+  },
+  {
+    id: "pattern-star-12pt",
+    name: "12-Point Star",
+    category: "patterns",
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="currentColor"><polygon points="50,2 55,30 75,8 62,33 95,25 72,42 98,50 72,58 95,75 62,67 75,92 55,70 50,98 45,70 25,92 38,67 5,75 28,58 2,50 28,42 5,25 38,33 25,8 45,30"/></svg>`,
+  },
+  {
+    id: "pattern-mandala",
+    name: "Simple Mandala",
+    category: "patterns",
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="50" cy="50" r="40"/><circle cx="50" cy="50" r="28"/><circle cx="50" cy="50" r="16"/><circle cx="50" cy="50" r="5" fill="currentColor"/><path d="M50 10v80M10 50h80M21 21l58 58M79 21L21 79"/><circle cx="50" cy="10" r="3" fill="currentColor"/><circle cx="50" cy="90" r="3" fill="currentColor"/><circle cx="10" cy="50" r="3" fill="currentColor"/><circle cx="90" cy="50" r="3" fill="currentColor"/></svg>`,
+  },
+  {
+    id: "pattern-zellige",
+    name: "Zellige Tile",
+    category: "patterns",
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5" y="5" width="90" height="90"/><polygon points="50,5 95,50 50,95 5,50"/><polygon points="50,20 80,50 50,80 20,50"/><circle cx="50" cy="50" r="10"/></svg>`,
+  },
+  {
+    id: "pattern-muqarnas",
+    name: "Muqarnas",
+    category: "patterns",
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="currentColor" opacity="0.85"><path d="M50 5 L70 25 L90 15 L80 40 L95 50 L80 60 L90 85 L70 75 L50 95 L30 75 L10 85 L20 60 L5 50 L20 40 L10 15 L30 25 Z"/></svg>`,
+  },
+  {
+    id: "pattern-rosette",
+    name: "Rosette",
+    category: "patterns",
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="50" cy="50" r="35"/><ellipse cx="50" cy="50" rx="35" ry="12" transform="rotate(0 50 50)"/><ellipse cx="50" cy="50" rx="35" ry="12" transform="rotate(60 50 50)"/><ellipse cx="50" cy="50" rx="35" ry="12" transform="rotate(120 50 50)"/><circle cx="50" cy="50" r="8" fill="currentColor"/></svg>`,
+  },
+  {
+    id: "pattern-square-kufic",
+    name: "Square Kufic",
+    category: "patterns",
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="currentColor"><rect x="10" y="10" width="15" height="15"/><rect x="35" y="10" width="15" height="15"/><rect x="75" y="10" width="15" height="15"/><rect x="10" y="35" width="15" height="15"/><rect x="55" y="35" width="15" height="15"/><rect x="75" y="35" width="15" height="15"/><rect x="10" y="55" width="15" height="30"/><rect x="35" y="55" width="15" height="15"/><rect x="35" y="75" width="55" height="15"/><rect x="75" y="55" width="15" height="15"/></svg>`,
+  },
+  {
+    id: "pattern-girih",
+    name: "Girih Pattern",
+    category: "patterns",
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="1.5"><polygon points="50,5 95,30 95,70 50,95 5,70 5,30"/><polygon points="50,25 75,40 75,60 50,75 25,60 25,40"/><line x1="50" y1="5" x2="50" y2="25"/><line x1="95" y1="30" x2="75" y2="40"/><line x1="95" y1="70" x2="75" y2="60"/><line x1="50" y1="95" x2="50" y2="75"/><line x1="5" y1="70" x2="25" y2="60"/><line x1="5" y1="30" x2="25" y2="40"/><line x1="50" y1="25" x2="75" y2="40"/><line x1="75" y1="40" x2="75" y2="60"/><line x1="75" y1="60" x2="50" y2="75"/><line x1="50" y1="75" x2="25" y2="60"/><line x1="25" y1="60" x2="25" y2="40"/><line x1="25" y1="40" x2="50" y2="25"/></svg>`,
+  },
 
-  // --- Frames & Ornaments ---
+  // ============================================================
+  // --- FRAMES (12 items) ---
+  // ============================================================
   {
     id: "frame-arch",
     name: "Arch Frame",
     category: "frames",
-    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 130" fill="none" stroke="currentColor" stroke-width="3"><path d="M10 130V50c0-22 18-40 40-40s40 18 40 40v80"/><path d="M20 130V55c0-16.5 13.5-30 30-30s30 13.5 30 30v75"/></svg>`,
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="3"><path d="M10 95V40c0-18 18-32 40-32s40 14 40 32v55"/><path d="M18 95V44c0-14 14-26 32-26s32 12 32 26v51"/></svg>`,
   },
   {
     id: "frame-ornate",
     name: "Ornate Frame",
     category: "frames",
-    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="2"><rect x="10" y="10" width="100" height="100" rx="5"/><rect x="18" y="18" width="84" height="84" rx="3"/><circle cx="10" cy="10" r="4" fill="currentColor"/><circle cx="110" cy="10" r="4" fill="currentColor"/><circle cx="10" cy="110" r="4" fill="currentColor"/><circle cx="110" cy="110" r="4" fill="currentColor"/><circle cx="60" cy="10" r="3" fill="currentColor"/><circle cx="60" cy="110" r="3" fill="currentColor"/><circle cx="10" cy="60" r="3" fill="currentColor"/><circle cx="110" cy="60" r="3" fill="currentColor"/></svg>`,
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2"><rect x="8" y="8" width="84" height="84" rx="5"/><rect x="15" y="15" width="70" height="70" rx="3"/><circle cx="8" cy="8" r="4" fill="currentColor"/><circle cx="92" cy="8" r="4" fill="currentColor"/><circle cx="8" cy="92" r="4" fill="currentColor"/><circle cx="92" cy="92" r="4" fill="currentColor"/><circle cx="50" cy="8" r="3" fill="currentColor"/><circle cx="50" cy="92" r="3" fill="currentColor"/><circle cx="8" cy="50" r="3" fill="currentColor"/><circle cx="92" cy="50" r="3" fill="currentColor"/></svg>`,
   },
   {
     id: "frame-pointed-arch",
     name: "Pointed Arch",
     category: "frames",
-    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 140" fill="none" stroke="currentColor" stroke-width="3"><path d="M10 140V60Q10 10 50 5Q90 10 90 60v80"/><path d="M20 140V62Q20 20 50 15Q80 20 80 62v78"/></svg>`,
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="3"><path d="M10 95V50Q10 8 50 4Q90 8 90 50v45"/><path d="M18 95V52Q18 16 50 12Q82 16 82 52v43"/></svg>`,
   },
   {
     id: "frame-diamond",
@@ -153,8 +417,58 @@ export const islamicAssets = [
     category: "frames",
     svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2"><polygon points="50,5 95,50 50,95 5,50"/><polygon points="50,15 85,50 50,85 15,50"/><circle cx="50" cy="5" r="3" fill="currentColor"/><circle cx="95" cy="50" r="3" fill="currentColor"/><circle cx="50" cy="95" r="3" fill="currentColor"/><circle cx="5" cy="50" r="3" fill="currentColor"/></svg>`,
   },
+  {
+    id: "frame-circle-ornate",
+    name: "Circle Ornate Frame",
+    category: "frames",
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2"><circle cx="50" cy="50" r="42"/><circle cx="50" cy="50" r="36"/><circle cx="50" cy="8" r="3" fill="currentColor"/><circle cx="50" cy="92" r="3" fill="currentColor"/><circle cx="8" cy="50" r="3" fill="currentColor"/><circle cx="92" cy="50" r="3" fill="currentColor"/><circle cx="20" cy="20" r="2.5" fill="currentColor"/><circle cx="80" cy="20" r="2.5" fill="currentColor"/><circle cx="20" cy="80" r="2.5" fill="currentColor"/><circle cx="80" cy="80" r="2.5" fill="currentColor"/></svg>`,
+  },
+  {
+    id: "frame-keyhole",
+    name: "Keyhole Arch",
+    category: "frames",
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="3"><path d="M15 95V55c0-22 16-40 35-45 19 5 35 23 35 45v40"/><path d="M15 55c0-20 16-38 35-42 19 4 35 22 35 42"/><path d="M25 95V58c0-16 11-30 25-34 14 4 25 18 25 34v37"/></svg>`,
+  },
+  {
+    id: "frame-scallop",
+    name: "Scalloped Frame",
+    category: "frames",
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2"><path d="M50 5 C60 5 65 12 65 12 C70 5 80 5 85 12 C92 20 90 30 90 30 C97 35 95 45 95 50 C95 55 97 65 90 70 C90 70 92 80 85 88 C80 95 70 95 65 88 C65 88 60 95 50 95 C40 95 35 88 35 88 C30 95 20 95 15 88 C8 80 10 70 10 70 C3 65 5 55 5 50 C5 45 3 35 10 30 C10 30 8 20 15 12 C20 5 30 5 35 12 C35 12 40 5 50 5z"/></svg>`,
+  },
+  {
+    id: "frame-square-islamic",
+    name: "Islamic Square Frame",
+    category: "frames",
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="5" width="90" height="90"/><rect x="12" y="12" width="76" height="76"/><path d="M5 5l7 7M95 5l-7 7M5 95l7-7M95 95l-7-7"/><path d="M50 5v7M50 88v7M5 50h7M88 50h7"/><rect x="20" y="20" width="60" height="60" rx="2"/></svg>`,
+  },
+  {
+    id: "frame-star-border",
+    name: "Star Border Frame",
+    category: "frames",
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2"><rect x="10" y="10" width="80" height="80" rx="3"/><polygon points="50,5 53,13 47,13" fill="currentColor" stroke="none"/><polygon points="50,95 53,87 47,87" fill="currentColor" stroke="none"/><polygon points="5,50 13,47 13,53" fill="currentColor" stroke="none"/><polygon points="95,50 87,47 87,53" fill="currentColor" stroke="none"/><polygon points="12,12 18,16 16,18" fill="currentColor" stroke="none"/><polygon points="88,12 82,16 84,18" fill="currentColor" stroke="none"/><polygon points="12,88 18,84 16,82" fill="currentColor" stroke="none"/><polygon points="88,88 82,84 84,82" fill="currentColor" stroke="none"/></svg>`,
+  },
+  {
+    id: "frame-mihrab",
+    name: "Mihrab Frame",
+    category: "frames",
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M10 95V35Q10 5 50 2Q90 5 90 35v60"/><path d="M20 95V38Q20 14 50 10Q80 14 80 38v57"/><circle cx="50" cy="30" r="5" fill="currentColor" stroke="none"/></svg>`,
+  },
+  {
+    id: "frame-horseshoe-arch",
+    name: "Horseshoe Arch",
+    category: "frames",
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="3"><path d="M15 95V45c0-25 16-40 35-40s35 15 35 40c0 10-3 15-5 18v32"/><path d="M25 95V48c0-18 11-30 25-30s25 12 25 30c0 8-2 12-4 14v33"/></svg>`,
+  },
+  {
+    id: "frame-double-arch",
+    name: "Double Arch Frame",
+    category: "frames",
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 95V45c0-22 20-38 45-40 25 2 45 18 45 40v50"/><path d="M5 95V45c0-22 20-38 45-40"/><path d="M50 5c25 2 45 18 45 40v50"/><path d="M15 95V48c0-18 16-32 35-34 19 2 35 16 35 34v47"/></svg>`,
+  },
 
-  // --- Stars & Decor ---
+  // ============================================================
+  // --- STARS & DECOR (12 items) ---
+  // ============================================================
   {
     id: "star-6pt",
     name: "6-Point Star",
@@ -183,21 +497,65 @@ export const islamicAssets = [
     id: "star-cluster",
     name: "Star Cluster",
     category: "stars",
-    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="currentColor"><path d="M50 10C51 22 28 23 50 35 22 28 23 22 35 50 10 48 48 38 10 50z" transform="translate(0,0) scale(0.5)"/><path d="M50 10C51 22 28 23 50 35 22 28 23 22 35 50 10 48 48 38 10 50z" transform="translate(50,10) scale(0.35)"/><path d="M50 10C51 22 28 23 50 35 22 28 23 22 35 50 10 48 48 38 10 50z" transform="translate(20,50) scale(0.4)"/><circle cx="80" cy="75" r="3"/><circle cx="65" cy="85" r="2"/><circle cx="90" cy="60" r="2.5"/></svg>`,
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="currentColor"><path d="M30 5C31 16 32 17 42 18 32 19 31 20 30 30 29 20 28 19 18 18 28 17 29 16 30 5z"/><path d="M70 20C71 28 72 29 80 30 72 31 71 32 70 40 69 32 68 31 60 30 68 29 69 28 70 20z" opacity="0.7"/><path d="M45 45C46 58 48 60 62 62 48 64 46 66 45 78 44 66 42 64 28 62 42 60 44 58 45 45z"/><circle cx="80" cy="65" r="3"/><circle cx="20" cy="72" r="2.5"/><circle cx="75" cy="82" r="2"/></svg>`,
+  },
+  {
+    id: "star-5pt",
+    name: "5-Point Star",
+    category: "stars",
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="currentColor"><polygon points="50,5 63,38 98,38 70,60 80,95 50,73 20,95 30,60 2,38 37,38"/></svg>`,
+  },
+  {
+    id: "star-david",
+    name: "Star of David",
+    category: "stars",
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="50,8 90,75 10,75"/><polygon points="50,92 10,25 90,25"/></svg>`,
+  },
+  {
+    id: "star-crescent-combo",
+    name: "Star & Crescent",
+    category: "stars",
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="currentColor"><polygon points="50,5 56,22 75,22 60,33 66,50 50,40 34,50 40,33 25,22 44,22"/><path d="M50 55c-16 0-30 10-30 22 10-6 20-8 30-8s20 2 30 8c0-12-14-22-30-22z" opacity="0.7"/></svg>`,
+  },
+  {
+    id: "star-outline-8",
+    name: "8-Point Outline",
+    category: "stars",
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2"><polygon points="50,5 60,35 92,22 70,48 98,50 70,52 92,78 60,65 50,95 40,65 8,78 30,52 2,50 30,48 8,22 40,35"/></svg>`,
+  },
+  {
+    id: "sparkle-small",
+    name: "Small Sparkle",
+    category: "stars",
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="currentColor"><path d="M50 20C51 40 60 49 80 50 60 51 51 60 50 80 49 60 40 51 20 50 40 49 49 40 50 20z"/></svg>`,
+  },
+  {
+    id: "star-radial",
+    name: "Radial Star",
+    category: "stars",
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="currentColor"><circle cx="50" cy="50" r="8"/><path d="M50 5v15M50 80v15M5 50h15M80 50h15M17 17l11 11M72 72l11 11M83 17l-11 11M28 72l-11 11" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><circle cx="50" cy="5" r="3"/><circle cx="50" cy="95" r="3"/><circle cx="5" cy="50" r="3"/><circle cx="95" cy="50" r="3"/></svg>`,
+  },
+  {
+    id: "star-scattered",
+    name: "Scattered Stars",
+    category: "stars",
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="currentColor"><polygon points="20,8 22,14 28,14 23,18 25,24 20,20 15,24 17,18 12,14 18,14"/><polygon points="70,15 72,21 78,21 73,25 75,31 70,27 65,31 67,25 62,21 68,21"/><polygon points="45,40 47,46 53,46 48,50 50,56 45,52 40,56 42,50 37,46 43,46"/><polygon points="80,55 82,61 88,61 83,65 85,71 80,67 75,71 77,65 72,61 78,61"/><polygon points="25,65 27,71 33,71 28,75 30,81 25,77 20,81 22,75 17,71 23,71"/><circle cx="55" cy="80" r="2"/><circle cx="90" cy="35" r="1.5"/><circle cx="10" cy="42" r="1.5"/></svg>`,
   },
 
-  // --- Calligraphy / Text Art ---
+  // ============================================================
+  // --- CALLIGRAPHY / TEXT ART (10 items) ---
+  // ============================================================
   {
     id: "bismillah-simple",
     name: "Bismillah",
     category: "calligraphy",
-    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 60" fill="currentColor"><text x="100" y="45" text-anchor="middle" font-family="serif" font-size="36" font-style="italic">Bismillah</text></svg>`,
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="currentColor"><text x="50" y="58" text-anchor="middle" font-family="serif" font-size="22" font-style="italic">Bismillah</text></svg>`,
   },
   {
     id: "divider-ornate",
     name: "Ornate Divider",
     category: "calligraphy",
-    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 30" fill="currentColor"><line x1="10" y1="15" x2="80" y2="15" stroke="currentColor" stroke-width="1"/><circle cx="100" cy="15" r="6"/><circle cx="100" cy="15" r="3" fill="none" stroke="currentColor" stroke-width="1"/><line x1="120" y1="15" x2="190" y2="15" stroke="currentColor" stroke-width="1"/><circle cx="85" cy="15" r="2"/><circle cx="115" cy="15" r="2"/></svg>`,
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="currentColor"><line x1="8" y1="50" x2="38" y2="50" stroke="currentColor" stroke-width="1.5"/><circle cx="50" cy="50" r="6"/><circle cx="50" cy="50" r="3" fill="none" stroke="currentColor" stroke-width="1"/><line x1="62" y1="50" x2="92" y2="50" stroke="currentColor" stroke-width="1.5"/><circle cx="40" cy="50" r="2"/><circle cx="60" cy="50" r="2"/></svg>`,
   },
   {
     id: "dua-hands",
@@ -209,12 +567,626 @@ export const islamicAssets = [
     id: "tasbih",
     name: "Tasbih Beads",
     category: "calligraphy",
-    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 100" fill="currentColor"><circle cx="40" cy="15" r="5"/><circle cx="28" cy="22" r="5"/><circle cx="20" cy="34" r="5"/><circle cx="16" cy="48" r="5"/><circle cx="18" cy="62" r="5"/><circle cx="26" cy="74" r="5"/><circle cx="40" cy="80" r="5"/><circle cx="54" cy="74" r="5"/><circle cx="62" cy="62" r="5"/><circle cx="64" cy="48" r="5"/><circle cx="60" cy="34" r="5"/><circle cx="52" cy="22" r="5"/><ellipse cx="40" cy="92" rx="6" ry="4"/><line x1="40" y1="85" x2="40" y2="88" stroke="currentColor" stroke-width="2"/></svg>`,
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="currentColor"><circle cx="50" cy="12" r="5"/><circle cx="38" cy="18" r="5"/><circle cx="29" cy="28" r="5"/><circle cx="24" cy="42" r="5"/><circle cx="25" cy="56" r="5"/><circle cx="32" cy="68" r="5"/><circle cx="50" cy="75" r="5"/><circle cx="68" cy="68" r="5"/><circle cx="75" cy="56" r="5"/><circle cx="76" cy="42" r="5"/><circle cx="71" cy="28" r="5"/><circle cx="62" cy="18" r="5"/><ellipse cx="50" cy="86" rx="6" ry="4"/><line x1="50" y1="80" x2="50" y2="82" stroke="currentColor" stroke-width="2"/></svg>`,
   },
   {
     id: "quran-book",
     name: "Quran Book",
     category: "calligraphy",
-    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 80" fill="currentColor"><path d="M50 15 C50 15 25 10 10 12 L10 70 C25 68 50 72 50 72 C50 72 75 68 90 70 L90 12 C75 10 50 15 50 15z" fill="none" stroke="currentColor" stroke-width="3"/><line x1="50" y1="15" x2="50" y2="72" stroke="currentColor" stroke-width="2"/><path d="M25 28h15M25 38h15M25 48h15" stroke="currentColor" stroke-width="1.5" fill="none" opacity="0.4"/><path d="M60 28h15M60 38h15M60 48h15" stroke="currentColor" stroke-width="1.5" fill="none" opacity="0.4"/></svg>`,
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="currentColor"><path d="M50 18 C50 18 30 14 15 16 L15 78 C30 76 50 80 50 80 C50 80 70 76 85 78 L85 16 C70 14 50 18 50 18z" fill="none" stroke="currentColor" stroke-width="3"/><line x1="50" y1="18" x2="50" y2="80" stroke="currentColor" stroke-width="2"/><path d="M28 32h14M28 42h14M28 52h14" stroke="currentColor" stroke-width="1.5" fill="none" opacity="0.4"/><path d="M58 32h14M58 42h14M58 52h14" stroke="currentColor" stroke-width="1.5" fill="none" opacity="0.4"/></svg>`,
+  },
+  {
+    id: "allah-text",
+    name: "Allah Text",
+    category: "calligraphy",
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="currentColor"><text x="50" y="60" text-anchor="middle" font-family="serif" font-size="36" font-weight="bold">Allah</text></svg>`,
+  },
+  {
+    id: "eid-mubarak-text",
+    name: "Eid Mubarak",
+    category: "calligraphy",
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="currentColor"><text x="50" y="42" text-anchor="middle" font-family="serif" font-size="18" font-weight="bold">Eid</text><text x="50" y="68" text-anchor="middle" font-family="serif" font-size="14">Mubarak</text></svg>`,
+  },
+  {
+    id: "salam-text",
+    name: "Salam",
+    category: "calligraphy",
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="currentColor"><text x="50" y="58" text-anchor="middle" font-family="serif" font-size="24" font-style="italic">Salam</text></svg>`,
+  },
+  {
+    id: "mashallah-text",
+    name: "MashAllah",
+    category: "calligraphy",
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="currentColor"><text x="50" y="58" text-anchor="middle" font-family="serif" font-size="18" font-style="italic">MashAllah</text></svg>`,
+  },
+  {
+    id: "subhanallah-text",
+    name: "SubhanAllah",
+    category: "calligraphy",
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="currentColor"><text x="50" y="58" text-anchor="middle" font-family="serif" font-size="16" font-style="italic">SubhanAllah</text></svg>`,
+  },
+
+  // ============================================================
+  // --- BORDERS (10 items) ---
+  // ============================================================
+  {
+    id: "border-diamond-chain",
+    name: "Diamond Chain",
+    category: "borders",
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="currentColor"><path d="M5 50l10-10 10 10-10 10zM25 50l10-10 10 10-10 10zM45 50l10-10 10 10-10 10zM65 50l10-10 10 10-10 10zM85 50l10-10 10 10-10 10z"/></svg>`,
+  },
+  {
+    id: "border-wave",
+    name: "Wave Border",
+    category: "borders",
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M0 50 Q12.5 30 25 50 Q37.5 70 50 50 Q62.5 30 75 50 Q87.5 70 100 50"/><path d="M0 60 Q12.5 40 25 60 Q37.5 80 50 60 Q62.5 40 75 60 Q87.5 80 100 60"/></svg>`,
+  },
+  {
+    id: "border-zigzag",
+    name: "Zigzag Border",
+    category: "borders",
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M0 40 L10 55 L20 40 L30 55 L40 40 L50 55 L60 40 L70 55 L80 40 L90 55 L100 40"/><path d="M0 55 L10 70 L20 55 L30 70 L40 55 L50 70 L60 55 L70 70 L80 55 L90 70 L100 55"/></svg>`,
+  },
+  {
+    id: "border-dots",
+    name: "Dot Border",
+    category: "borders",
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="currentColor"><circle cx="10" cy="45" r="4"/><circle cx="25" cy="45" r="4"/><circle cx="40" cy="45" r="4"/><circle cx="55" cy="45" r="4"/><circle cx="70" cy="45" r="4"/><circle cx="85" cy="45" r="4"/><circle cx="17.5" cy="58" r="2.5"/><circle cx="32.5" cy="58" r="2.5"/><circle cx="47.5" cy="58" r="2.5"/><circle cx="62.5" cy="58" r="2.5"/><circle cx="77.5" cy="58" r="2.5"/></svg>`,
+  },
+  {
+    id: "border-floral",
+    name: "Floral Border",
+    category: "borders",
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M0 50h100"/><circle cx="15" cy="50" r="8"/><circle cx="15" cy="42" r="4" fill="currentColor" stroke="none" opacity="0.5"/><circle cx="50" cy="50" r="8"/><circle cx="50" cy="42" r="4" fill="currentColor" stroke="none" opacity="0.5"/><circle cx="85" cy="50" r="8"/><circle cx="85" cy="42" r="4" fill="currentColor" stroke="none" opacity="0.5"/><path d="M23 50 Q32 42 41 50" /><path d="M58 50 Q67 42 76 50" /></svg>`,
+  },
+  {
+    id: "border-geometric-band",
+    name: "Geometric Band",
+    category: "borders",
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="0" y="38" width="100" height="24" rx="2"/><path d="M0 50L12 38 24 50 12 62zM24 50L36 38 48 50 36 62zM48 50L60 38 72 50 60 62zM72 50L84 38 96 50 84 62z" fill="currentColor" opacity="0.3"/></svg>`,
+  },
+  {
+    id: "border-scroll",
+    name: "Scroll Border",
+    category: "borders",
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2"><path d="M0 50 C10 35 15 35 20 50 C25 65 30 65 35 50 C40 35 45 35 50 50 C55 65 60 65 65 50 C70 35 75 35 80 50 C85 65 90 65 95 50"/></svg>`,
+  },
+  {
+    id: "border-rope",
+    name: "Rope Border",
+    category: "borders",
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2"><path d="M0 45 Q10 35 20 45 Q30 55 40 45 Q50 35 60 45 Q70 55 80 45 Q90 35 100 45"/><path d="M0 55 Q10 45 20 55 Q30 65 40 55 Q50 45 60 55 Q70 65 80 55 Q90 45 100 55"/></svg>`,
+  },
+  {
+    id: "border-arrow",
+    name: "Arrow Border",
+    category: "borders",
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="currentColor"><path d="M5 50l8-8v16zM20 50l8-8v16zM35 50l8-8v16zM50 50l8-8v16zM65 50l8-8v16zM80 50l8-8v16z"/></svg>`,
+  },
+  {
+    id: "border-interlocking",
+    name: "Interlocking Border",
+    category: "borders",
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="40" width="18" height="20" rx="3"/><rect x="22" y="40" width="18" height="20" rx="3"/><rect x="42" y="40" width="18" height="20" rx="3"/><rect x="62" y="40" width="18" height="20" rx="3"/><rect x="82" y="40" width="16" height="20" rx="3"/><path d="M11 40v-5h20v5M31 60v5h20v-5M51 40v-5h20v5M71 60v5h20v-5"/></svg>`,
+  },
+
+  // ============================================================
+  // --- ORNAMENTS (12 items) ---
+  // ============================================================
+  {
+    id: "ornament-corner-tl",
+    name: "Corner Ornament",
+    category: "ornaments",
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 95V35C5 18 18 5 35 5h60"/><path d="M15 95V40C15 25 25 15 40 15h55"/><circle cx="5" cy="95" r="4" fill="currentColor"/><circle cx="95" cy="5" r="4" fill="currentColor"/><path d="M5 65C20 65 25 60 25 45" /><circle cx="25" cy="45" r="3" fill="currentColor"/></svg>`,
+  },
+  {
+    id: "ornament-flourish",
+    name: "Flourish",
+    category: "ornaments",
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 50 Q25 20 50 50 Q75 80 95 50"/><path d="M20 50 Q35 30 50 50 Q65 70 80 50"/><circle cx="50" cy="50" r="4" fill="currentColor"/><circle cx="5" cy="50" r="2.5" fill="currentColor"/><circle cx="95" cy="50" r="2.5" fill="currentColor"/></svg>`,
+  },
+  {
+    id: "ornament-finial",
+    name: "Finial",
+    category: "ornaments",
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="currentColor"><ellipse cx="50" cy="15" rx="8" ry="12"/><rect x="47" y="25" width="6" height="15"/><ellipse cx="50" cy="48" rx="15" ry="10"/><rect x="47" y="55" width="6" height="25"/><rect x="40" y="80" width="20" height="5" rx="2"/><rect x="35" y="85" width="30" height="5" rx="2"/></svg>`,
+  },
+  {
+    id: "ornament-teardrop",
+    name: "Teardrop",
+    category: "ornaments",
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="currentColor"><path d="M50 10C50 10 20 45 20 62c0 16 13 28 30 28s30-12 30-28C80 45 50 10 50 10z"/><circle cx="50" cy="62" r="10" fill="none" stroke="currentColor" stroke-width="2" opacity="0.3"/></svg>`,
+  },
+  {
+    id: "ornament-fleur",
+    name: "Fleur-de-lis",
+    category: "ornaments",
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="currentColor"><path d="M50 5c-3 15-10 25-20 30 5 5 12 3 17 0 0 12-5 22-5 30h16c0-8-5-18-5-30 5 3 12 5 17 0C60 30 53 20 50 5z"/><ellipse cx="50" cy="75" rx="20" ry="6"/><rect x="42" y="78" width="16" height="12" rx="3"/></svg>`,
+  },
+  {
+    id: "ornament-lotus",
+    name: "Lotus",
+    category: "ornaments",
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="currentColor"><ellipse cx="50" cy="50" rx="10" ry="25"/><ellipse cx="50" cy="50" rx="10" ry="25" transform="rotate(36 50 50)" opacity="0.8"/><ellipse cx="50" cy="50" rx="10" ry="25" transform="rotate(72 50 50)" opacity="0.6"/><ellipse cx="50" cy="50" rx="10" ry="25" transform="rotate(108 50 50)" opacity="0.6"/><ellipse cx="50" cy="50" rx="10" ry="25" transform="rotate(144 50 50)" opacity="0.8"/><circle cx="50" cy="50" r="6"/></svg>`,
+  },
+  {
+    id: "ornament-hanging-decor",
+    name: "Hanging Decor",
+    category: "ornaments",
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="currentColor"><line x1="50" y1="0" x2="50" y2="15" stroke="currentColor" stroke-width="2"/><circle cx="50" cy="20" r="6"/><line x1="50" y1="26" x2="50" y2="35" stroke="currentColor" stroke-width="2"/><polygon points="50,35 60,50 50,65 40,50"/><line x1="50" y1="65" x2="50" y2="72" stroke="currentColor" stroke-width="2"/><circle cx="50" cy="76" r="4"/><line x1="50" y1="80" x2="50" y2="85" stroke="currentColor" stroke-width="2"/><circle cx="50" cy="88" r="3"/></svg>`,
+  },
+  {
+    id: "ornament-crescent-star-badge",
+    name: "Crescent Badge",
+    category: "ornaments",
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="currentColor"><circle cx="50" cy="50" r="42" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="50" cy="50" r="36" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M42 30C32 30 25 38 25 48s7 18 17 18c3.5 0 7-1 10-3-5-3.5-8-9-8-15.5s3-12 8-15.5c-3-2-6.5-3-10-3z"/><polygon points="65,32 67,38 73,38 68,42 70,48 65,44 60,48 62,42 57,38 63,38"/></svg>`,
+  },
+  {
+    id: "ornament-palm-tree",
+    name: "Palm Tree",
+    category: "ornaments",
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="currentColor"><rect x="46" y="40" width="8" height="55" rx="2"/><path d="M50 40C50 40 30 25 15 30c10-2 22 5 35 10z"/><path d="M50 40C50 40 70 25 85 30c-10-2-22 5-35 10z"/><path d="M50 35C50 35 35 15 25 12c8 0 18 10 25 23z"/><path d="M50 35C50 35 65 15 75 12c-8 0-18 10-25 23z"/><path d="M50 30C50 30 48 8 50 5c2 3 0 25 0 25z"/><ellipse cx="50" cy="95" rx="15" ry="3"/></svg>`,
+  },
+  {
+    id: "ornament-arabian-lamp",
+    name: "Arabian Lamp",
+    category: "ornaments",
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="currentColor"><ellipse cx="50" cy="45" rx="25" ry="20"/><path d="M35 60c0 0 5 18 15 25 10-7 15-25 15-25z"/><rect x="42" y="25" width="16" height="6" rx="3"/><rect x="46" y="18" width="8" height="8" rx="2"/><ellipse cx="50" cy="50" rx="8" ry="5" fill="none" stroke="currentColor" stroke-width="1.5" opacity="0.3"/></svg>`,
+  },
+  {
+    id: "ornament-dome-silhouette",
+    name: "Dome Silhouette",
+    category: "ornaments",
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="currentColor"><path d="M50 15c-28 0-45 18-45 38v22h90V53c0-20-17-38-45-38z"/><rect x="47" y="5" width="6" height="14"/><circle cx="50" cy="5" r="4"/></svg>`,
+  },
+  {
+    id: "ornament-ketupat",
+    name: "Ketupat",
+    category: "ornaments",
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M50 10L20 40 50 85 80 40z"/><path d="M50 10L30 50 50 85"/><path d="M50 10L70 50 50 85"/><path d="M25 42h50"/><path d="M32 55h36"/><line x1="50" y1="5" x2="50" y2="10" stroke="currentColor" stroke-width="2"/></svg>`,
+  },
+
+  // ============================================================
+  // --- MORE CRESCENTS ---
+  // ============================================================
+  {
+    id: "crescent-sliver",
+    name: "Crescent Sliver",
+    category: "crescents",
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="currentColor"><path d="M55 3c-25 0-45 20-45 47s20 47 45 47c-6-14-9-30-9-47s3-33 9-47z"/></svg>`,
+  },
+  {
+    id: "crescent-with-rays",
+    name: "Crescent with Rays",
+    category: "crescents",
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="currentColor"><path d="M40 15C24 15 12 27 12 44s12 29 28 29c5 0 10-1.3 14-3.6C47 65 43 57 43 48c0-12 7-22 16-26-4-3-9-4.5-14-4.5z" opacity="0.9"/><line x1="72" y1="20" x2="80" y2="12" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><line x1="78" y1="35" x2="88" y2="32" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><line x1="80" y1="50" x2="90" y2="50" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><line x1="78" y1="65" x2="88" y2="68" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><line x1="72" y1="78" x2="80" y2="86" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><circle cx="82" cy="10" r="2"/><circle cx="90" cy="30" r="1.5"/><circle cx="92" cy="50" r="1.5"/><circle cx="90" cy="70" r="1.5"/><circle cx="82" cy="88" r="2"/></svg>`,
+  },
+  {
+    id: "crescent-nested",
+    name: "Nested Crescents",
+    category: "crescents",
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="currentColor"><path d="M50 5C28 5 10 23 10 50s18 45 40 45c-10-12-16-28-16-45s6-33 16-45z" opacity="0.4"/><path d="M55 15C38 15 24 30 24 50s14 35 31 35c-7-10-11-22-11-35s4-25 11-35z" opacity="0.65"/><path d="M60 25C48 25 38 36 38 50s10 25 22 25c-5-7-8-16-8-25s3-18 8-25z" opacity="0.9"/></svg>`,
+  },
+  {
+    id: "crescent-facing-right",
+    name: "Right Crescent",
+    category: "crescents",
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="currentColor"><path d="M45 5c24.9 0 45 20.1 45 45s-20.1 45-45 45c15-10 25-27 25-45S60 15 45 5z"/></svg>`,
+  },
+  {
+    id: "crescent-calligraphic",
+    name: "Calligraphic Crescent",
+    category: "crescents",
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="currentColor"><path d="M55 5C30 5 10 25 10 50s20 45 45 45c-12-12-18-28-18-45S43 17 55 5z"/><path d="M55 5c2 3 3 6 3 10-20 4-35 20-35 40 0 15 8 28 20 35-3 0-6-.3-8-.7C15 84 2 68 2 50 2 24 26 3 55 5z" opacity="0.5"/></svg>`,
+  },
+  {
+    id: "crescent-pair-mirrored",
+    name: "Mirrored Crescents",
+    category: "crescents",
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="currentColor"><path d="M35 10C18 10 5 28 5 50s13 40 30 40c-8-10-13-24-13-40s5-30 13-40z"/><path d="M65 10c17 0 30 18 30 40s-13 40-30 40c8-10 13-24 13-40s-5-30-13-40z"/></svg>`,
+  },
+  {
+    id: "crescent-quarter",
+    name: "Quarter Moon",
+    category: "crescents",
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="currentColor"><path d="M50 5C25 5 5 25 5 50s20 45 45 45V5z"/></svg>`,
+  },
+  {
+    id: "crescent-outline",
+    name: "Outline Crescent",
+    category: "crescents",
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="3"><path d="M55 8C32 8 14 26 14 50s18 42 41 42c8 0 16-2.5 22-6.5C69 80 64 70 64 58c0-15 8-28 20-34C78 14 67 8 55 8z"/></svg>`,
+  },
+
+  // ============================================================
+  // --- MORE MOSQUES ---
+  // ============================================================
+  {
+    id: "mosque-multi-dome",
+    name: "Multi Dome Mosque",
+    category: "mosques",
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="currentColor"><rect x="5" y="62" width="90" height="14"/><path d="M50 18c-14 0-24 12-24 24h48c0-12-10-24-24-24z"/><rect x="48" y="10" width="4" height="10"/><circle cx="50" cy="9" r="3"/><path d="M18 35c-6 0-10 7-10 14h20c0-7-4-14-10-14z"/><path d="M82 35c-6 0-10 7-10 14h20c0-7-4-14-10-14z"/><path d="M35 42c-5 0-8 5-8 10h16c0-5-3-10-8-10z"/><path d="M65 42c-5 0-8 5-8 10h16c0-5-3-10-8-10z"/><rect x="46" y="50" width="8" height="12" rx="4"/></svg>`,
+  },
+  {
+    id: "mosque-ottoman",
+    name: "Ottoman Mosque",
+    category: "mosques",
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="currentColor"><path d="M50 22c-18 0-32 14-32 30v22h64V52c0-16-14-30-32-30z"/><path d="M50 30c-12 0-22 9-22 20h44c0-11-10-20-22-20z" opacity="0.6"/><rect x="47" y="10" width="6" height="14"/><circle cx="50" cy="9" r="4"/><rect x="5" y="18" width="7" height="56"/><path d="M8.5 8L3 18h11z"/><circle cx="8.5" cy="7" r="3"/><rect x="88" y="18" width="7" height="56"/><path d="M91.5 8L86 18h11z"/><circle cx="91.5" cy="7" r="3"/><rect x="44" y="58" width="12" height="16" rx="6"/><rect x="0" y="74" width="100" height="6"/></svg>`,
+  },
+  {
+    id: "mosque-mughal",
+    name: "Mughal Mosque",
+    category: "mosques",
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="currentColor"><rect x="10" y="55" width="80" height="20"/><path d="M50 20c-10 0-18 10-18 20h36c0-10-8-20-18-20z"/><path d="M50 28c-6 0-10 6-10 12h20c0-6-4-12-10-12z" opacity="0.5"/><rect x="48" y="12" width="4" height="10"/><path d="M50 5l-3 7h6z"/><rect x="12" y="32" width="6" height="23"/><path d="M15 22l-5 10h10z"/><circle cx="15" cy="21" r="2.5"/><rect x="82" y="32" width="6" height="23"/><path d="M85 22l-5 10h10z"/><circle cx="85" cy="21" r="2.5"/><rect x="24" y="38" width="5" height="17"/><rect x="71" y="38" width="5" height="17"/><rect x="44" y="60" width="12" height="15" rx="6"/><rect x="5" y="75" width="90" height="5"/></svg>`,
+  },
+  {
+    id: "mosque-outline",
+    name: "Outline Mosque",
+    category: "mosques",
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M50 20c-16 0-28 12-28 26v28h56V46c0-14-12-26-28-26z"/><line x1="50" y1="8" x2="50" y2="20"/><circle cx="50" cy="7" r="3"/><rect x="44" y="55" width="12" height="19" rx="6"/><rect x="8" y="25" width="6" height="49"/><path d="M11 15L6 25h10z"/><rect x="86" y="25" width="6" height="49"/><path d="M89 15L84 25h10z"/><line x1="5" y1="74" x2="95" y2="74"/></svg>`,
+  },
+  {
+    id: "mosque-minimal",
+    name: "Minimal Mosque",
+    category: "mosques",
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="currentColor"><path d="M50 25c-20 0-35 15-35 32h70c0-17-15-32-35-32z"/><rect x="15" y="57" width="70" height="18"/><rect x="47" y="15" width="6" height="12"/><circle cx="50" cy="14" r="4"/><rect x="44" y="60" width="12" height="15" rx="6"/></svg>`,
+  },
+  {
+    id: "mosque-desert",
+    name: "Desert Mosque",
+    category: "mosques",
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="currentColor"><path d="M0 80 Q25 65 50 72 Q75 65 100 80 V95 H0z" opacity="0.3"/><rect x="25" y="42" width="50" height="33"/><path d="M50 22c-12 0-20 9-20 20h40c0-11-8-20-20-20z"/><rect x="48" y="14" width="4" height="10"/><circle cx="50" cy="13" r="3"/><rect x="44" y="55" width="12" height="20" rx="6"/><rect x="78" y="30" width="6" height="45"/><path d="M81 20l-5 10h10z"/><circle cx="81" cy="19" r="2.5"/><rect x="20" y="75" width="60" height="5"/></svg>`,
+  },
+  {
+    id: "mosque-domed-gate",
+    name: "Domed Gate",
+    category: "mosques",
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="currentColor"><rect x="10" y="45" width="80" height="30"/><path d="M50 15c-18 0-30 12-30 30h60c0-18-12-30-30-30z"/><path d="M50 55c-8 0-14 6-14 14v6h28v-6c0-8-6-14-14-14z" fill="none" stroke="currentColor" stroke-width="2.5"/><rect x="47" y="5" width="6" height="12"/><circle cx="50" cy="5" r="4"/><rect x="5" y="75" width="90" height="5"/></svg>`,
+  },
+  {
+    id: "mosque-small-simple",
+    name: "Simple Small Mosque",
+    category: "mosques",
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="currentColor"><rect x="20" y="50" width="60" height="25"/><path d="M50 28c-15 0-25 10-25 22h50c0-12-10-22-25-22z"/><rect x="48" y="18" width="4" height="12"/><circle cx="50" cy="17" r="3"/><rect x="44" y="58" width="12" height="17" rx="6"/><rect x="15" y="75" width="70" height="5"/></svg>`,
+  },
+
+  // ============================================================
+  // --- MORE LANTERNS ---
+  // ============================================================
+  {
+    id: "lantern-hexagonal",
+    name: "Hexagonal Lantern",
+    category: "lanterns",
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="currentColor"><line x1="50" y1="0" x2="50" y2="12" stroke="currentColor" stroke-width="2"/><rect x="40" y="12" width="20" height="5" rx="2"/><polygon points="50,18 68,30 68,62 50,74 32,62 32,30"/><rect x="40" y="74" width="20" height="5" rx="2"/><path d="M46 80l4 10 4-10z"/><polygon points="50,28 60,35 60,55 50,62 40,55 40,35" fill="none" stroke="currentColor" stroke-width="1.5" opacity="0.3"/></svg>`,
+  },
+  {
+    id: "lantern-triple-tier",
+    name: "Triple Tier Lantern",
+    category: "lanterns",
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="currentColor"><line x1="50" y1="0" x2="50" y2="8" stroke="currentColor" stroke-width="2"/><circle cx="50" cy="10" r="3"/><rect x="42" y="14" width="16" height="20" rx="3"/><rect x="38" y="34" width="24" height="4" rx="2"/><rect x="36" y="38" width="28" height="24" rx="4"/><rect x="34" y="62" width="32" height="4" rx="2"/><path d="M38 66c0 0-2 10 12 18 14-8 12-18 12-18z"/></svg>`,
+  },
+  {
+    id: "lantern-crescent-top",
+    name: "Crescent Top Lantern",
+    category: "lanterns",
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="currentColor"><path d="M53 4c-3 0-5 2-5 5 2 0 4-1 5-3 .5 1 1.5 2 3 2C56 6 55 4 53 4z"/><line x1="50" y1="10" x2="50" y2="18" stroke="currentColor" stroke-width="2"/><rect x="38" y="18" width="24" height="5" rx="2"/><rect x="40" y="23" width="20" height="48" rx="4"/><rect x="38" y="71" width="24" height="5" rx="2"/><path d="M45 77l5 12 5-12z"/><path d="M44 34h12M44 46h12M44 58h12" stroke="currentColor" stroke-width="1.5" fill="none" opacity="0.25"/></svg>`,
+  },
+  {
+    id: "lantern-persian",
+    name: "Persian Lantern",
+    category: "lanterns",
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="currentColor"><line x1="50" y1="0" x2="50" y2="10" stroke="currentColor" stroke-width="2"/><rect x="44" y="10" width="12" height="5" rx="2"/><path d="M44 15c-8 5-12 15-12 25s4 18 12 22h12c8-4 12-12 12-22s-4-20-12-25z"/><rect x="44" y="62" width="12" height="5" rx="2"/><path d="M47 68l3 8 3-8z"/><ellipse cx="50" cy="38" rx="6" ry="8" fill="none" stroke="currentColor" stroke-width="1.5" opacity="0.3"/></svg>`,
+  },
+  {
+    id: "lantern-arabian",
+    name: "Arabian Lantern",
+    category: "lanterns",
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="currentColor"><line x1="50" y1="0" x2="50" y2="10" stroke="currentColor" stroke-width="2"/><path d="M42 10h16l4 6H38z"/><path d="M36 16h28v4H36z"/><path d="M36 20c-2 10-3 22 0 35 2 8 6 12 14 15 8-3 12-7 14-15 3-13 2-25 0-35z"/><path d="M38 70h24l-4 8H42z"/><rect x="46" y="78" width="8" height="4" rx="2"/><path d="M48 83l2 6 2-6z"/></svg>`,
+  },
+  {
+    id: "lantern-square",
+    name: "Square Lantern",
+    category: "lanterns",
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="currentColor"><line x1="50" y1="0" x2="50" y2="12" stroke="currentColor" stroke-width="2"/><rect x="35" y="12" width="30" height="6" rx="2"/><rect x="37" y="18" width="26" height="48"/><rect x="35" y="66" width="30" height="6" rx="2"/><path d="M45 73l5 12 5-12z"/><rect x="42" y="28" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" opacity="0.3"/><rect x="42" y="48" width="16" height="12" fill="none" stroke="currentColor" stroke-width="1.5" opacity="0.3"/></svg>`,
+  },
+  {
+    id: "lantern-bulb",
+    name: "Bulb Lantern",
+    category: "lanterns",
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="currentColor"><line x1="50" y1="0" x2="50" y2="10" stroke="currentColor" stroke-width="2"/><rect x="42" y="10" width="16" height="5" rx="2"/><ellipse cx="50" cy="42" rx="20" ry="26"/><rect x="42" y="66" width="16" height="5" rx="2"/><rect x="44" y="71" width="12" height="4" rx="2"/><path d="M47 76l3 8 3-8z"/></svg>`,
+  },
+  {
+    id: "lantern-outline-simple",
+    name: "Outline Lantern",
+    category: "lanterns",
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="50" y1="0" x2="50" y2="12"/><rect x="38" y="12" width="24" height="6" rx="2"/><rect x="40" y="18" width="20" height="48" rx="4"/><rect x="38" y="66" width="24" height="6" rx="2"/><line x1="44" y1="30" x2="56" y2="30"/><line x1="44" y1="42" x2="56" y2="42"/><line x1="44" y1="54" x2="56" y2="54"/></svg>`,
+  },
+
+  // ============================================================
+  // --- MORE PATTERNS ---
+  // ============================================================
+  {
+    id: "pattern-cross-star",
+    name: "Cross Star",
+    category: "patterns",
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="currentColor"><path d="M40 5h20v35h35v20H60v35H40V60H5V40h35z"/></svg>`,
+  },
+  {
+    id: "pattern-pinwheel",
+    name: "Pinwheel",
+    category: "patterns",
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="currentColor"><path d="M50 50L50 5 C65 5 78 15 85 30z" opacity="0.9"/><path d="M50 50L95 50 C95 65 85 78 70 85z" opacity="0.75"/><path d="M50 50L50 95 C35 95 22 85 15 70z" opacity="0.6"/><path d="M50 50L5 50 C5 35 15 22 30 15z" opacity="0.45"/><circle cx="50" cy="50" r="6"/></svg>`,
+  },
+  {
+    id: "pattern-nested-squares",
+    name: "Nested Squares",
+    category: "patterns",
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5" y="5" width="90" height="90"/><rect x="15" y="15" width="70" height="70" transform="rotate(15 50 50)"/><rect x="22" y="22" width="56" height="56" transform="rotate(30 50 50)"/><rect x="30" y="30" width="40" height="40" transform="rotate(45 50 50)"/><circle cx="50" cy="50" r="5" fill="currentColor"/></svg>`,
+  },
+  {
+    id: "pattern-4fold",
+    name: "4-Fold Symmetry",
+    category: "patterns",
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2"><path d="M50 5L95 50L50 95L5 50z"/><circle cx="50" cy="50" r="20"/><path d="M50 5v25M95 50H70M50 95V70M5 50h25"/><circle cx="50" cy="50" r="5" fill="currentColor"/><circle cx="50" cy="5" r="3" fill="currentColor"/><circle cx="95" cy="50" r="3" fill="currentColor"/><circle cx="50" cy="95" r="3" fill="currentColor"/><circle cx="5" cy="50" r="3" fill="currentColor"/></svg>`,
+  },
+  {
+    id: "pattern-layered-circles",
+    name: "Layered Circles",
+    category: "patterns",
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="50" cy="35" r="25"/><circle cx="35" cy="60" r="25"/><circle cx="65" cy="60" r="25"/><circle cx="50" cy="50" r="8" fill="currentColor"/></svg>`,
+  },
+  {
+    id: "pattern-triangle-tessellation",
+    name: "Triangle Tessellation",
+    category: "patterns",
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="1.5"><polygon points="50,5 95,85 5,85"/><polygon points="50,85 5,5 95,5" opacity="0.4"/><polygon points="50,25 78,70 22,70"/><circle cx="50" cy="50" r="5" fill="currentColor"/></svg>`,
+  },
+  {
+    id: "pattern-spiral",
+    name: "Spiral Pattern",
+    category: "patterns",
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2"><path d="M50 50 C50 35 65 25 75 35 C85 45 78 62 65 62 C52 62 42 52 42 42 C42 28 55 18 68 22 C82 26 90 42 85 58 C80 74 62 82 48 78 C32 74 22 56 28 40"/><circle cx="50" cy="50" r="3" fill="currentColor"/></svg>`,
+  },
+  {
+    id: "pattern-trellis",
+    name: "Trellis",
+    category: "patterns",
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M0 0L50 50L100 0"/><path d="M0 50L50 100L100 50"/><path d="M0 50L50 0L100 50"/><path d="M0 100L50 50L100 100"/><circle cx="50" cy="0" r="3" fill="currentColor"/><circle cx="50" cy="50" r="4" fill="currentColor"/><circle cx="50" cy="100" r="3" fill="currentColor"/><circle cx="0" cy="50" r="3" fill="currentColor"/><circle cx="100" cy="50" r="3" fill="currentColor"/></svg>`,
+  },
+
+  // ============================================================
+  // --- MORE FRAMES ---
+  // ============================================================
+  {
+    id: "frame-oval",
+    name: "Oval Frame",
+    category: "frames",
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2.5"><ellipse cx="50" cy="50" rx="38" ry="44"/><ellipse cx="50" cy="50" rx="32" ry="38"/><circle cx="50" cy="6" r="3" fill="currentColor"/><circle cx="50" cy="94" r="3" fill="currentColor"/><circle cx="12" cy="50" r="3" fill="currentColor"/><circle cx="88" cy="50" r="3" fill="currentColor"/></svg>`,
+  },
+  {
+    id: "frame-cloud",
+    name: "Cloud Frame",
+    category: "frames",
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 70 C8 70 5 60 10 52 C5 45 10 35 20 35 C20 22 32 18 42 22 C46 12 58 10 65 18 C72 12 85 15 85 28 C92 30 96 40 90 48 C96 55 92 68 82 68 C82 78 72 82 62 78 C58 85 46 88 40 80 C32 86 20 82 20 70z"/></svg>`,
+  },
+  {
+    id: "frame-rounded-rect",
+    name: "Rounded Frame",
+    category: "frames",
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="8" y="8" width="84" height="84" rx="20"/><rect x="16" y="16" width="68" height="68" rx="14"/></svg>`,
+  },
+  {
+    id: "frame-trefoil",
+    name: "Trefoil Frame",
+    category: "frames",
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M50 8C58 8 65 15 65 25C75 18 88 22 88 35C88 45 80 50 72 50C80 50 88 55 88 65C88 78 75 82 65 75C65 85 58 92 50 92C42 92 35 85 35 75C25 82 12 78 12 65C12 55 20 50 28 50C20 50 12 45 12 35C12 22 25 18 35 25C35 15 42 8 50 8z"/></svg>`,
+  },
+  {
+    id: "frame-octagonal",
+    name: "Octagonal Frame",
+    category: "frames",
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="30,5 70,5 95,30 95,70 70,95 30,95 5,70 5,30"/><polygon points="34,12 66,12 88,34 88,66 66,88 34,88 12,66 12,34"/></svg>`,
+  },
+  {
+    id: "frame-shield",
+    name: "Shield Frame",
+    category: "frames",
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M50 5L10 20V55C10 75 28 90 50 95C72 90 90 75 90 55V20z"/><path d="M50 14L18 27V55C18 72 33 84 50 88C67 84 82 72 82 55V27z"/></svg>`,
+  },
+
+  // ============================================================
+  // --- MORE STARS ---
+  // ============================================================
+  {
+    id: "star-10pt",
+    name: "10-Point Star",
+    category: "stars",
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="currentColor"><polygon points="50,2 55,32 80,10 62,38 98,30 68,48 98,70 62,62 80,90 55,68 50,98 45,68 20,90 38,62 2,70 32,48 2,30 38,38 20,10 45,32"/></svg>`,
+  },
+  {
+    id: "star-hollow",
+    name: "Hollow Star",
+    category: "stars",
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="3"><polygon points="50,8 63,38 96,38 70,58 80,92 50,72 20,92 30,58 4,38 37,38"/></svg>`,
+  },
+  {
+    id: "star-double",
+    name: "Double Star",
+    category: "stars",
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="currentColor"><polygon points="50,5 58,38 92,25 68,50 92,75 58,62 50,95 42,62 8,75 32,50 8,25 42,38" opacity="0.6"/><polygon points="50,20 56,42 78,35 62,50 78,65 56,58 50,80 44,58 22,65 38,50 22,35 44,42"/></svg>`,
+  },
+  {
+    id: "star-compass",
+    name: "Compass Star",
+    category: "stars",
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="currentColor"><polygon points="50,2 55,42 95,50 55,58 50,98 45,58 5,50 45,42"/><polygon points="50,15 54,44 85,50 54,56 50,85 46,56 15,50 46,44" opacity="0.5"/><circle cx="50" cy="50" r="5"/></svg>`,
+  },
+  {
+    id: "star-multi-sparkle",
+    name: "Multi Sparkle",
+    category: "stars",
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="currentColor"><path d="M25 10C26 20 27 21 36 22 27 23 26 24 25 34 24 24 23 23 14 22 23 21 24 20 25 10z"/><path d="M70 5C71 12 72 13 78 14 72 15 71 16 70 22 69 16 68 15 62 14 68 13 69 12 70 5z" opacity="0.8"/><path d="M50 35C51 52 54 55 72 57 54 59 51 62 50 78 49 62 46 59 28 57 46 55 49 52 50 35z"/><path d="M82 50C83 58 84 59 90 60 84 61 83 62 82 70 81 62 80 61 74 60 80 59 81 58 82 50z" opacity="0.6"/><path d="M18 60C19 66 20 67 25 68 20 69 19 70 18 76 17 70 16 69 11 68 16 67 17 66 18 60z" opacity="0.7"/></svg>`,
+  },
+  {
+    id: "star-8pt-outlined",
+    name: "Outlined 8-Point",
+    category: "stars",
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2"><polygon points="50,5 61,35 95,35 68,55 79,85 50,68 21,85 32,55 5,35 39,35"/><polygon points="50,22 57,40 78,40 62,52 67,72 50,60 33,72 38,52 22,40 43,40"/></svg>`,
+  },
+  {
+    id: "star-northern",
+    name: "Northern Star",
+    category: "stars",
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="currentColor"><polygon points="50,2 54,44 95,50 54,56 50,98 46,56 5,50 46,44"/><circle cx="50" cy="50" r="8" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="50" cy="50" r="3"/></svg>`,
+  },
+
+  // ============================================================
+  // --- MORE CALLIGRAPHY ---
+  // ============================================================
+  {
+    id: "alhamdulillah-text",
+    name: "Alhamdulillah",
+    category: "calligraphy",
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="currentColor"><text x="50" y="58" text-anchor="middle" font-family="serif" font-size="14" font-style="italic">Alhamdulillah</text></svg>`,
+  },
+  {
+    id: "jazakallah-text",
+    name: "JazakAllah",
+    category: "calligraphy",
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="currentColor"><text x="50" y="58" text-anchor="middle" font-family="serif" font-size="16" font-style="italic">JazakAllah</text></svg>`,
+  },
+  {
+    id: "inshallah-text",
+    name: "InshAllah",
+    category: "calligraphy",
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="currentColor"><text x="50" y="58" text-anchor="middle" font-family="serif" font-size="18" font-style="italic">InshAllah</text></svg>`,
+  },
+  {
+    id: "ramadan-kareem-text",
+    name: "Ramadan Kareem",
+    category: "calligraphy",
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="currentColor"><text x="50" y="42" text-anchor="middle" font-family="serif" font-size="16" font-weight="bold">Ramadan</text><text x="50" y="65" text-anchor="middle" font-family="serif" font-size="14">Kareem</text></svg>`,
+  },
+  {
+    id: "peace-text",
+    name: "Peace Be Upon You",
+    category: "calligraphy",
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="currentColor"><text x="50" y="38" text-anchor="middle" font-family="serif" font-size="12" font-style="italic">Peace</text><text x="50" y="55" text-anchor="middle" font-family="serif" font-size="10">Be Upon</text><text x="50" y="72" text-anchor="middle" font-family="serif" font-size="12" font-style="italic">You</text></svg>`,
+  },
+  {
+    id: "allahu-akbar-text",
+    name: "Allahu Akbar",
+    category: "calligraphy",
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="currentColor"><text x="50" y="42" text-anchor="middle" font-family="serif" font-size="18" font-weight="bold">Allahu</text><text x="50" y="68" text-anchor="middle" font-family="serif" font-size="18" font-weight="bold">Akbar</text></svg>`,
+  },
+  {
+    id: "barakallah-text",
+    name: "BarakAllah",
+    category: "calligraphy",
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="currentColor"><text x="50" y="58" text-anchor="middle" font-family="serif" font-size="16" font-style="italic">BarakAllah</text></svg>`,
+  },
+  {
+    id: "quran-stand",
+    name: "Quran Stand",
+    category: "calligraphy",
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="currentColor"><path d="M50 15 C50 15 30 12 18 14 L18 60 C30 58 50 62 50 62 C50 62 70 58 82 60 L82 14 C70 12 50 15 50 15z" fill="none" stroke="currentColor" stroke-width="2.5"/><line x1="50" y1="15" x2="50" y2="62" stroke="currentColor" stroke-width="1.5"/><path d="M30 70L50 62L70 70"/><path d="M35 70L50 85L65 70" fill="none" stroke="currentColor" stroke-width="2.5"/></svg>`,
+  },
+
+  // ============================================================
+  // --- MORE BORDERS ---
+  // ============================================================
+  {
+    id: "border-star-chain",
+    name: "Star Chain",
+    category: "borders",
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="currentColor"><polygon points="15,50 17,44 23,44 18,40 20,34 15,38 10,34 12,40 7,44 13,44"/><polygon points="38,50 40,44 46,44 41,40 43,34 38,38 33,34 35,40 30,44 36,44"/><polygon points="62,50 64,44 70,44 65,40 67,34 62,38 57,34 59,40 54,44 60,44"/><polygon points="85,50 87,44 93,44 88,40 90,34 85,38 80,34 82,40 77,44 83,44"/><line x1="5" y1="55" x2="95" y2="55" stroke="currentColor" stroke-width="1.5"/></svg>`,
+  },
+  {
+    id: "border-crescent-chain",
+    name: "Crescent Chain",
+    category: "borders",
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="currentColor"><path d="M15 42c-5 0-8 4-8 8 3-2 6-2 8 0 2-2 5-2 8 0 0-4-3-8-8-8z"/><path d="M38 42c-5 0-8 4-8 8 3-2 6-2 8 0 2-2 5-2 8 0 0-4-3-8-8-8z"/><path d="M62 42c-5 0-8 4-8 8 3-2 6-2 8 0 2-2 5-2 8 0 0-4-3-8-8-8z"/><path d="M85 42c-5 0-8 4-8 8 3-2 6-2 8 0 2-2 5-2 8 0 0-4-3-8-8-8z"/><line x1="5" y1="58" x2="95" y2="58" stroke="currentColor" stroke-width="1.5"/></svg>`,
+  },
+  {
+    id: "border-lantern-chain",
+    name: "Lantern Chain",
+    category: "borders",
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="currentColor"><line x1="0" y1="35" x2="100" y2="35" stroke="currentColor" stroke-width="1.5"/><rect x="8" y="38" width="10" height="22" rx="2"/><rect x="6" y="60" width="14" height="3" rx="1"/><rect x="30" y="38" width="10" height="22" rx="2"/><rect x="28" y="60" width="14" height="3" rx="1"/><rect x="52" y="38" width="10" height="22" rx="2"/><rect x="50" y="60" width="14" height="3" rx="1"/><rect x="74" y="38" width="10" height="22" rx="2"/><rect x="72" y="60" width="14" height="3" rx="1"/></svg>`,
+  },
+  {
+    id: "border-heart-vine",
+    name: "Heart Vine",
+    category: "borders",
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M0 55 C10 55 15 50 25 55 C35 50 40 55 50 55 C60 55 65 50 75 55 C85 50 90 55 100 55"/><path d="M12 55C12 48 18 44 22 48C26 44 32 48 32 55" fill="currentColor" stroke="none" opacity="0.7"/><path d="M42 55C42 48 48 44 52 48C56 44 62 48 62 55" fill="currentColor" stroke="none" opacity="0.7"/><path d="M72 55C72 48 78 44 82 48C86 44 92 48 92 55" fill="currentColor" stroke="none" opacity="0.7"/></svg>`,
+  },
+  {
+    id: "border-circle-chain",
+    name: "Circle Chain",
+    category: "borders",
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="50" r="8"/><circle cx="32" cy="50" r="8"/><circle cx="52" cy="50" r="8"/><circle cx="72" cy="50" r="8"/><circle cx="92" cy="50" r="8"/><circle cx="12" cy="50" r="3" fill="currentColor" stroke="none"/><circle cx="32" cy="50" r="3" fill="currentColor" stroke="none"/><circle cx="52" cy="50" r="3" fill="currentColor" stroke="none"/><circle cx="72" cy="50" r="3" fill="currentColor" stroke="none"/><circle cx="92" cy="50" r="3" fill="currentColor" stroke="none"/></svg>`,
+  },
+
+  // ============================================================
+  // --- MORE ORNAMENTS ---
+  // ============================================================
+  {
+    id: "ornament-minaret-finial",
+    name: "Minaret Finial",
+    category: "ornaments",
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="currentColor"><circle cx="50" cy="10" r="6"/><rect x="47" y="16" width="6" height="10"/><path d="M40 26h20l-4 12H44z"/><rect x="44" y="38" width="12" height="30"/><rect x="40" y="68" width="20" height="4" rx="2"/><rect x="42" y="72" width="16" height="4" rx="2"/><rect x="38" y="76" width="24" height="6" rx="2"/><path d="M50 3l-2 4h4z"/></svg>`,
+  },
+  {
+    id: "ornament-tughra",
+    name: "Tughra Ornament",
+    category: "ornaments",
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 70 C20 40 35 20 55 20 C70 20 80 32 75 45 C70 58 55 60 50 55 C45 50 48 42 55 42"/><path d="M55 20 C55 20 60 10 65 12 C70 14 62 22 55 20z" fill="currentColor"/><path d="M75 45 L82 35 L85 40" stroke-linecap="round"/><path d="M20 70 C30 75 50 78 75 70" /><path d="M25 76 C35 80 55 82 78 76" /><line x1="50" y1="55" x2="50" y2="80" stroke-width="1.5"/></svg>`,
+  },
+  {
+    id: "ornament-keyhole",
+    name: "Keyhole Ornament",
+    category: "ornaments",
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="currentColor"><circle cx="50" cy="35" r="25"/><rect x="40" y="52" width="20" height="40" rx="2"/><circle cx="50" cy="35" r="12" fill="none" stroke="currentColor" stroke-width="3"/></svg>`,
+  },
+  {
+    id: "ornament-vase",
+    name: "Decorative Vase",
+    category: "ornaments",
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="currentColor"><rect x="40" y="8" width="20" height="8" rx="3"/><path d="M42 16c-8 10-15 25-15 40 0 12 5 20 12 25h22c7-5 12-13 12-25 0-15-7-30-15-40z"/><rect x="35" y="82" width="30" height="6" rx="3"/><ellipse cx="50" cy="45" rx="8" ry="12" fill="none" stroke="currentColor" stroke-width="1.5" opacity="0.3"/></svg>`,
+  },
+  {
+    id: "ornament-peacock-feather",
+    name: "Peacock Feather",
+    category: "ornaments",
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="currentColor"><path d="M50 5C42 25 32 40 32 55c0 12 8 20 18 20s18-8 18-20c0-15-10-30-18-50z" opacity="0.7"/><ellipse cx="50" cy="55" rx="10" ry="14" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="50" cy="52" r="5"/><line x1="50" y1="75" x2="50" y2="95" stroke="currentColor" stroke-width="2.5"/></svg>`,
+  },
+  {
+    id: "ornament-sun",
+    name: "Sun Ornament",
+    category: "ornaments",
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="currentColor"><circle cx="50" cy="50" r="18"/><path d="M50 5v15M50 80v15M5 50h15M80 50h15M17 17l11 11M72 72l11 11M83 17l-11 11M28 72l-11 11" stroke="currentColor" stroke-width="4" stroke-linecap="round"/><path d="M30 12l4 13M70 12l-4 13M88 30l-13 4M88 70l-13-4M70 88l-4-13M30 88l4-13M12 70l13-4M12 30l13 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity="0.5"/></svg>`,
+  },
+  {
+    id: "ornament-cloud",
+    name: "Islamic Cloud",
+    category: "ornaments",
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="currentColor"><path d="M25 65C12 65 5 56 10 48 5 42 8 34 18 32 18 22 28 18 38 22 42 14 52 12 60 18 66 12 78 14 80 25 88 25 94 34 90 42 96 48 92 60 82 60 82 70 74 74 65 72 60 78 50 80 44 74 36 80 25 76 25 65z" opacity="0.85"/></svg>`,
+  },
+  {
+    id: "ornament-banner",
+    name: "Banner",
+    category: "ornaments",
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="currentColor"><path d="M10 25h80v40H10z" opacity="0.85"/><path d="M10 25L0 35v20l10-10z"/><path d="M90 25l10 10v20l-10-10z"/><path d="M40 65v20l10-8 10 8V65z"/></svg>`,
+  },
+  {
+    id: "ornament-yin-yang-islamic",
+    name: "Islamic Yin Yang",
+    category: "ornaments",
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="currentColor"><path d="M50 5A45 45 0 0 1 50 95A22.5 22.5 0 0 1 50 50A22.5 22.5 0 0 0 50 5z"/><circle cx="50" cy="27.5" r="6" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="50" cy="72.5" r="6"/><circle cx="50" cy="50" r="45" fill="none" stroke="currentColor" stroke-width="2.5"/></svg>`,
+  },
+  {
+    id: "ornament-tassle",
+    name: "Tassle",
+    category: "ornaments",
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="currentColor"><line x1="50" y1="0" x2="50" y2="18" stroke="currentColor" stroke-width="2"/><circle cx="50" cy="22" r="6"/><rect x="42" y="28" width="16" height="10" rx="3"/><line x1="43" y1="38" x2="40" y2="90" stroke="currentColor" stroke-width="2"/><line x1="46" y1="38" x2="44" y2="92" stroke="currentColor" stroke-width="2"/><line x1="50" y1="38" x2="50" y2="95" stroke="currentColor" stroke-width="2"/><line x1="54" y1="38" x2="56" y2="92" stroke="currentColor" stroke-width="2"/><line x1="57" y1="38" x2="60" y2="90" stroke="currentColor" stroke-width="2"/></svg>`,
   },
 ];

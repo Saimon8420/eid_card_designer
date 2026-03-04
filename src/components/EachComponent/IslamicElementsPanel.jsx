@@ -46,11 +46,11 @@ const IslamicElementsPanel = () => {
           <button
             key={asset.id}
             onClick={() => handleAddAsset(asset)}
-            className="group aspect-square rounded-md border border-border bg-muted/50 hover:border-primary hover:bg-primary/5 transition-colors flex items-center justify-center p-2 cursor-pointer"
+            className="group aspect-square rounded-md border border-border bg-muted/50 hover:border-primary hover:bg-primary/5 transition-colors flex items-center justify-center p-2 cursor-pointer overflow-hidden"
             title={asset.name}
           >
             <div
-              className="w-full h-full text-muted-foreground group-hover:text-primary transition-colors"
+              className="w-full h-full text-muted-foreground group-hover:text-primary transition-colors [&>svg]:w-full [&>svg]:h-full [&>svg]:object-contain"
               dangerouslySetInnerHTML={{ __html: asset.svg }}
             />
           </button>
