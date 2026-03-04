@@ -6,6 +6,9 @@ export const OCCASIONS = [
   { id: "milad-un-nabi", label: "Milad-un-Nabi", emoji: "\u{1F54C}" },
   { id: "islamic-new-year", label: "Islamic New Year", emoji: "\u{1F389}" },
   { id: "jumma", label: "Jumma", emoji: "\u{1F54B}" },
+  { id: "laylat-al-qadr", label: "Laylat al-Qadr", emoji: "\u{2728}" },
+  { id: "shab-e-meraj", label: "Shab-e-Meraj", emoji: "\u{1F320}" },
+  { id: "general-islamic", label: "General Islamic", emoji: "\u{1F54C}" },
 ];
 
 export const CATEGORIES = [

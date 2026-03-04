@@ -18,6 +18,8 @@ const LANGUAGES = [
   { id: "english", label: "English" },
   { id: "bangla", label: "Bangla" },
   { id: "arabic", label: "Arabic" },
+  { id: "urdu", label: "Urdu" },
+  { id: "hindi", label: "Hindi" },
 ];
 
 const GreetingsPanel = () => {
@@ -31,12 +33,14 @@ const GreetingsPanel = () => {
 
       const center = getArtboardCenter(canvas);
       const fontFamily =
-        lang === "arabic"
+        lang === "arabic" || lang === "urdu"
           ? "Amiri"
           : lang === "bangla"
           ? "Noto Sans Bengali"
+          : lang === "hindi"
+          ? "Noto Sans Devanagari"
           : "Playfair Display";
-      const fontSize = lang === "arabic" ? 36 : 28;
+      const fontSize = lang === "arabic" || lang === "urdu" ? 36 : 28;
 
       const itext = new window.fabric.IText(text, {
         left: center.left,
@@ -98,12 +102,12 @@ const GreetingsPanel = () => {
 
       {/* Language tabs */}
       <Tabs defaultValue="english">
-        <TabsList className="w-full">
+        <TabsList className="w-full flex-wrap h-auto gap-0.5 p-1">
           {LANGUAGES.map((lang) => (
             <TabsTrigger
               key={lang.id}
               value={lang.id}
-              className="flex-1 text-xs"
+              className="flex-1 text-[10px] px-1.5 py-1 min-w-0"
             >
               {lang.label}
             </TabsTrigger>
@@ -117,7 +121,7 @@ const GreetingsPanel = () => {
                 key={idx}
                 onClick={() => addGreetingToCanvas(text, lang.id)}
                 className="w-full text-left text-xs p-2 rounded-md border border-border hover:border-primary hover:bg-primary/5 transition-colors cursor-pointer leading-relaxed"
-                dir={lang.id === "arabic" ? "rtl" : "ltr"}
+                dir={lang.id === "arabic" || lang.id === "urdu" ? "rtl" : "ltr"}
               >
                 {text}
               </button>
