@@ -19,7 +19,6 @@ const LANGUAGES = [
   { id: "bangla", label: "Bangla" },
   { id: "arabic", label: "Arabic" },
   { id: "urdu", label: "Urdu" },
-  { id: "hindi", label: "Hindi" },
 ];
 
 const GreetingsPanel = () => {
@@ -37,8 +36,6 @@ const GreetingsPanel = () => {
           ? "Amiri"
           : lang === "bangla"
           ? "Noto Sans Bengali"
-          : lang === "hindi"
-          ? "Noto Sans Devanagari"
           : "Playfair Display";
       const fontSize = lang === "arabic" || lang === "urdu" ? 36 : 28;
 

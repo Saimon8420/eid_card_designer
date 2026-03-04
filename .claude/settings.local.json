@@ -12,7 +12,8 @@
       "mcp__ide__getDiagnostics",
       "mcp__claude_ai_Excalidraw__read_me",
       "mcp__claude_ai_Excalidraw__create_view",
-      "Bash(cp:*)"
+      "Bash(cp:*)",
+      "Bash(node:*)"
     ]
   }
 }

@@ -9,6 +9,9 @@ export const OCCASIONS = [
   { id: "laylat-al-qadr", label: "Laylat al-Qadr", emoji: "\u{2728}" },
   { id: "shab-e-meraj", label: "Shab-e-Meraj", emoji: "\u{1F320}" },
   { id: "general-islamic", label: "General Islamic", emoji: "\u{1F54C}" },
+  { id: "quran-verses", label: "Quranic Verses", emoji: "\u{1F4D6}" },
+  { id: "hadith", label: "Hadith", emoji: "\u{1F4DC}" },
+  { id: "duas", label: "Duas", emoji: "\u{1F932}" },
 ];
 
 export const CATEGORIES = [
