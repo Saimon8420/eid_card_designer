@@ -1,6 +1,6 @@
-# React Canvas
+# Islamic Card Designer
 
-A professional browser-based graphic design tool built with React 18 and Fabric.js. Create, customize, and export designs with a Figma-inspired dark UI, 60+ shapes, 300+ icons, 49 Google Fonts, smart snapping guides, full undo/redo history, and high-resolution export up to 5K.
+A browser-based design tool for creating beautiful, customizable Islamic greeting cards. Browse 80+ pre-built templates for Eid, Ramadan, Jumma, and other Islamic occasions — or build your own from scratch with a full-featured canvas editor, Islamic design elements, multi-language greetings, and high-resolution export up to 5K.
 
 ![React](https://img.shields.io/badge/React-18.3-61DAFB?logo=react&logoColor=white)
 ![Fabric.js](https://img.shields.io/badge/Fabric.js-5.3-FF6600)
@@ -26,14 +26,37 @@ A professional browser-based graphic design tool built with React 18 and Fabric.
 
 ## Features
 
-### Canvas Workspace
+### Templates & Occasions
 
-- **Artboard system** with customizable width and height (minimum 100px), automatic centering, and clipping
-- **15 aspect ratio presets** — Square (1:1), Standard (4:3), Classic (3:2), Widescreen (16:9), Portrait (9:16), Ultrawide (21:9), Super Ultrawide (32:9), Cinema Standard (1.85:1), Anamorphic (2.39:1), Ultra Panavision (2.76:1), Large Format (5:4), Artistic (7:5), Letter (11:8.5), Portrait (3:4), Facebook Ads (1.91:1)
+- **80+ pre-built templates** organized by Islamic occasions and design styles
+- **Occasions:** Eid ul-Fitr, Eid ul-Adha, Ramadan, Shab-e-Barat, Milad-un-Nabi, Islamic New Year, Jumma, Laylat al-Qadr, Shab-e-Meraj, Quranic Verses, Hadith, Duas, and more
+- **Categories:** Minimal, Floral, Geometric, Calligraphy
+- Filterable template gallery on the landing page
+- One-click template loading with live switching inside the editor
+
+### Islamic Design Elements
+
+- **15+ crescent moon** variants and **10+ star** designs
+- **20+ asset categories:** Mosques, Lanterns, Patterns, Frames, Calligraphy, Borders, Ornaments, Crescents, and more
+- **20+ illustrations** specifically designed for Islamic occasions with search and category filtering
+- All elements render as scalable SVG objects on the canvas
+
+### Multi-Language Greetings
+
+- **4 languages:** English, Bangla, Arabic, Urdu
+- Occasion-specific greeting messages (hundreds of phrases)
+- One-click add to canvas with auto-formatting and text styling
+
+### Canvas Editor
+
+- Full canvas editor powered by **Fabric.js**
+- **Artboard system** with customizable dimensions, automatic centering, and clipping
+- **15 aspect ratio presets** — Square (1:1), Widescreen (16:9), Portrait (9:16), Ultrawide (21:9), Cinema (2.39:1), and more
 - **Zoom** from 10% to 500% via Ctrl+Scroll, toolbar buttons, or fit-to-screen reset
-- **Pan mode** — hold Space and drag to freely navigate the canvas
-- **Smart snapping guides** — 8px threshold with dashed rose-pink guide lines for object edges, centers, and artboard alignment
-- **Undo / Redo** — 50-state history with JSON serialization, artboard and clip-path restoration, debounced at 300ms
+- **Pan mode** — hold Space and drag to navigate the canvas
+- **Smart snapping guides** — 8px threshold with dashed guide lines for object edges, centers, and artboard alignment
+- **Undo / Redo** — 50-state history with JSON serialization, debounced at 300ms
+- **5 card size presets:** Square (1080×1080), Story (1080×1920), Landscape (1920×1080), WhatsApp (800×800), A4 (2480×3508)
 
 ### Shapes (60+)
 
@@ -43,99 +66,96 @@ Arrow, Badge, Circle, Club, Cross, Diamond, Heart, Hexagon, Line, Octagon, Penta
 **9 Rounded Shapes**
 Arrow, Diamond, Hexagon, Octagon, Pentagon, Sparkle, Square, Star, Triangle — all with smooth rounded corners
 
-**39 Custom SVG Shapes**
-Artistic and decorative vector shapes loaded from SVG files, rendered as grouped Fabric.js objects
+**Custom SVG Shapes**
+Artistic and decorative vector shapes loaded from SVG files
 
 ### Icons (300+)
 
 - Full **Lucide React** icon library with real-time search
-- Virtualized 4-column grid (powered by react-window) for smooth scrolling through hundreds of icons
-- One-click add to canvas, centered on artboard with orange stroke default
+- Virtualized 4-column grid (powered by react-window) for smooth scrolling
+- One-click add to canvas, centered on artboard
 
 ### Text Editing
 
-- **49 Google Fonts** — 8 core fonts (Roboto, Inter, Poppins, Open Sans, Montserrat, Lato, Playfair Display, Nunito) loaded on app start; 41 extended fonts loaded on demand
+- **49 Google Fonts** — 8 core fonts (Roboto, Inter, Poppins, Open Sans, Montserrat, Lato, Playfair Display, Nunito) loaded on start; 41 extended fonts loaded on demand
 - Font size slider (8–72px), bold, italic, underline, strikethrough toggles
 - Text alignment (left, center, right), line height (0.5–3.0), character spacing (-20 to +100)
 - Live preview of styled text before applying
 
 ### Image Support
 
-- **Drag-and-drop** or click-to-browse image upload (JPEG, PNG, GIF, WebP, SVG)
+- **Drag-and-drop** or click-to-browse upload (JPEG, PNG, GIF, WebP, SVG)
 - Auto-compression for images over 1080px width
-- Configurable resize dimensions (300–2000px), quality (0–100%), rotation (0°–270°), and format conversion (JPEG, PNG, WebP)
-- **Image-into-shape masking** — clip any uploaded image into a selected shape with automatic scaling
-- **Image filters** — Sepia, Contrast, Brightness, Grayscale, Invert, Blur, Pixelate, Hue Rotation, Noise with adjustable intensity
-- **Duotone blend filter** — Shadow color, highlight color, and blend mode (Multiply, Screen, Overlay, Darken, Lighten)
+- Configurable resize dimensions, quality, rotation, and format conversion
+- **Image-into-shape masking** — clip any uploaded image into a selected shape
+- **9 image filters:** Sepia, Contrast, Brightness, Grayscale, Invert, Blur, Pixelate, Hue Rotation, Noise
+- **Duotone blend filter** — shadow color, highlight color, and blend mode (Multiply, Screen, Overlay, Darken, Lighten)
 
 ### Object Customization
 
 | Property | Controls |
 |----------|----------|
 | **Fill Color** | Solid color picker or 2-stop linear gradient with 4 directions |
-| **Stroke** | Width (0–50px), solid or gradient color, live preview, apply/revert |
-| **Shadow** | Color, offset X/Y (-50 to +50px), blur (0–50px), opacity (0–1), live preview |
+| **Stroke** | Width (0–50px), solid or gradient color, live preview |
+| **Shadow** | Color, offset X/Y (-50 to +50px), blur (0–50px), opacity (0–1) |
 | **Opacity** | 0–100% with 1% precision slider |
-| **Position** | X/Y coordinates with sliders, number inputs, and directional nudge buttons |
-| **Scale** | Independent X/Y scaling with number inputs |
+| **Position** | X/Y coordinates with sliders and number inputs |
+| **Scale** | Independent X/Y scaling |
 | **Rotation** | 0–360° with slider |
 | **Skew** | X/Y skew from -90° to +90° |
 | **Flip** | Horizontal and vertical toggle switches |
 
 ### Layer Management
 
-- Layer list showing all objects in z-order with type icons (square, circle, triangle, text, image, group, path)
+- Layer list showing all objects in z-order with type icons
 - Per-layer controls: **move forward/backward**, **visibility toggle**, **lock toggle**
 - Click any layer to select the corresponding object on canvas
-- Active layer highlighting with accent color
-- Artboard always protected at the bottom of the z-order
+- Group / ungroup with select-from-group support
 
 ### Object Operations
 
-- **Select** — click to select, multi-select via group selection
 - **Group / Ungroup** — combine or split objects while preserving positions
-- **Duplicate** — clone with 20px offset
-- **Copy / Paste** — local clipboard with 20px paste offset
-- **Delete** — remove selected objects (artboard protected)
+- **Duplicate** — clone with offset
+- **Copy / Paste** — clipboard with paste offset
 - **Bring to Front** — move object to top of z-order
 - **Clear Canvas** — remove all user objects at once
 - **Lock / Unlock** — prevent accidental selection and modification
-- **Select from Group** — pick individual objects within a group with a preview canvas
+- **Select from Group** — pick individual objects within a group
 
 ### Canvas Background
 
 - **Solid color** with full color picker
 - **Gradient background** — 2-color linear gradient with directional control
-- **Background image** — upload, position within artboard, adjustable opacity
+- **Background image** — upload and position within artboard, adjustable opacity
 - **Overlay image** — separate overlay layer on top of content with opacity control
 
 ### Export
 
 | Resolution | Dimensions |
 |------------|------------|
-| HD | 1280 x 720 |
-| Full HD | 1920 x 1080 |
-| QHD | 2560 x 1440 |
-| 4K | 3840 x 2160 |
-| Story / Portrait | 1080 x 1920 |
-| 5K | 5120 x 2880 |
-| Ultrawide | 3440 x 1440 |
-| Cinematic | 2560 x 1080 |
+| HD | 1280 × 720 |
+| Full HD | 1920 × 1080 |
+| QHD | 2560 × 1440 |
+| 4K | 3840 × 2160 |
+| Story / Portrait | 1080 × 1920 |
+| 5K | 5120 × 2880 |
+| Ultrawide | 3440 × 1440 |
+| Cinematic | 2560 × 1080 |
 
 - Formats: **PNG** (lossless, transparency), **JPEG** (compressed), **WebP** (modern balanced)
-- Exports artboard content only — workspace chrome, shadows, and clip paths are temporarily hidden
+- Exports artboard content only — workspace chrome is hidden during capture
 - Automatic scaling to target resolution while maintaining aspect ratio
-- One-click download as `canvas-capture-{resolution}.{format}`
 
 ### UI / UX
 
-- **Dark mode by default** with light mode toggle (class-based switching)
+- **Dark mode by default** with light mode toggle
 - **Figma-inspired layout** — header toolbar, left sidebar (icon rail + expandable panel), central canvas workspace, right properties panel
-- **Collapsible sections** throughout the properties panel with chevron animations
+- **Responsive mobile header** — two-row toolbar layout on small screens with horizontally scrollable secondary bar
+- **Collapsible sections** throughout the properties panel
 - **Context-aware controls** — only relevant options appear based on selected object type
 - **Tooltips** on every toolbar button and control
 - **Animated transitions** — BlurFade entrance animations, slide-in panels
-- **Toast notifications** for lock/unlock and error feedback
+- **Toast notifications** for feedback
 
 ---
 
@@ -167,14 +187,15 @@ Artistic and decorative vector shapes loaded from SVG files, rendered as grouped
 |-------|-----------|
 | **Framework** | React 18 with hooks and Context API |
 | **Canvas Engine** | Fabric.js 5.3.0 |
-| **UI Components** | shadcn/ui (New York style) with Radix UI primitives |
+| **UI Components** | shadcn/ui (Radix UI primitives) |
 | **Styling** | Tailwind CSS 3.4, CSS variables (HSL), class-based dark mode |
 | **Icons** | Lucide React (300+ icons) |
 | **Animations** | Motion (Framer Motion), tailwindcss-animate |
 | **Fonts** | WebFontLoader — 49 Google Fonts (8 core, 41 on-demand) |
-| **Build** | Vite 5.4 with SWC plugin, manual chunking (fabric/lucide/radix) |
+| **Build** | Vite 5.4 with SWC plugin, manual chunking (fabric/lucide/radix/router) |
 | **Image Handling** | react-dropzone (drag-and-drop), react-image-file-resizer (compression) |
-| **Virtualization** | react-window for large icon grid |
+| **Virtualization** | react-window for large icon/asset grids |
+| **Routing** | React Router DOM 6 |
 | **Utilities** | Lodash (debounce), clsx, tailwind-merge |
 
 ---
@@ -190,10 +211,10 @@ Artistic and decorative vector shapes loaded from SVG files, rendered as grouped
 
 ```bash
 # Clone the repository
-git clone https://github.com/Saimon8420/react_canvas.git
+git clone <repository-url>
 
 # Navigate to the project directory
-cd react_canvas
+cd islamic-card-designer
 
 # Install dependencies
 npm install
@@ -202,7 +223,7 @@ npm install
 npm run dev
 ```
 
-Open your browser at `http://localhost:5178`.
+Open your browser at `http://localhost:5179`.
 
 ### Build for Production
 
@@ -217,50 +238,63 @@ npm run preview
 
 ```
 src/
+├── assets/                          # SVG assets, images, illustrations
 ├── components/
-│   ├── Context/                    # React Context providers
-│   │   ├── activeObject/           # Selected object state
-│   │   ├── canvasContext/          # Canvas instance, dimensions, zoom, history
-│   │   ├── colorContext/           # Background color/gradient state
-│   │   └── openContext/            # Sidebar tabs, panel visibility, modals
-│   ├── EachComponent/
-│   │   ├── Customization/         # 14 property editors (color, stroke, shadow,
-│   │   │                          #   text, position, scale, rotate, skew, flip,
-│   │   │                          #   opacity, image, lock, group select)
-│   │   ├── CustomShape/           # 39 custom SVG shapes
-│   │   ├── Icons/                 # Lucide icon browser with search
-│   │   ├── RoundedShapes/         # 9 rounded shape variants
-│   │   ├── Shapes/                # 17 basic geometric shapes
-│   │   ├── ApplyColor.jsx         # Fill color / gradient editor
-│   │   ├── CustomizeShape.jsx     # Grouped properties panel (actions, transform,
-│   │   │                          #   appearance, text, image & fill)
-│   │   └── UploadImage.jsx        # Image upload with resize/format options
+│   ├── Context/                     # 4 React Context providers
+│   │   ├── activeObject/            # Selected object state
+│   │   ├── canvasContext/           # Canvas instance, dimensions, zoom, history
+│   │   ├── colorContext/            # Background color/gradient state
+│   │   └── openContext/             # Sidebar tabs, panel visibility, modals
+│   ├── EachComponent/               # Feature-specific panels
+│   │   ├── Customization/           # Property editors (color, stroke, shadow, text,
+│   │   │                            #   position, scale, rotate, skew, flip, opacity,
+│   │   │                            #   image, lock, group select)
+│   │   ├── Shapes/                  # Basic geometric shapes
+│   │   ├── RoundedShapes/           # Rounded shape variants
+│   │   ├── Icons/                   # Lucide icon browser with search
+│   │   ├── ApplyColor.jsx           # Fill color / gradient editor
+│   │   ├── CustomizeShape.jsx       # Grouped properties panel
+│   │   ├── UploadImage.jsx          # Image upload with resize options
+│   │   ├── GreetingsPanel.jsx       # Multi-language Islamic greetings
+│   │   ├── IslamicElementsPanel.jsx # Islamic assets (20+ categories)
+│   │   ├── IllustrationsPanel.jsx   # Illustrations with search and filtering
+│   │   └── TemplateSwitcher.jsx     # Template grid loader
 │   ├── Layers/
-│   │   └── LayersPanel.jsx        # Layer list with z-order, visibility, lock
+│   │   └── LayersPanel.jsx          # Layer list with z-order controls
 │   ├── Layouts/
-│   │   ├── AppLayout.jsx          # Master layout shell
-│   │   ├── HeaderToolbar.jsx      # Top bar (shortcuts, undo/redo, ratio, export)
-│   │   ├── LeftSidebar.jsx        # Icon rail + expandable content panels
-│   │   ├── CanvasWorkspace.jsx    # Fabric.js canvas, events, zoom/pan, snapping
-│   │   ├── RightPropertiesPanel.jsx # Layers + canvas settings + customization
-│   │   └── AddShapes.jsx          # Shape catalog (plain, rounded, custom, text)
-│   ├── ui/                        # shadcn/ui components (21 total)
-│   ├── CanvasCapture.jsx          # Export dialog (resolution, format, download)
-│   ├── CanvasSetting.jsx          # Artboard dimensions, background, overlay
-│   ├── ColorComponent.jsx         # Shared color picker
-│   └── ObjectShortcut.jsx         # Toolbar action buttons
+│   │   ├── EditorLayout.jsx         # Main editor shell
+│   │   ├── EditorHeader.jsx         # Top toolbar (responsive two-row on mobile)
+│   │   ├── EditorLeftSidebar.jsx    # Icon rail + expandable content panels
+│   │   ├── EditorCanvasWorkspace.jsx # Fabric.js canvas, events, zoom/pan, snapping
+│   │   └── RightPropertiesPanel.jsx # Layers + canvas settings + customization
+│   ├── ui/                          # shadcn/ui components (25+)
+│   ├── CardExportDialog.jsx         # Export dialog (resolution, format, download)
+│   ├── CanvasSetting.jsx            # Artboard dimensions, background, overlay
+│   ├── ColorComponent.jsx           # Shared color picker
+│   └── ObjectShortcut.jsx           # Toolbar action buttons
+├── data/
+│   ├── constants.js                 # Occasions, categories, card sizes
+│   ├── templates.js                 # 80+ pre-built templates
+│   ├── template-builders.js         # Template object configurations
+│   ├── islamic-assets.js            # 100+ Islamic SVG assets
+│   ├── illustrations.js             # 30+ illustrations with categories
+│   └── greetings.js                 # Multi-language greetings
 ├── hooks/
-│   ├── useCanvasHistory.js        # Undo/redo (50-state, JSON serialization)
-│   ├── useFontLoader.js           # Google Fonts loader (core + extended)
-│   └── useTheme.jsx               # Dark/light mode toggle
+│   ├── useCanvasHistory.js          # Undo/redo (50-state, JSON serialization)
+│   ├── useFontLoader.js             # Google Fonts loader (core + extended)
+│   ├── useTheme.jsx                 # Dark/light mode toggle
+│   └── use-toast.js                 # Toast notifications
 ├── lib/
-│   ├── canvas-utils.js            # Artboard helpers, SVG loading, object operations
-│   ├── snap-utils.js              # Smart guide snapping (8px threshold)
-│   └── utils.js                   # cn() classname utility
-├── App.jsx                        # Root component
-├── App.css                        # Global styles
-├── index.css                      # Tailwind directives + CSS variables
-└── main.jsx                       # Entry point with context providers
+│   ├── canvas-utils.js              # Artboard helpers, SVG loading, object operations
+│   ├── snap-utils.js                # Smart guide snapping (8px threshold)
+│   └── utils.js                     # cn() classname utility
+├── pages/
+│   ├── LandingPage.jsx              # Template gallery with hero and filtering
+│   └── EditorPage.jsx               # Editor wrapper
+├── App.jsx                          # Routes (/, /editor, /editor/:templateId)
+├── main.jsx                         # Entry point with context providers
+├── index.css                        # Tailwind directives + CSS variables
+└── App.css                          # Global styles and scrollbar theming
 ```
 
 ---
@@ -271,19 +305,23 @@ src/
 
 ```
 ┌──────────────────────────────────────────────────────────┐
-│  HeaderToolbar (h-12)                                    │
-│  [Toggle] [Logo] [Shortcuts] [Undo/Redo] [Ratio] [Export]│
+│  EditorHeader (h-12)                                     │
+│  [Back] [Sidebar] [Name] [Shortcuts] [Undo/Redo]        │
+│  [Theme] [Card Size] [Download] [Properties]             │
 ├────────┬─────────────────────────────────┬───────────────┤
 │ Left   │                                 │ Right Panel   │
 │Sidebar │     Canvas Workspace            │   (280px)     │
 │(56+240)│                                 │               │
 │        │   ┌─────────────────────┐       │ Layers        │
 │ Rail:  │   │                     │       │ Canvas Setting│
-│ Shapes │   │     Artboard        │       │ Customization │
-│ Icons  │   │                     │       │               │
-│ Images │   │                     │       │               │
-│ Text   │   └─────────────────────┘       │               │
-│        │        [Zoom In] [%] [Zoom Out] │               │
+│Elements│   │     Artboard        │       │ Customization │
+│Greetng │   │                     │       │               │
+│Illustr │   │                     │       │               │
+│Template│   └─────────────────────┘       │               │
+│ Shapes │        [Zoom In] [%] [Zoom Out] │               │
+│ Icons  │                                 │               │
+│ Images │                                 │               │
+│ Text   │                                 │               │
 ├────────┴─────────────────────────────────┴───────────────┘
 ```
 
@@ -298,11 +336,11 @@ src/
 
 ### Performance Optimizations
 
-- **Code splitting** — Icons and Upload Image panels are lazy-loaded with Suspense
-- **Virtualized rendering** — Icon grid uses react-window for smooth scrolling through 300+ items
+- **Code splitting** — Panels are lazy-loaded with Suspense
+- **Virtualized rendering** — Icon and asset grids use react-window for smooth scrolling
 - **Debounced history** — Canvas state saves are debounced at 300ms to prevent excessive serialization
 - **On-demand font loading** — Only 8 core fonts loaded at startup; 41 extended fonts loaded when the font selector is opened
-- **Manual chunk splitting** — Vite config separates fabric, lucide, and radix into their own bundles
+- **Manual chunk splitting** — Vite config separates fabric, lucide, radix, and router into their own bundles
 - **Memoized components** — Key layout components use React.memo to prevent unnecessary re-renders
 - **Object URL cleanup** — Blob URLs are revoked after image load to prevent memory leaks
 

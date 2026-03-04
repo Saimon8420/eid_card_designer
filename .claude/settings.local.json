@@ -14,7 +14,8 @@
       "mcp__claude_ai_Excalidraw__create_view",
       "Bash(cp:*)",
       "Bash(node:*)",
-      "Bash(sed:*)"
+      "Bash(sed:*)",
+      "Bash(echo exit: $?:*)"
     ]
   }
 }
