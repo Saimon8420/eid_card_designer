@@ -3,6 +3,7 @@ import CanvasContext from "../Context/canvasContext/CanvasContext";
 import ActiveObjectContext from "../Context/activeObject/ObjectContext";
 import { templates } from "@/data/templates";
 import { islamicAssets } from "@/data/islamic-assets";
+import { illustrations } from "@/data/illustrations";
 import { loadSvgOverlays } from "@/lib/canvas-utils";
 import { OCCASIONS, CATEGORIES } from "@/data/constants";
 
@@ -86,7 +87,7 @@ const TemplateSwitcher = () => {
             if (template.svgOverlays) {
               const resolved = template.svgOverlays.map((o) => ({
                 ...o,
-                svg: islamicAssets.find((a) => a.id === o.assetId)?.svg,
+                svg: [...islamicAssets, ...illustrations].find((a) => a.id === o.assetId)?.svg,
               }));
               loadSvgOverlays(canvas, resolved, scaleFactor, centerX, centerY);
             }

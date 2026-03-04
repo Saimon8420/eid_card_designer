@@ -2,6 +2,7 @@ import React, { useContext, lazy, Suspense, useCallback, useRef } from "react";
 import {
   LayoutGrid,
   Sparkles,
+  Brush,
   Type,
   Upload,
 } from "lucide-react";
@@ -18,6 +19,7 @@ import OpenContext from "../Context/openContext/OpenContext";
 import CanvasContext from "../Context/canvasContext/CanvasContext";
 import ActiveObjectContext from "../Context/activeObject/ObjectContext";
 import IslamicElementsPanel from "../EachComponent/IslamicElementsPanel";
+import IllustrationsPanel from "../EachComponent/IllustrationsPanel";
 import GreetingsPanel from "../EachComponent/GreetingsPanel";
 import TemplateSwitcher from "../EachComponent/TemplateSwitcher";
 import { getArtboardCenter } from "@/lib/canvas-utils";
@@ -27,6 +29,7 @@ const UploadImage = lazy(() => import("../EachComponent/UploadImage"));
 const iconRailItems = [
   { id: "templates", icon: LayoutGrid, label: "Templates" },
   { id: "elements", icon: Sparkles, label: "Elements" },
+  { id: "illustrations", icon: Brush, label: "Illustrations" },
   { id: "text", icon: Type, label: "Greetings" },
   { id: "images", icon: Upload, label: "Images" },
 ];
@@ -148,6 +151,7 @@ const EditorLeftSidebar = React.memo(() => {
             <h3 className="text-xs font-semibold text-muted-foreground uppercase tracking-wider whitespace-nowrap">
               {leftSidebarTab === "templates" && "Templates"}
               {leftSidebarTab === "elements" && "Islamic Elements"}
+              {leftSidebarTab === "illustrations" && "Illustrations"}
               {leftSidebarTab === "text" && "Greetings"}
               {leftSidebarTab === "images" && "Upload Image"}
             </h3>
@@ -157,6 +161,7 @@ const EditorLeftSidebar = React.memo(() => {
             <div className="p-2">
               {leftSidebarTab === "templates" && <TemplateSwitcher />}
               {leftSidebarTab === "elements" && <IslamicElementsPanel />}
+              {leftSidebarTab === "illustrations" && <IllustrationsPanel />}
               {leftSidebarTab === "text" && <GreetingsPanel />}
               {leftSidebarTab === "images" && (
                 <Suspense fallback={<PanelSkeleton />}>

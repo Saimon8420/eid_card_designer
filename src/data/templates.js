@@ -81,6 +81,15 @@ import {
   buildDuaAnxietyTemplate,
   buildDuaPrayerEstablishTemplate,
   buildDuaProtectionTemplate,
+  // Illustration-featured
+  buildEidMosqueIllustrationTemplate,
+  buildRamadanLanternIllustrationTemplate,
+  buildJummaDesertIllustrationTemplate,
+  buildBismillahArtIllustrationTemplate,
+  buildAdhaArabesqueIllustrationTemplate,
+  buildRamadanMoonSceneTemplate,
+  buildIslamicMandalaIllustrationTemplate,
+  buildJummaOasisIllustrationTemplate,
 } from "./template-builders";
 
 export const templates = [
@@ -875,6 +884,111 @@ export const templates = [
     canvasJSON: buildHadithAppearanceTemplate(),
     svgOverlays: [
       { assetId: "illust-ornate-divider", left: 540, top: 860, scale: 3, fill: "#d4a843", opacity: 0.06 },
+    ],
+  },
+
+  // ── Illustration-featured templates ─────────────────────────────────────
+  {
+    id: "eid-mosque-illustration",
+    name: "Grand Mosque Eid",
+    occasion: "eid-ul-fitr",
+    category: "geometric",
+    description: "Grand mosque scene with dark navy & gold",
+    color: "#0a1128",
+    featured: true,
+    canvasJSON: buildEidMosqueIllustrationTemplate(),
+    svgOverlays: [
+      { assetId: "detail-grand-mosque", left: 540, top: 870, scale: 7, fill: "#d4a843", opacity: 0.3 },
+    ],
+  },
+  {
+    id: "ramadan-lantern-illustration",
+    name: "Lantern Ramadan",
+    occasion: "ramadan",
+    category: "floral",
+    description: "Hanging lanterns on midnight sky",
+    color: "#0d0a1f",
+    canvasJSON: buildRamadanLanternIllustrationTemplate(),
+    svgOverlays: [
+      { assetId: "detail-lantern-trio", left: 540, top: 160, scale: 6, fill: "#d4a843", opacity: 0.35 },
+    ],
+  },
+  {
+    id: "jumma-desert-illustration",
+    name: "Desert Jumma",
+    occasion: "jumma",
+    category: "minimal",
+    description: "Desert serenity with warm earth tones",
+    color: "#1a1008",
+    canvasJSON: buildJummaDesertIllustrationTemplate(),
+    svgOverlays: [
+      { assetId: "detail-desert-scene", left: 540, top: 880, scale: 7, fill: "#c8a050", opacity: 0.25 },
+      { assetId: "detail-palm-oasis", left: 200, top: 850, scale: 5, fill: "#c8a050", opacity: 0.2 },
+    ],
+  },
+  {
+    id: "bismillah-art-illustration",
+    name: "Ornate Bismillah",
+    occasion: "general-islamic",
+    category: "calligraphy",
+    description: "Ornate Bismillah on deep green",
+    color: "#0a1a0f",
+    canvasJSON: buildBismillahArtIllustrationTemplate(),
+    svgOverlays: [
+      { assetId: "detail-bismillah-ornate", left: 540, top: 250, scale: 5, fill: "#50b878", opacity: 0.25 },
+      { assetId: "detail-floral-arabesque", left: 540, top: 850, scale: 6, fill: "#50b878", opacity: 0.2 },
+    ],
+  },
+  {
+    id: "adha-arabesque-illustration",
+    name: "Arabesque Adha",
+    occasion: "eid-ul-adha",
+    category: "geometric",
+    description: "Arabesque pattern with dark burgundy",
+    color: "#1a0a10",
+    canvasJSON: buildAdhaArabesqueIllustrationTemplate(),
+    svgOverlays: [
+      { assetId: "detail-arabesque-pattern", left: 540, top: 540, scale: 8, fill: "#c8507a", opacity: 0.2 },
+      { assetId: "detail-eight-point-star", left: 540, top: 200, scale: 5, fill: "#c8507a", opacity: 0.25 },
+    ],
+  },
+  {
+    id: "ramadan-moon-scene",
+    name: "Moon Scene Ramadan",
+    occasion: "ramadan",
+    category: "minimal",
+    description: "Crescent moon over mountains, deep blue",
+    color: "#050d22",
+    canvasJSON: buildRamadanMoonSceneTemplate(),
+    svgOverlays: [
+      { assetId: "detail-crescent-moon-scene", left: 540, top: 200, scale: 6, fill: "#d4a843", opacity: 0.4 },
+      { assetId: "detail-mountain-scene", left: 540, top: 900, scale: 7, fill: "#d4a843", opacity: 0.2 },
+    ],
+  },
+  {
+    id: "islamic-mandala-illustration",
+    name: "Mandala Blessings",
+    occasion: "general-islamic",
+    category: "geometric",
+    description: "Geometric mandala on dark teal",
+    color: "#0a1a1a",
+    canvasJSON: buildIslamicMandalaIllustrationTemplate(),
+    svgOverlays: [
+      { assetId: "detail-geometric-mandala", left: 540, top: 540, scale: 8, fill: "#40b0a0", opacity: 0.2 },
+      { assetId: "detail-rosette", left: 540, top: 200, scale: 5, fill: "#40b0a0", opacity: 0.25 },
+    ],
+  },
+  {
+    id: "jumma-oasis-illustration",
+    name: "Oasis Jumma",
+    occasion: "jumma",
+    category: "floral",
+    description: "Palm oasis with warm golden tones",
+    color: "#1a1408",
+    canvasJSON: buildJummaOasisIllustrationTemplate(),
+    svgOverlays: [
+      { assetId: "detail-palm-oasis", left: 540, top: 850, scale: 7, fill: "#d4a843", opacity: 0.3 },
+      { assetId: "detail-date-palm-tree", left: 180, top: 800, scale: 5, fill: "#d4a843", opacity: 0.2 },
     ],
   },
 ];
