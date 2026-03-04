@@ -49,8 +49,8 @@ const ShadowCustomization = () => {
   };
 
   return (
-      <div className="space-y-2 py-2">
-        <div>
+      <div className="space-y-2 py-2 min-w-0">
+        <div className="min-w-0">
           <Label className="text-xs">Shadow Color</Label>
           <div className="flex items-center space-x-2 mt-1">
             <Input

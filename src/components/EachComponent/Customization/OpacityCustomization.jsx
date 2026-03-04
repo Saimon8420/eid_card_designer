@@ -29,7 +29,7 @@ const OpacityCustomization = () => {
     }, [adjustBackgroundOpacity]);
 
     return (
-        <div className='grid gap-2 pt-1'>
+        <div className='grid gap-2 pt-1 min-w-0'>
             <Label>
                 Adjust Opacity:
             </Label>

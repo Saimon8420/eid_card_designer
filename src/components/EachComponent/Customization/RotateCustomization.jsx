@@ -29,7 +29,7 @@ const RotateCustomization = () => {
     }, [handleRotation]);
 
     return (
-        <div className="grid gap-2 pb-1">
+        <div className="grid gap-2 pb-1 min-w-0">
             <Label>Rotation Angle: {rotationAngle}°</Label>
             <Slider
                 min={0}

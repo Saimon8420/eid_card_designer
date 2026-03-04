@@ -36,8 +36,8 @@ const SkewCustomization = React.memo(() => {
     }, [activeObject, canvas]);
 
     return (
-        <div>
-            <div className="w-full">
+        <div className="min-w-0">
+            <div className="w-full min-w-0">
                 <Label className="mb-2">X: {skewX}°</Label>
                 <Slider
                     min={-90}
@@ -47,7 +47,7 @@ const SkewCustomization = React.memo(() => {
                     onValueChange={handleSkewXChange}
                 />
             </div>
-            <div className="w-full">
+            <div className="w-full min-w-0">
                 <Label className="mb-2">Y: {skewY}°</Label>
                 <Slider
                     min={-90}

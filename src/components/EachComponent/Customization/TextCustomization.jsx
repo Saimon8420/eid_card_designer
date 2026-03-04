@@ -171,7 +171,7 @@ const TextCustomization = () => {
                                 </div>
                             </div>
                         </TabsContent>
-                        <TabsContent value="style" className="space-y-4">
+                        <TabsContent value="style" className="space-y-4 min-w-0">
                             <div className="flex items-center justify-between">
                                 <Label>Text Alignment</Label>
                                 <div className="flex space-x-1">
@@ -231,7 +231,7 @@ const TextCustomization = () => {
                                     </Button>
                                 </div>
                             </div>
-                            <div className="space-y-2">
+                            <div className="space-y-2 min-w-0">
                                 <Label>Line Height</Label>
                                 <Slider
                                     value={[lineHeight]}
@@ -241,7 +241,7 @@ const TextCustomization = () => {
                                     step={0.1}
                                 />
                             </div>
-                            <div className="space-y-2">
+                            <div className="space-y-2 min-w-0">
                                 <Label>Character Spacing</Label>
                                 <Slider
                                     value={[charSpacing]}
