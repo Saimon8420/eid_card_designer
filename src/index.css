@@ -4,95 +4,95 @@
 
 @layer base {
   :root {
-    --background: 40 30% 97%;
-    --foreground: 160 20% 10%;
+    --background: 38 40% 96%;
+    --foreground: 30 25% 12%;
 
-    --card: 40 25% 95%;
-    --card-foreground: 160 20% 10%;
+    --card: 36 35% 94%;
+    --card-foreground: 30 25% 12%;
 
-    --popover: 40 25% 95%;
-    --popover-foreground: 160 20% 10%;
+    --popover: 36 35% 94%;
+    --popover-foreground: 30 25% 12%;
 
-    --primary: 45 90% 50%;
-    --primary-foreground: 160 30% 8%;
+    --primary: 158 64% 28%;
+    --primary-foreground: 38 25% 95%;
 
-    --secondary: 40 20% 92%;
-    --secondary-foreground: 160 20% 10%;
+    --secondary: 40 85% 52%;
+    --secondary-foreground: 30 25% 10%;
 
-    --muted: 40 15% 92%;
-    --muted-foreground: 160 10% 46%;
+    --muted: 35 25% 91%;
+    --muted-foreground: 30 15% 46%;
 
-    --accent: 40 20% 90%;
-    --accent-foreground: 160 20% 10%;
+    --accent: 173 50% 35%;
+    --accent-foreground: 38 25% 95%;
 
     --destructive: 0 84% 60%;
     --destructive-foreground: 0 0% 100%;
 
-    --border: 40 15% 87%;
-    --input: 40 15% 87%;
-    --ring: 45 90% 50%;
+    --border: 35 20% 85%;
+    --input: 35 20% 85%;
+    --ring: 40 85% 52%;
 
     --radius: 0.5rem;
 
-    --chart-1: 45 90% 50%;
-    --chart-2: 160 50% 40%;
-    --chart-3: 220 40% 30%;
+    --chart-1: 158 64% 28%;
+    --chart-2: 40 85% 52%;
+    --chart-3: 173 50% 35%;
     --chart-4: 30 80% 55%;
     --chart-5: 350 70% 55%;
 
-    --sidebar: 40 25% 96%;
-    --sidebar-foreground: 160 20% 10%;
-    --sidebar-border: 40 15% 87%;
-    --canvas-area: 40 10% 90%;
+    --sidebar: 36 30% 94%;
+    --sidebar-foreground: 30 25% 12%;
+    --sidebar-border: 35 20% 85%;
+    --canvas-area: 38 20% 90%;
 
-    --eid-gold: 45 90% 50%;
-    --eid-emerald: 160 50% 40%;
-    --eid-deep-blue: 220 60% 25%;
+    --eid-gold: 40 85% 52%;
+    --eid-emerald: 158 64% 28%;
+    --eid-deep-blue: 222 30% 12%;
   }
 
   .dark {
-    --background: 160 20% 8%;
-    --foreground: 40 20% 93%;
+    --background: 222 30% 7%;
+    --foreground: 38 25% 92%;
 
-    --card: 160 18% 11%;
-    --card-foreground: 40 20% 93%;
+    --card: 222 25% 10%;
+    --card-foreground: 38 25% 92%;
 
-    --popover: 160 18% 11%;
-    --popover-foreground: 40 20% 93%;
+    --popover: 222 25% 10%;
+    --popover-foreground: 38 25% 92%;
 
-    --primary: 45 90% 50%;
-    --primary-foreground: 160 30% 8%;
+    --primary: 158 55% 40%;
+    --primary-foreground: 222 30% 7%;
 
-    --secondary: 160 16% 15%;
-    --secondary-foreground: 40 20% 93%;
+    --secondary: 40 90% 50%;
+    --secondary-foreground: 222 30% 7%;
 
-    --muted: 160 14% 16%;
-    --muted-foreground: 40 10% 55%;
+    --muted: 222 20% 14%;
+    --muted-foreground: 38 15% 55%;
 
-    --accent: 160 14% 16%;
-    --accent-foreground: 40 20% 93%;
+    --accent: 173 50% 42%;
+    --accent-foreground: 222 30% 7%;
 
     --destructive: 0 62% 30%;
     --destructive-foreground: 0 86% 97%;
 
-    --border: 160 14% 18%;
-    --input: 160 14% 18%;
-    --ring: 45 90% 50%;
+    --border: 222 18% 16%;
+    --input: 222 18% 16%;
+    --ring: 40 90% 50%;
 
-    --chart-1: 45 90% 50%;
-    --chart-2: 160 60% 45%;
-    --chart-3: 220 50% 45%;
+    --chart-1: 158 55% 40%;
+    --chart-2: 40 90% 50%;
+    --chart-3: 173 50% 42%;
     --chart-4: 30 80% 55%;
     --chart-5: 350 70% 55%;
 
-    --sidebar: 160 18% 10%;
-    --sidebar-foreground: 40 20% 90%;
-    --sidebar-border: 160 14% 16%;
-    --canvas-area: 160 10% 12%;
+    --sidebar: 222 25% 9%;
+    --sidebar-foreground: 38 25% 90%;
+    --sidebar-border: 222 18% 14%;
+    --canvas-area: 222 20% 10%;
 
-    --eid-gold: 45 90% 50%;
-    --eid-emerald: 160 50% 40%;
-    --eid-deep-blue: 220 60% 25%;
+    --eid-gold: 40 90% 50%;
+    --eid-emerald: 158 55% 40%;
+    --eid-deep-blue: 222 30% 7%;
   }
 
   * {
@@ -102,4 +102,231 @@
   body {
     @apply bg-background text-foreground;
   }
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   ARABIAN / MAMLUK DESIGN SYSTEM
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* Arabesque tessellation background */
+.islamic-pattern-bg {
+  position: relative;
+}
+.islamic-pattern-bg::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  opacity: 0.04;
+  background-image: url("data:image/svg+xml,%3Csvg width='120' height='120' viewBox='0 0 120 120' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M60 0L75 15L60 30L45 15Z' fill='none' stroke='%23996b2f' stroke-width='0.5'/%3E%3Cpath d='M0 60L15 45L30 60L15 75Z' fill='none' stroke='%23996b2f' stroke-width='0.5'/%3E%3Cpath d='M60 60L75 45L90 60L75 75Z' fill='none' stroke='%23996b2f' stroke-width='0.5'/%3E%3Cpath d='M120 60L105 75L90 60L105 45Z' fill='none' stroke='%23996b2f' stroke-width='0.5'/%3E%3Cpath d='M60 120L45 105L60 90L75 105Z' fill='none' stroke='%23996b2f' stroke-width='0.5'/%3E%3Ccircle cx='60' cy='60' r='8' fill='none' stroke='%23996b2f' stroke-width='0.5'/%3E%3Ccircle cx='0' cy='0' r='8' fill='none' stroke='%23996b2f' stroke-width='0.5'/%3E%3Ccircle cx='120' cy='0' r='8' fill='none' stroke='%23996b2f' stroke-width='0.5'/%3E%3Ccircle cx='0' cy='120' r='8' fill='none' stroke='%23996b2f' stroke-width='0.5'/%3E%3Ccircle cx='120' cy='120' r='8' fill='none' stroke='%23996b2f' stroke-width='0.5'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 0;
+}
+.dark .islamic-pattern-bg::before {
+  background-image: url("data:image/svg+xml,%3Csvg width='120' height='120' viewBox='0 0 120 120' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M60 0L75 15L60 30L45 15Z' fill='none' stroke='%23c8a84e' stroke-width='0.5'/%3E%3Cpath d='M0 60L15 45L30 60L15 75Z' fill='none' stroke='%23c8a84e' stroke-width='0.5'/%3E%3Cpath d='M60 60L75 45L90 60L75 75Z' fill='none' stroke='%23c8a84e' stroke-width='0.5'/%3E%3Cpath d='M120 60L105 75L90 60L105 45Z' fill='none' stroke='%23c8a84e' stroke-width='0.5'/%3E%3Cpath d='M60 120L45 105L60 90L75 105Z' fill='none' stroke='%23c8a84e' stroke-width='0.5'/%3E%3Ccircle cx='60' cy='60' r='8' fill='none' stroke='%23c8a84e' stroke-width='0.5'/%3E%3Ccircle cx='0' cy='0' r='8' fill='none' stroke='%23c8a84e' stroke-width='0.5'/%3E%3Ccircle cx='120' cy='0' r='8' fill='none' stroke='%23c8a84e' stroke-width='0.5'/%3E%3Ccircle cx='0' cy='120' r='8' fill='none' stroke='%23c8a84e' stroke-width='0.5'/%3E%3Ccircle cx='120' cy='120' r='8' fill='none' stroke='%23c8a84e' stroke-width='0.5'/%3E%3C/svg%3E");
+}
+
+/* Rich emerald gradient for headers */
+.islamic-gradient-header {
+  background: linear-gradient(135deg,
+    hsl(158, 64%, 20%) 0%,
+    hsl(160, 50%, 16%) 30%,
+    hsl(158, 64%, 22%) 60%,
+    hsl(155, 50%, 18%) 100%);
+}
+
+/* Gold metallic gradient */
+.islamic-gradient-gold {
+  background: linear-gradient(135deg,
+    hsl(38, 80%, 42%) 0%,
+    hsl(43, 90%, 50%) 50%,
+    hsl(38, 80%, 42%) 100%);
+}
+
+/* Gold ornamental border strip */
+.gold-border-strip {
+  height: 4px;
+  background: repeating-linear-gradient(90deg,
+    hsl(40, 85%, 52%) 0px,
+    hsl(43, 90%, 58%) 2px,
+    hsl(38, 80%, 42%) 4px);
+  position: relative;
+}
+.gold-border-strip::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(90deg,
+    transparent 0px,
+    transparent 8px,
+    rgba(255,255,255,0.3) 8px,
+    rgba(255,255,255,0.3) 10px);
+}
+
+/* Mosque skyline silhouette */
+.mosque-skyline {
+  position: relative;
+}
+.mosque-skyline::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 35px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 80' preserveAspectRatio='none'%3E%3Cpath d='M0 80V55h40v-5l10-8 10 8v5h30V40l5-3 5-15 5 15 5 3v15h20V35l15-10 15 10v20h40V30l5-5 15-25 15 25 5 5v25h30V40l8-5 8 5v15h50V35l10-8 10 8v20h30V30l5-3 10-20 10 20 5 3v25h40V40l12-8 12 8v15h20V35l5-5 20-30 20 30 5 5v20h30V40l8-5 8 5v15h40V35l10-8 10 8v20h30V40l5-3 12-18 12 18 5 3v15h50V35l8-5 8 5v20h20V40l5-5 15-25 15 25 5 5v15h40v25H0z' fill='white' fill-opacity='0.07'/%3E%3C/svg%3E");
+  background-size: cover;
+  pointer-events: none;
+}
+
+/* Parchment card effect */
+.parchment-card {
+  background: linear-gradient(135deg,
+    hsl(38, 35%, 94%) 0%,
+    hsl(36, 30%, 92%) 50%,
+    hsl(38, 35%, 93%) 100%);
+  box-shadow: inset 0 1px 2px rgba(200, 168, 78, 0.08),
+              0 1px 3px rgba(0, 0, 0, 0.06);
+}
+.dark .parchment-card {
+  background: linear-gradient(135deg,
+    hsl(222, 25%, 11%) 0%,
+    hsl(222, 22%, 10%) 50%,
+    hsl(222, 25%, 11%) 100%);
+  box-shadow: inset 0 1px 2px rgba(200, 168, 78, 0.04),
+              0 1px 3px rgba(0, 0, 0, 0.2);
+}
+
+/* Glass card with Arabian warm tint */
+.glass-card {
+  backdrop-filter: blur(12px);
+  background: rgba(255, 248, 235, 0.15);
+  border: 1px solid rgba(200, 168, 78, 0.2);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+.dark .glass-card {
+  background: rgba(20, 25, 40, 0.6);
+  border: 1px solid rgba(200, 168, 78, 0.12);
+  box-shadow: inset 0 1px 0 rgba(200, 168, 78, 0.06);
+}
+
+/* Gold text gradient */
+.gold-text-gradient {
+  background: linear-gradient(135deg, hsl(40, 85%, 52%), hsl(43, 90%, 60%), hsl(38, 80%, 45%));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Emerald text gradient */
+.emerald-text-gradient {
+  background: linear-gradient(135deg, hsl(158, 64%, 28%), hsl(173, 50%, 35%), hsl(158, 64%, 35%));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Gold shimmer sweep */
+.gold-shimmer {
+  position: relative;
+  overflow: hidden;
+}
+.gold-shimmer::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(200, 168, 78, 0.15), transparent);
+  animation: gold-sweep 4s ease-in-out infinite;
+}
+
+/* Arabesque corner ornament */
+.arabesque-corners {
+  position: relative;
+}
+.arabesque-corners::before {
+  content: '';
+  position: absolute;
+  top: -1px;
+  right: -1px;
+  width: 28px;
+  height: 28px;
+  opacity: 0.06;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M20 0L25 7.5L32.5 5L30 12.5L40 15L30 17.5L32.5 25L25 22.5L20 30L15 22.5L7.5 25L10 17.5L0 15L10 12.5L7.5 5L15 7.5Z' fill='%23996b2f'/%3E%3Ccircle cx='20' cy='15' r='5' fill='none' stroke='%23996b2f' stroke-width='0.5'/%3E%3C/svg%3E");
+  background-size: contain;
+  pointer-events: none;
+  z-index: 1;
+}
+.arabesque-corners::after {
+  content: '';
+  position: absolute;
+  bottom: -1px;
+  left: -1px;
+  width: 20px;
+  height: 20px;
+  opacity: 0.04;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M20 0L25 7.5L32.5 5L30 12.5L40 15L30 17.5L32.5 25L25 22.5L20 30L15 22.5L7.5 25L10 17.5L0 15L10 12.5L7.5 5L15 7.5Z' fill='%23996b2f'/%3E%3C/svg%3E");
+  background-size: contain;
+  pointer-events: none;
+  transform: rotate(22.5deg);
+  z-index: 1;
+}
+
+/* Animations */
+@keyframes lantern-sway {
+  0%, 100% { transform: rotate(-2deg); }
+  50% { transform: rotate(2deg); }
+}
+.lantern-decoration {
+  animation: lantern-sway 4s ease-in-out infinite;
+  transform-origin: top center;
+}
+
+@keyframes gold-sweep {
+  0% { left: -100%; }
+  50% { left: 200%; }
+  100% { left: 200%; }
+}
+
+@keyframes gradient-shift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+@keyframes twinkle {
+  0%, 100% { opacity: 0.3; }
+  50% { opacity: 1; }
+}
+
+@keyframes glow-pulse {
+  0%, 100% { box-shadow: 0 0 15px rgba(200, 168, 78, 0.15); }
+  50% { box-shadow: 0 0 35px rgba(200, 168, 78, 0.3); }
+}
+
+/* Scrollbar - Arabian gold theme */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: hsl(38, 30%, 92%);
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, hsl(40, 70%, 45%), hsl(38, 80%, 42%));
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, hsl(40, 70%, 50%), hsl(38, 80%, 48%));
+}
+.dark ::-webkit-scrollbar-track {
+  background: hsl(222, 25%, 9%);
+}
+.dark ::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, hsl(40, 60%, 35%), hsl(38, 70%, 30%));
+  border-radius: 4px;
+}
+.dark ::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, hsl(40, 60%, 40%), hsl(38, 70%, 35%));
 }

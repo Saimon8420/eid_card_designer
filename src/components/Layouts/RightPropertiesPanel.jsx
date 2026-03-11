@@ -1,7 +1,6 @@
 import React, { useContext } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import { ScrollArea } from "../ui/scroll-area";
-import { Separator } from "../ui/separator";
 import OpenContext from "../Context/openContext/OpenContext";
 import ActiveObjectContext from "../Context/activeObject/ObjectContext";
 import CanvasSetting from "../CanvasSetting";
@@ -22,7 +21,7 @@ const RightPropertiesPanel = React.memo(() => {
           animate={{ x: 0, opacity: 1 }}
           exit={{ x: 280, opacity: 0 }}
           transition={{ duration: 0.2, ease: "easeOut" }}
-          className="w-[280px] bg-card border-l border-sidebar-border flex flex-col shrink-0 overflow-hidden"
+          className="w-[280px] parchment-card border-l border-sidebar-border flex flex-col shrink-0 overflow-hidden"
         >
           <ScrollArea className="flex-1">
             <div className="p-3 space-y-1 min-w-0 w-full">
@@ -33,7 +32,10 @@ const RightPropertiesPanel = React.memo(() => {
                 </div>
               </CollapsibleComponent>
 
-              <Separator />
+              {/* Gold divider */}
+              <div className="flex items-center gap-2 py-1">
+                <div className="flex-1 h-px bg-gradient-to-r from-transparent via-secondary/25 to-transparent" />
+              </div>
 
               {/* Canvas Settings */}
               <CollapsibleComponent text="Canvas Setting" defaultOpen={false}>
@@ -42,7 +44,10 @@ const RightPropertiesPanel = React.memo(() => {
                 </div>
               </CollapsibleComponent>
 
-              <Separator />
+              {/* Gold divider */}
+              <div className="flex items-center gap-2 py-1">
+                <div className="flex-1 h-px bg-gradient-to-r from-transparent via-secondary/25 to-transparent" />
+              </div>
 
               {/* Object Customization */}
               {activeObject ? (

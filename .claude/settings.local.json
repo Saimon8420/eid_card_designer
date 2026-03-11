@@ -15,7 +15,8 @@
       "Bash(cp:*)",
       "Bash(node:*)",
       "Bash(sed:*)",
-      "Bash(echo exit: $?:*)"
+      "Bash(echo exit: $?:*)",
+      "Bash(ls -la \"/d/Web Practice/eid_card_designer/src\" 2>/dev/null | grep -E \"^d|^-.*\\\\.\\(jsx|js|css\\)$\")"
     ]
   }
 }

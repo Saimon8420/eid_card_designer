@@ -2599,3 +2599,790 @@ export function buildJummaOasisIllustrationTemplate() {
     makeIslamicBorder(820, "#d4a843", 0.12),
   ]);
 }
+
+// ── NEW: Arabian/Mamluk Themed Templates ─────────────────────────────────────
+
+export function buildArabianNightEidTemplate() {
+  return wrap([
+    makeArtboard("#070d1a"),
+    makeRect({ width: 1080, height: 1080, fill: "#0a1428", stroke: "", opacity: 0.5 }),
+    makeFrame(30, "#c8a84e", 2, 0.25),
+    makeFrame(45, "#c8a84e", 1, 0.1),
+    ...makeArabesqueCorners(30, "#c8a84e", 0.2),
+    makeCrescentMoon(540, 200, 70, "#c8a84e", 0.4),
+    ...makeStarField(25, "#c8a84e", { x1: 80, x2: 1000, y1: 60, y2: 350 }),
+    makeText("عيد مبارك", {
+      top: 400, fontSize: 90, fontFamily: "Amiri", fill: "#c8a84e",
+      fontWeight: "bold",
+    }),
+    makeText("EID MUBARAK", {
+      top: 510, fontSize: 55, fontFamily: "Playfair Display", fill: "#e8d5a0",
+      fontWeight: "bold", charSpacing: 300,
+    }),
+    makeLine({ top: 580, width: 350, fill: "#c8a84e", opacity: 0.3 }),
+    ...makeHorizontalDots(585, 7, 25, "#c8a84e", 0.3),
+    makeText("May the blessings of Allah\nfill your life with joy and peace", {
+      top: 660, fontSize: 24, fontFamily: "Poppins", fill: "#8a9ab0",
+      lineHeight: 1.5, fontStyle: "italic",
+    }),
+    makeIslamicBorder(800, "#c8a84e", 0.1),
+    ...makeCornerStars(45, 8, "#c8a84e", 5, 0.2),
+  ]);
+}
+
+export function buildMamlukRamadanTemplate() {
+  return wrap([
+    makeArtboard("#0d1a0d"),
+    makeRect({ width: 1080, height: 1080, fill: "#0a200a", stroke: "", opacity: 0.3 }),
+    makeFrame(32, "#c8a84e", 2, 0.2),
+    makeFrame(48, "#1a6b4a", 1.5, 0.15),
+    ...makeArabesqueCorners(32, "#c8a84e", 0.2),
+    makeFilledArch(540, 180, 400, 300, "#1a6b4a", 0.08),
+    makeIslamicArch(540, 180, 380, 280, "#c8a84e", 0.3),
+    ...makeMedallion(540, 320, 50, "#c8a84e"),
+    makeText("رمضان كريم", {
+      top: 450, fontSize: 85, fontFamily: "Amiri", fill: "#c8a84e",
+    }),
+    makeText("RAMADAN KAREEM", {
+      top: 560, fontSize: 40, fontFamily: "Playfair Display", fill: "#1a6b4a",
+      fontWeight: "bold", charSpacing: 400,
+    }),
+    makeLine({ top: 620, width: 300, fill: "#c8a84e", opacity: 0.35 }),
+    makeText("Welcome the holy month\nwith a heart full of gratitude", {
+      top: 700, fontSize: 22, fontFamily: "Poppins", fill: "#6a9a6a",
+      lineHeight: 1.5, fontStyle: "italic",
+    }),
+    ...makeStarField(12, "#c8a84e", { x1: 80, x2: 1000, y1: 60, y2: 200 }),
+    ...makeCornerDots(48, 5, "#c8a84e"),
+    makeIslamicBorder(850, "#c8a84e", 0.1),
+  ]);
+}
+
+export function buildEmeraldMosqueEidTemplate() {
+  return wrap([
+    makeArtboard("#0a1a12"),
+    makeFrame(35, "#c8a84e", 2, 0.2),
+    makeFrame(50, "#c8a84e", 1, 0.08),
+    ...makeArabesqueCorners(35, "#c8a84e", 0.2),
+    makeFilledArch(540, 200, 500, 350, "#1a6b4a", 0.06),
+    makeIslamicArch(540, 200, 480, 330, "#c8a84e", 0.25),
+    makeText("EID", {
+      top: 350, fontSize: 120, fontFamily: "Playfair Display", fill: "#c8a84e",
+      fontWeight: "bold", charSpacing: 500,
+    }),
+    makeText("MUBARAK", {
+      top: 480, fontSize: 50, fontFamily: "Poppins", fill: "#e0d5b0",
+      fontWeight: "300", charSpacing: 600,
+    }),
+    makeLine({ top: 540, width: 250, fill: "#c8a84e", opacity: 0.3 }),
+    makeCrescentMoon(540, 640, 35, "#c8a84e", 0.4),
+    makeText("Wishing you and your family\na blessed celebration", {
+      top: 740, fontSize: 22, fontFamily: "Poppins", fill: "#7aaa7a",
+      lineHeight: 1.5,
+    }),
+    ...makeCornerStars(50, 8, "#c8a84e", 6, 0.2),
+    makeIslamicBorder(880, "#c8a84e", 0.1),
+  ]);
+}
+
+export function buildGoldArabesqueJummaTemplate() {
+  return wrap([
+    makeArtboard("#0a0a0a"),
+    makeRect({ width: 1080, height: 1080, fill: "#111111", stroke: "", opacity: 0.3 }),
+    makeFrame(30, "#c8a84e", 2.5, 0.3),
+    makeFrame(48, "#c8a84e", 1, 0.12),
+    ...makeArabesqueCorners(30, "#c8a84e", 0.25),
+    makeCircle({ radius: 250, fill: "", stroke: "#c8a84e", strokeWidth: 1, opacity: 0.06 }),
+    makeCircle({ radius: 200, fill: "", stroke: "#c8a84e", strokeWidth: 1, opacity: 0.08 }),
+    makeCircle({ radius: 150, fill: "", stroke: "#c8a84e", strokeWidth: 1, opacity: 0.1 }),
+    makeText("جمعة مباركة", {
+      top: 380, fontSize: 80, fontFamily: "Amiri", fill: "#c8a84e",
+    }),
+    makeText("JUMMA MUBARAK", {
+      top: 490, fontSize: 45, fontFamily: "Playfair Display", fill: "#ffffff",
+      fontWeight: "bold", charSpacing: 350,
+    }),
+    makeLine({ top: 550, width: 300, fill: "#c8a84e", opacity: 0.4 }),
+    makeText("Send your blessings upon\nthe Prophet ﷺ on this blessed day", {
+      top: 630, fontSize: 22, fontFamily: "Poppins", fill: "#8a8060",
+      lineHeight: 1.5, fontStyle: "italic",
+    }),
+    ...makeCornerDiamonds(30, 14, "#c8a84e"),
+    makeIslamicBorder(800, "#c8a84e", 0.12),
+  ]);
+}
+
+export function buildDesertSunriseEidAdhaTemplate() {
+  return wrap([
+    makeArtboard("#1a1008"),
+    makeRect({ width: 1080, height: 400, top: 850, fill: "#2a1810", stroke: "", opacity: 0.4 }),
+    makeFrame(35, "#c8a84e", 1.5, 0.2),
+    ...makeArabesqueCorners(35, "#c8a84e", 0.15),
+    makeCircle({ top: 180, radius: 100, fill: "#c8a84e", stroke: "", opacity: 0.04 }),
+    makeCrescentMoon(540, 180, 50, "#c8a84e", 0.35),
+    makeText("عيد الأضحى", {
+      top: 370, fontSize: 80, fontFamily: "Amiri", fill: "#c8a84e",
+    }),
+    makeText("EID UL-ADHA", {
+      top: 470, fontSize: 50, fontFamily: "Playfair Display", fill: "#e0c880",
+      fontWeight: "bold", charSpacing: 400,
+    }),
+    makeLine({ top: 540, width: 280, fill: "#c8a84e", opacity: 0.35 }),
+    makeText("May the spirit of sacrifice\nbring you closer to Allah", {
+      top: 620, fontSize: 22, fontFamily: "Poppins", fill: "#9a8a6a",
+      lineHeight: 1.5, fontStyle: "italic",
+    }),
+    ...makeCornerStars(50, 8, "#c8a84e", 5, 0.2),
+    makeIslamicBorder(780, "#c8a84e", 0.1),
+  ]);
+}
+
+export function buildCelestialShabEBaratTemplate() {
+  return wrap([
+    makeArtboard("#050510"),
+    makeRect({ width: 1080, height: 1080, fill: "#0a0a20", stroke: "", opacity: 0.3 }),
+    makeFrame(30, "#c8a84e", 1.5, 0.2),
+    ...makeArabesqueCorners(30, "#c8a84e", 0.15),
+    ...makeStarField(40, "#c8a84e", { x1: 60, x2: 1020, y1: 50, y2: 500 }),
+    makeCrescentMoon(540, 180, 80, "#c8a84e", 0.4),
+    makeText("شب برات", {
+      top: 400, fontSize: 85, fontFamily: "Amiri", fill: "#c8a84e",
+    }),
+    makeText("NIGHT OF FORGIVENESS", {
+      top: 510, fontSize: 35, fontFamily: "Playfair Display", fill: "#a0b0d0",
+      fontWeight: "bold", charSpacing: 250,
+    }),
+    makeLine({ top: 570, width: 300, fill: "#c8a84e", opacity: 0.3 }),
+    makeText("On this blessed night, Allah\nforgives more than the hairs\non the sheep of Banu Kalb", {
+      top: 660, fontSize: 20, fontFamily: "Poppins", fill: "#7080a0",
+      lineHeight: 1.6, fontStyle: "italic",
+    }),
+    ...makeCornerDots(45, 4, "#c8a84e"),
+    makeIslamicBorder(820, "#c8a84e", 0.1),
+  ]);
+}
+
+export function buildRoyalEmeraldQadrTemplate() {
+  return wrap([
+    makeArtboard("#030812"),
+    makeFrame(28, "#c8a84e", 2, 0.25),
+    makeFrame(44, "#1a6b4a", 1.5, 0.15),
+    ...makeArabesqueCorners(28, "#c8a84e", 0.2),
+    ...makeStarField(50, "#c8a84e", { x1: 50, x2: 1030, y1: 40, y2: 400 }),
+    makeCrescentMoon(540, 150, 60, "#c8a84e", 0.45),
+    makeText("ليلة القدر", {
+      top: 350, fontSize: 95, fontFamily: "Amiri", fill: "#c8a84e",
+    }),
+    makeText("LAYLATUL QADR", {
+      top: 470, fontSize: 42, fontFamily: "Playfair Display", fill: "#ffffff",
+      fontWeight: "bold", charSpacing: 350,
+    }),
+    makeLine({ top: 530, width: 300, fill: "#c8a84e", opacity: 0.35 }),
+    makeText("خَيْرٌ مِّنْ أَلْفِ شَهْرٍ", {
+      top: 600, fontSize: 40, fontFamily: "Amiri", fill: "#c8a84e", opacity: 0.6,
+    }),
+    makeText("Better than a thousand months", {
+      top: 660, fontSize: 20, fontFamily: "Poppins", fill: "#6a8aaa",
+      fontStyle: "italic",
+    }),
+    makeText("— Surah Al-Qadr, 97:3", {
+      top: 700, fontSize: 14, fontFamily: "Poppins", fill: "#506a80",
+    }),
+    ...makeCornerStars(44, 8, "#c8a84e", 5, 0.2),
+    makeIslamicBorder(830, "#c8a84e", 0.1),
+  ]);
+}
+
+export function buildArabianCalligraphyDuaTemplate() {
+  return wrap([
+    makeArtboard("#0a0a14"),
+    makeFrame(32, "#c8a84e", 2, 0.2),
+    ...makeArabesqueCorners(32, "#c8a84e", 0.2),
+    makeCircle({ radius: 280, fill: "", stroke: "#c8a84e", strokeWidth: 1, opacity: 0.04 }),
+    makeCircle({ radius: 220, fill: "", stroke: "#c8a84e", strokeWidth: 1, opacity: 0.06 }),
+    makeCircle({ radius: 160, fill: "", stroke: "#c8a84e", strokeWidth: 1, opacity: 0.08 }),
+    ...makeMedallion(540, 250, 50, "#c8a84e"),
+    makeText("حَسْبُنَا ٱللَّهُ وَنِعْمَ ٱلْوَكِيلُ", {
+      top: 430, fontSize: 55, fontFamily: "Amiri", fill: "#c8a84e",
+    }),
+    makeLine({ top: 500, width: 250, fill: "#c8a84e", opacity: 0.3 }),
+    makeText("Allah is Sufficient for us,\nand He is the Best Disposer of affairs", {
+      top: 580, fontSize: 24, fontFamily: "Poppins", fill: "#8090a0",
+      lineHeight: 1.5,
+    }),
+    makeText("— Surah Al-Imran, 3:173", {
+      top: 660, fontSize: 14, fontFamily: "Poppins", fill: "#607080",
+    }),
+    makeIslamicBorder(800, "#c8a84e", 0.1),
+    ...makeCornerDots(48, 4, "#c8a84e"),
+  ]);
+}
+
+export function buildMamlukMiladTemplate() {
+  return wrap([
+    makeArtboard("#0a200a"),
+    makeFrame(30, "#c8a84e", 2, 0.25),
+    makeFrame(46, "#1a6b4a", 1, 0.1),
+    ...makeArabesqueCorners(30, "#c8a84e", 0.2),
+    makeFilledArch(540, 250, 450, 350, "#1a6b4a", 0.06),
+    makeIslamicArch(540, 250, 430, 330, "#c8a84e", 0.25),
+    makeText("ﷺ", {
+      top: 280, fontSize: 60, fontFamily: "Amiri", fill: "#c8a84e", opacity: 0.5,
+    }),
+    makeText("MILAD-UN-NABI", {
+      top: 450, fontSize: 50, fontFamily: "Playfair Display", fill: "#c8a84e",
+      fontWeight: "bold", charSpacing: 350,
+    }),
+    makeText("مولد النبي", {
+      top: 530, fontSize: 50, fontFamily: "Amiri", fill: "#1a6b4a",
+    }),
+    makeLine({ top: 600, width: 280, fill: "#c8a84e", opacity: 0.3 }),
+    makeText("Indeed, Allah confers blessing\nupon the Prophet", {
+      top: 680, fontSize: 22, fontFamily: "Poppins", fill: "#6aaa6a",
+      lineHeight: 1.5, fontStyle: "italic",
+    }),
+    ...makeCornerStars(46, 8, "#c8a84e", 5, 0.2),
+    makeIslamicBorder(850, "#c8a84e", 0.1),
+  ]);
+}
+
+export function buildArabianGeneralIslamicTemplate() {
+  return wrap([
+    makeArtboard("#0a1a12"),
+    makeFrame(32, "#c8a84e", 2, 0.2),
+    makeFrame(48, "#1a6b4a", 1, 0.08),
+    ...makeArabesqueCorners(32, "#c8a84e", 0.2),
+    makeFilledArch(540, 230, 500, 380, "#1a6b4a", 0.05),
+    makeIslamicArch(540, 230, 480, 360, "#c8a84e", 0.2),
+    ...makeMedallion(540, 300, 45, "#c8a84e"),
+    makeText("بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ", {
+      top: 450, fontSize: 48, fontFamily: "Amiri", fill: "#c8a84e",
+    }),
+    makeText("In the Name of Allah,\nthe Most Gracious, the Most Merciful", {
+      top: 560, fontSize: 24, fontFamily: "Poppins", fill: "#7aaa7a",
+      lineHeight: 1.5,
+    }),
+    makeLine({ top: 640, width: 300, fill: "#c8a84e", opacity: 0.3 }),
+    makeText("Begin every good deed\nwith the name of Allah", {
+      top: 720, fontSize: 20, fontFamily: "Poppins", fill: "#5a8a5a",
+      lineHeight: 1.5, fontStyle: "italic",
+    }),
+    ...makeCornerStars(48, 8, "#c8a84e", 5, 0.2),
+    makeIslamicBorder(860, "#c8a84e", 0.1),
+  ]);
+}
+
+export function buildArabianRamadanLanternTemplate() {
+  return wrap([
+    makeArtboard("#0a0a1a"),
+    makeFrame(30, "#c8a84e", 2, 0.25),
+    ...makeArabesqueCorners(30, "#c8a84e", 0.2),
+    makeCrescentMoon(180, 130, 30, "#c8a84e", 0.3),
+    makeCrescentMoon(900, 130, 25, "#c8a84e", 0.25),
+    ...makeStarField(15, "#c8a84e", { x1: 100, x2: 980, y1: 60, y2: 250 }),
+    makeText("RAMADAN", {
+      top: 380, fontSize: 80, fontFamily: "Playfair Display", fill: "#c8a84e",
+      fontWeight: "bold", charSpacing: 400,
+    }),
+    makeText("MUBARAK", {
+      top: 480, fontSize: 50, fontFamily: "Poppins", fill: "#ffffff",
+      fontWeight: "300", charSpacing: 500,
+    }),
+    makeLine({ top: 540, width: 300, fill: "#c8a84e", opacity: 0.35 }),
+    ...makeHorizontalDots(545, 7, 25, "#c8a84e", 0.25),
+    makeText("شَهْرُ رَمَضَانَ ٱلَّذِىٓ أُنزِلَ فِيهِ ٱلْقُرْآنُ", {
+      top: 620, fontSize: 30, fontFamily: "Amiri", fill: "#c8a84e", opacity: 0.5,
+    }),
+    makeText("The month in which the\nQuran was revealed", {
+      top: 710, fontSize: 22, fontFamily: "Poppins", fill: "#7a7aa0",
+      lineHeight: 1.5, fontStyle: "italic",
+    }),
+    ...makeCornerDiamonds(30, 14, "#c8a84e"),
+    makeIslamicBorder(840, "#c8a84e", 0.1),
+  ]);
+}
+
+// ── NEW Arabian/Ancient Templates ─────────────────────────────────────────────
+
+export function buildAncientParchmentEidTemplate() {
+  return wrap([
+    makeArtboard("#1a1408"),
+    makeRect({ width: 1080, height: 1080, fill: "#f5e6c8", stroke: "", opacity: 0.04 }),
+    makeFrame(25, "#8a6a2a", 3, 0.35),
+    makeFrame(40, "#c8a84e", 1, 0.15),
+    makeFrame(55, "#8a6a2a", 0.5, 0.1),
+    ...makeArabesqueCorners(25, "#c8a84e", 0.3),
+    makeFilledArch(540, 200, 550, 400, "#c8a84e", 0.04),
+    makeIslamicArch(540, 200, 530, 380, "#c8a84e", 0.3),
+    makeIslamicArch(540, 200, 490, 350, "#8a6a2a", 0.15),
+    ...makeMedallion(540, 250, 55, "#c8a84e"),
+    makeText("عيد مبارك", {
+      top: 420, fontSize: 90, fontFamily: "Amiri", fill: "#c8a84e",
+    }),
+    makeText("EID MUBARAK", {
+      top: 530, fontSize: 55, fontFamily: "Playfair Display", fill: "#e0c880",
+      fontWeight: "bold", charSpacing: 450,
+    }),
+    makeLine({ top: 590, width: 350, fill: "#c8a84e", opacity: 0.4 }),
+    ...makeHorizontalDots(596, 9, 20, "#c8a84e", 0.3),
+    makeText("On ancient scrolls of blessing\nwe write your happiness", {
+      top: 680, fontSize: 22, fontFamily: "Poppins", fill: "#9a8a5a",
+      lineHeight: 1.6, fontStyle: "italic",
+    }),
+    ...makeCornerStars(40, 10, "#c8a84e", 8, 0.25),
+    ...makeCornerDiamonds(55, 10, "#8a6a2a"),
+    makeIslamicBorder(820, "#c8a84e", 0.15),
+    makeIslamicBorder(840, "#8a6a2a", 0.08),
+  ]);
+}
+
+export function buildOttomanRoyalEidTemplate() {
+  return wrap([
+    makeArtboard("#0a0510"),
+    makeRect({ width: 1080, height: 1080, fill: "#1a0a20", stroke: "", opacity: 0.3 }),
+    makeFrame(28, "#c8a84e", 2.5, 0.3),
+    makeFrame(44, "#7a3a6a", 1.5, 0.15),
+    makeFrame(58, "#c8a84e", 0.5, 0.08),
+    ...makeArabesqueCorners(28, "#c8a84e", 0.25),
+    makeCircle({ top: 280, radius: 180, fill: "", stroke: "#c8a84e", strokeWidth: 2, opacity: 0.08 }),
+    makeCircle({ top: 280, radius: 140, fill: "", stroke: "#7a3a6a", strokeWidth: 1.5, opacity: 0.1 }),
+    makeCircle({ top: 280, radius: 100, fill: "#c8a84e", stroke: "", opacity: 0.02 }),
+    ...makeMedallion(540, 280, 60, "#c8a84e"),
+    makeText("عيد سعيد", {
+      top: 440, fontSize: 85, fontFamily: "Amiri", fill: "#c8a84e",
+    }),
+    makeText("BLESSED EID", {
+      top: 550, fontSize: 45, fontFamily: "Playfair Display", fill: "#d4b0d0",
+      fontWeight: "bold", charSpacing: 400,
+    }),
+    makeLine({ top: 610, width: 300, fill: "#c8a84e", opacity: 0.35 }),
+    makeText("May the blessings of this\njoyous occasion fill your heart\nwith peace and happiness", {
+      top: 710, fontSize: 20, fontFamily: "Poppins", fill: "#9a7a9a",
+      lineHeight: 1.6, fontStyle: "italic",
+    }),
+    makeVerticalLine(120, 200, 880, "#c8a84e", 0.05),
+    makeVerticalLine(960, 200, 880, "#c8a84e", 0.05),
+    ...makeCornerStars(58, 8, "#c8a84e", 8, 0.2),
+    makeIslamicBorder(860, "#c8a84e", 0.12),
+  ]);
+}
+
+export function buildMoroccanMosaicRamadanTemplate() {
+  return wrap([
+    makeArtboard("#0d1a28"),
+    makeFrame(30, "#c8a84e", 2, 0.25),
+    makeFrame(48, "#2a6a8a", 1, 0.1),
+    ...makeArabesqueCorners(30, "#c8a84e", 0.2),
+    // Geometric mosaic pattern
+    makeCircle({ top: 540, radius: 350, fill: "", stroke: "#2a6a8a", strokeWidth: 1, opacity: 0.04 }),
+    makeCircle({ top: 540, radius: 280, fill: "", stroke: "#c8a84e", strokeWidth: 1, opacity: 0.06 }),
+    makeCircle({ top: 540, radius: 210, fill: "", stroke: "#2a6a8a", strokeWidth: 1, opacity: 0.08 }),
+    makeRect({ width: 500, height: 500, fill: "", stroke: "#c8a84e", strokeWidth: 0.5, opacity: 0.04, angle: 45 }),
+    makeRect({ width: 400, height: 400, fill: "", stroke: "#2a6a8a", strokeWidth: 0.5, opacity: 0.06, angle: 45 }),
+    makeCrescentMoon(540, 200, 50, "#c8a84e", 0.4),
+    ...makeStarField(20, "#c8a84e", { x1: 80, x2: 1000, y1: 60, y2: 300 }),
+    makeText("رمضان كريم", {
+      top: 400, fontSize: 80, fontFamily: "Amiri", fill: "#c8a84e",
+    }),
+    makeText("RAMADAN KAREEM", {
+      top: 500, fontSize: 40, fontFamily: "Playfair Display", fill: "#7ab0d0",
+      fontWeight: "bold", charSpacing: 350,
+    }),
+    makeLine({ top: 560, width: 320, fill: "#c8a84e", opacity: 0.35 }),
+    makeText("The month of mercy,\nforgiveness, and blessings", {
+      top: 650, fontSize: 22, fontFamily: "Poppins", fill: "#6a90a0",
+      lineHeight: 1.5, fontStyle: "italic",
+    }),
+    ...makeCornerDiamonds(48, 12, "#c8a84e"),
+    makeIslamicBorder(830, "#c8a84e", 0.12),
+  ]);
+}
+
+export function buildPersianGardenJummaTemplate() {
+  return wrap([
+    makeArtboard("#081a0d"),
+    makeFrame(32, "#c8a84e", 2, 0.2),
+    makeFrame(50, "#2a7a4a", 1, 0.08),
+    ...makeArabesqueCorners(32, "#c8a84e", 0.2),
+    makeFilledArch(540, 180, 600, 450, "#2a7a4a", 0.04),
+    makeIslamicArch(540, 180, 580, 430, "#c8a84e", 0.2),
+    makeDomeShape(540, 140, 300, 100, "#c8a84e", 0.03),
+    ...makeMedallion(540, 220, 45, "#c8a84e"),
+    makeText("جمعة مباركة", {
+      top: 380, fontSize: 75, fontFamily: "Amiri", fill: "#c8a84e",
+    }),
+    makeText("JUMMA MUBARAK", {
+      top: 480, fontSize: 42, fontFamily: "Playfair Display", fill: "#a0d0a0",
+      fontWeight: "bold", charSpacing: 300,
+    }),
+    makeLine({ top: 540, width: 280, fill: "#c8a84e", opacity: 0.3 }),
+    makeText("إِنَّ ٱللَّهَ وَمَلَـٰٓئِكَتَهُۥ يُصَلُّونَ عَلَى ٱلنَّبِىِّ", {
+      top: 610, fontSize: 24, fontFamily: "Amiri", fill: "#c8a84e", opacity: 0.5,
+    }),
+    makeText("Indeed, Allah and His angels\nsend blessings upon the Prophet", {
+      top: 690, fontSize: 20, fontFamily: "Poppins", fill: "#6a9a6a",
+      lineHeight: 1.5, fontStyle: "italic",
+    }),
+    makeText("— Surah Al-Ahzab, 33:56", {
+      top: 750, fontSize: 13, fontFamily: "Poppins", fill: "#4a7a4a",
+    }),
+    ...makeCornerStars(50, 8, "#c8a84e", 6, 0.2),
+    makeIslamicBorder(850, "#c8a84e", 0.1),
+  ]);
+}
+
+export function buildAndalusianEidAdhaTemplate() {
+  return wrap([
+    makeArtboard("#1a0a05"),
+    makeRect({ width: 1080, height: 350, top: 850, fill: "#2a1508", stroke: "", opacity: 0.3 }),
+    makeFrame(30, "#c8a84e", 2.5, 0.3),
+    makeFrame(46, "#8a4a2a", 1, 0.12),
+    ...makeArabesqueCorners(30, "#c8a84e", 0.25),
+    makeCircle({ top: 300, radius: 220, fill: "", stroke: "#c8a84e", strokeWidth: 1.5, opacity: 0.06 }),
+    makeCircle({ top: 300, radius: 170, fill: "", stroke: "#8a4a2a", strokeWidth: 1, opacity: 0.08 }),
+    ...makeMedallion(540, 300, 50, "#c8a84e"),
+    makeText("عيد الأضحى", {
+      top: 180, fontSize: 70, fontFamily: "Amiri", fill: "#c8a84e",
+    }),
+    makeText("EID UL-ADHA", {
+      top: 430, fontSize: 55, fontFamily: "Playfair Display", fill: "#e0c880",
+      fontWeight: "bold", charSpacing: 450,
+    }),
+    makeLine({ top: 500, width: 300, fill: "#c8a84e", opacity: 0.35 }),
+    ...makeHorizontalDots(506, 7, 25, "#c8a84e", 0.3),
+    makeText("فَصَلِّ لِرَبِّكَ وَٱنْحَرْ", {
+      top: 580, fontSize: 38, fontFamily: "Amiri", fill: "#c8a84e", opacity: 0.5,
+    }),
+    makeText("So pray to your Lord\nand sacrifice to Him", {
+      top: 660, fontSize: 22, fontFamily: "Poppins", fill: "#9a7a5a",
+      lineHeight: 1.5, fontStyle: "italic",
+    }),
+    makeText("— Surah Al-Kawthar, 108:2", {
+      top: 720, fontSize: 13, fontFamily: "Poppins", fill: "#7a5a3a",
+    }),
+    ...makeCornerDiamonds(46, 12, "#c8a84e"),
+    makeIslamicBorder(810, "#c8a84e", 0.12),
+  ]);
+}
+
+export function buildDamascusRoseQuranTemplate() {
+  return wrap([
+    makeArtboard("#1a0a14"),
+    makeRect({ width: 1080, height: 1080, fill: "#200a18", stroke: "", opacity: 0.2 }),
+    makeFrame(28, "#c8a84e", 2, 0.25),
+    makeFrame(44, "#8a3a5a", 1, 0.1),
+    ...makeArabesqueCorners(28, "#c8a84e", 0.2),
+    makeFilledArch(540, 220, 480, 370, "#8a3a5a", 0.04),
+    makeIslamicArch(540, 220, 460, 350, "#c8a84e", 0.25),
+    ...makeMedallion(540, 270, 40, "#c8a84e"),
+    makeText("بِسْمِ ٱللَّهِ", {
+      top: 160, fontSize: 50, fontFamily: "Amiri", fill: "#c8a84e", opacity: 0.6,
+    }),
+    makeText("وَلَقَدْ يَسَّرْنَا ٱلْقُرْآنَ لِلذِّكْرِ", {
+      top: 430, fontSize: 38, fontFamily: "Amiri", fill: "#c8a84e",
+    }),
+    makeLine({ top: 490, width: 280, fill: "#c8a84e", opacity: 0.3 }),
+    makeText("And We have certainly made\nthe Quran easy to remember", {
+      top: 560, fontSize: 24, fontFamily: "Poppins", fill: "#b07090",
+      lineHeight: 1.5,
+    }),
+    makeText("فَهَلْ مِن مُّدَّكِرٍ", {
+      top: 650, fontSize: 35, fontFamily: "Amiri", fill: "#c8a84e", opacity: 0.5,
+    }),
+    makeText("So is there any who will remember?", {
+      top: 710, fontSize: 18, fontFamily: "Poppins", fill: "#907080",
+      fontStyle: "italic",
+    }),
+    makeText("— Surah Al-Qamar, 54:17", {
+      top: 750, fontSize: 13, fontFamily: "Poppins", fill: "#705060",
+    }),
+    ...makeCornerStars(44, 8, "#c8a84e", 8, 0.2),
+    makeIslamicBorder(840, "#c8a84e", 0.1),
+  ]);
+}
+
+export function buildSultanateGoldHadithTemplate() {
+  return wrap([
+    makeArtboard("#0f0a00"),
+    makeRect({ width: 1080, height: 1080, fill: "#1a1400", stroke: "", opacity: 0.3 }),
+    makeFrame(25, "#c8a84e", 3, 0.35),
+    makeFrame(42, "#c8a84e", 1.5, 0.15),
+    makeFrame(56, "#8a7a2a", 0.5, 0.08),
+    ...makeArabesqueCorners(25, "#c8a84e", 0.3),
+    makeCircle({ top: 300, radius: 200, fill: "", stroke: "#c8a84e", strokeWidth: 2, opacity: 0.08 }),
+    makeCircle({ top: 300, radius: 150, fill: "", stroke: "#c8a84e", strokeWidth: 1, opacity: 0.1 }),
+    ...makeMedallion(540, 300, 55, "#c8a84e"),
+    makeText("ﷺ", {
+      top: 170, fontSize: 50, fontFamily: "Amiri", fill: "#c8a84e", opacity: 0.4,
+    }),
+    makeText("إِنَّمَا الأَعْمَالُ بِالنِّيَّاتِ", {
+      top: 440, fontSize: 48, fontFamily: "Amiri", fill: "#c8a84e",
+    }),
+    makeLine({ top: 500, width: 320, fill: "#c8a84e", opacity: 0.4 }),
+    makeText("Actions are judged\nby their intentions", {
+      top: 570, fontSize: 28, fontFamily: "Playfair Display", fill: "#e0d0a0",
+      lineHeight: 1.5, fontWeight: "bold",
+    }),
+    makeText("And every person will get\nonly what they intended", {
+      top: 670, fontSize: 20, fontFamily: "Poppins", fill: "#8a8050",
+      lineHeight: 1.5, fontStyle: "italic",
+    }),
+    makeText("— Sahih al-Bukhari & Muslim", {
+      top: 740, fontSize: 14, fontFamily: "Poppins", fill: "#6a6040",
+    }),
+    ...makeCornerDiamonds(42, 14, "#c8a84e"),
+    ...makeCornerStars(56, 6, "#8a7a2a", 6, 0.15),
+    makeIslamicBorder(830, "#c8a84e", 0.12),
+  ]);
+}
+
+export function buildArabianNightShabMerajTemplate() {
+  return wrap([
+    makeArtboard("#030510"),
+    makeRect({ width: 1080, height: 1080, fill: "#0a0820", stroke: "", opacity: 0.3 }),
+    makeFrame(30, "#c8a84e", 2, 0.2),
+    ...makeArabesqueCorners(30, "#c8a84e", 0.2),
+    ...makeStarField(60, "#c8a84e", { x1: 50, x2: 1030, y1: 40, y2: 600 }),
+    makeCrescentMoon(540, 150, 70, "#c8a84e", 0.45),
+    // Ascending light beam
+    makeRect({ top: 540, width: 3, height: 600, fill: "#c8a84e", stroke: "", opacity: 0.08 }),
+    makeRect({ top: 540, width: 60, height: 700, fill: "#c8a84e", stroke: "", opacity: 0.02 }),
+    makeText("الإسراء والمعراج", {
+      top: 380, fontSize: 70, fontFamily: "Amiri", fill: "#c8a84e",
+    }),
+    makeText("THE NIGHT JOURNEY", {
+      top: 480, fontSize: 38, fontFamily: "Playfair Display", fill: "#a0b0e0",
+      fontWeight: "bold", charSpacing: 350,
+    }),
+    makeLine({ top: 540, width: 300, fill: "#c8a84e", opacity: 0.3 }),
+    makeText("سُبْحَـٰنَ ٱلَّذِىٓ أَسْرَىٰ بِعَبْدِهِۦ لَيْلًا", {
+      top: 620, fontSize: 26, fontFamily: "Amiri", fill: "#c8a84e", opacity: 0.5,
+    }),
+    makeText("Glory be to the One Who took\nHis servant on a night journey", {
+      top: 700, fontSize: 20, fontFamily: "Poppins", fill: "#7080b0",
+      lineHeight: 1.5, fontStyle: "italic",
+    }),
+    makeText("— Surah Al-Isra, 17:1", {
+      top: 760, fontSize: 13, fontFamily: "Poppins", fill: "#506080",
+    }),
+    ...makeCornerDots(45, 4, "#c8a84e"),
+    makeIslamicBorder(850, "#c8a84e", 0.1),
+  ]);
+}
+
+export function buildMamlukTurquoiseNewYearTemplate() {
+  return wrap([
+    makeArtboard("#051a1a"),
+    makeFrame(30, "#c8a84e", 2, 0.25),
+    makeFrame(48, "#2a8a8a", 1, 0.1),
+    ...makeArabesqueCorners(30, "#c8a84e", 0.2),
+    makeCircle({ top: 540, radius: 300, fill: "", stroke: "#2a8a8a", strokeWidth: 1, opacity: 0.05 }),
+    makeCircle({ top: 540, radius: 240, fill: "", stroke: "#c8a84e", strokeWidth: 1, opacity: 0.06 }),
+    makeCrescentMoon(540, 200, 55, "#c8a84e", 0.4),
+    ...makeStarField(15, "#c8a84e", { x1: 100, x2: 980, y1: 60, y2: 300 }),
+    makeText("١٤٤٧", {
+      top: 370, fontSize: 100, fontFamily: "Amiri", fill: "#c8a84e",
+      fontWeight: "bold",
+    }),
+    makeText("HIJRI NEW YEAR", {
+      top: 490, fontSize: 40, fontFamily: "Playfair Display", fill: "#80c0c0",
+      fontWeight: "bold", charSpacing: 350,
+    }),
+    makeLine({ top: 550, width: 300, fill: "#c8a84e", opacity: 0.3 }),
+    makeText("A new beginning,\na renewed faith, a fresh start", {
+      top: 640, fontSize: 22, fontFamily: "Poppins", fill: "#5a9a9a",
+      lineHeight: 1.5, fontStyle: "italic",
+    }),
+    ...makeCornerStars(48, 8, "#c8a84e", 6, 0.2),
+    makeIslamicBorder(830, "#c8a84e", 0.12),
+  ]);
+}
+
+export function buildGoldenDomeDuaTemplate() {
+  return wrap([
+    makeArtboard("#0a0a05"),
+    makeFrame(28, "#c8a84e", 2.5, 0.3),
+    makeFrame(44, "#c8a84e", 1, 0.1),
+    ...makeArabesqueCorners(28, "#c8a84e", 0.25),
+    makeDomeShape(540, 170, 500, 200, "#c8a84e", 0.04),
+    makeDomeShape(540, 170, 450, 180, "#c8a84e", 0.02),
+    ...makeMedallion(540, 220, 50, "#c8a84e"),
+    makeText("رَبَّنَا ءَاتِنَا فِى ٱلدُّنْيَا حَسَنَةً", {
+      top: 400, fontSize: 36, fontFamily: "Amiri", fill: "#c8a84e",
+    }),
+    makeText("وَفِى ٱلْـَٔاخِرَةِ حَسَنَةً وَقِنَا عَذَابَ ٱلنَّارِ", {
+      top: 460, fontSize: 32, fontFamily: "Amiri", fill: "#c8a84e", opacity: 0.8,
+    }),
+    makeLine({ top: 520, width: 350, fill: "#c8a84e", opacity: 0.4 }),
+    makeText("Our Lord, give us good in this world\nand good in the Hereafter,\nand save us from the Fire", {
+      top: 620, fontSize: 22, fontFamily: "Poppins", fill: "#8a8050",
+      lineHeight: 1.6,
+    }),
+    makeText("— Surah Al-Baqarah, 2:201", {
+      top: 710, fontSize: 14, fontFamily: "Poppins", fill: "#6a6040",
+    }),
+    ...makeCornerDiamonds(44, 12, "#c8a84e"),
+    makeIslamicBorder(820, "#c8a84e", 0.12),
+  ]);
+}
+
+export function buildArabianTealGeneralTemplate() {
+  return wrap([
+    makeArtboard("#0a1420"),
+    makeFrame(30, "#c8a84e", 2, 0.2),
+    makeFrame(48, "#2a7a9a", 1, 0.08),
+    ...makeArabesqueCorners(30, "#c8a84e", 0.2),
+    makeFilledArch(540, 240, 520, 400, "#2a7a9a", 0.04),
+    makeIslamicArch(540, 240, 500, 380, "#c8a84e", 0.2),
+    ...makeMedallion(540, 300, 45, "#c8a84e"),
+    makeText("ٱللَّهُ أَكْبَرُ", {
+      top: 440, fontSize: 70, fontFamily: "Amiri", fill: "#c8a84e",
+    }),
+    makeText("ALLAHU AKBAR", {
+      top: 540, fontSize: 35, fontFamily: "Playfair Display", fill: "#80b8d0",
+      fontWeight: "bold", charSpacing: 400,
+    }),
+    makeLine({ top: 600, width: 280, fill: "#c8a84e", opacity: 0.3 }),
+    makeText("Allah is the Greatest\nIn every moment, in every breath", {
+      top: 680, fontSize: 22, fontFamily: "Poppins", fill: "#5a8aa0",
+      lineHeight: 1.5, fontStyle: "italic",
+    }),
+    ...makeCornerStars(48, 8, "#c8a84e", 5, 0.2),
+    makeIslamicBorder(850, "#c8a84e", 0.1),
+  ]);
+}
+
+export function buildAbbasidCalligraphyEidTemplate() {
+  return wrap([
+    makeArtboard("#0a0a0a"),
+    makeRect({ width: 1080, height: 1080, fill: "#141414", stroke: "", opacity: 0.3 }),
+    makeFrame(25, "#c8a84e", 3, 0.35),
+    makeFrame(40, "#c8a84e", 1.5, 0.18),
+    ...makeArabesqueCorners(25, "#c8a84e", 0.3),
+    // Multiple concentric geometric shapes
+    makeCircle({ radius: 300, fill: "", stroke: "#c8a84e", strokeWidth: 0.5, opacity: 0.04 }),
+    makeCircle({ radius: 250, fill: "", stroke: "#c8a84e", strokeWidth: 0.5, opacity: 0.05 }),
+    makeCircle({ radius: 200, fill: "", stroke: "#c8a84e", strokeWidth: 0.5, opacity: 0.06 }),
+    makeRect({ width: 420, height: 420, fill: "", stroke: "#c8a84e", strokeWidth: 0.5, opacity: 0.04, angle: 45 }),
+    makeRect({ width: 340, height: 340, fill: "", stroke: "#c8a84e", strokeWidth: 0.5, opacity: 0.05, angle: 45 }),
+    ...makeMedallion(540, 540, 70, "#c8a84e"),
+    makeText("عيد مبارك", {
+      top: 360, fontSize: 95, fontFamily: "Amiri", fill: "#c8a84e",
+    }),
+    makeText("EID", {
+      top: 540, fontSize: 130, fontFamily: "Playfair Display", fill: "#ffffff",
+      fontWeight: "bold", charSpacing: 600, opacity: 0.07,
+    }),
+    makeText("MUBARAK", {
+      top: 680, fontSize: 50, fontFamily: "Poppins", fill: "#c8a84e",
+      fontWeight: "300", charSpacing: 600,
+    }),
+    makeLine({ top: 740, width: 400, fill: "#c8a84e", opacity: 0.3 }),
+    ...makeHorizontalDots(746, 11, 20, "#c8a84e", 0.25),
+    makeText("Taqabbal Allahu minna wa minkum", {
+      top: 800, fontSize: 18, fontFamily: "Poppins", fill: "#8a7a50",
+      fontStyle: "italic",
+    }),
+    ...makeCornerDiamonds(40, 14, "#c8a84e"),
+    makeIslamicBorder(900, "#c8a84e", 0.1),
+  ]);
+}
+
+export function buildArabianMidnightQadrTemplate() {
+  return wrap([
+    makeArtboard("#020208"),
+    makeFrame(28, "#c8a84e", 2, 0.25),
+    makeFrame(46, "#2a2a6a", 1, 0.08),
+    ...makeArabesqueCorners(28, "#c8a84e", 0.2),
+    ...makeStarField(80, "#c8a84e", { x1: 40, x2: 1040, y1: 30, y2: 500 }),
+    makeCrescentMoon(540, 130, 80, "#c8a84e", 0.5),
+    makeCircle({ top: 130, radius: 120, fill: "#c8a84e", stroke: "", opacity: 0.02 }),
+    makeText("ليلة القدر", {
+      top: 350, fontSize: 100, fontFamily: "Amiri", fill: "#c8a84e",
+    }),
+    makeText("THE NIGHT OF DECREE", {
+      top: 470, fontSize: 32, fontFamily: "Playfair Display", fill: "#8080c0",
+      fontWeight: "bold", charSpacing: 300,
+    }),
+    makeLine({ top: 530, width: 350, fill: "#c8a84e", opacity: 0.35 }),
+    makeText("إِنَّآ أَنزَلْنَـٰهُ فِى لَيْلَةِ ٱلْقَدْرِ", {
+      top: 610, fontSize: 35, fontFamily: "Amiri", fill: "#c8a84e", opacity: 0.6,
+    }),
+    makeText("Indeed, We sent it down\non the Night of Decree", {
+      top: 690, fontSize: 22, fontFamily: "Poppins", fill: "#6a6a9a",
+      lineHeight: 1.5, fontStyle: "italic",
+    }),
+    makeText("— Surah Al-Qadr, 97:1", {
+      top: 750, fontSize: 14, fontFamily: "Poppins", fill: "#4a4a7a",
+    }),
+    ...makeCornerStars(46, 8, "#c8a84e", 5, 0.2),
+    makeIslamicBorder(840, "#c8a84e", 0.1),
+  ]);
+}
+
+export function buildSamarkandArchMiladTemplate() {
+  return wrap([
+    makeArtboard("#0a1a0a"),
+    makeFrame(28, "#c8a84e", 2.5, 0.3),
+    makeFrame(44, "#1a6b4a", 1.5, 0.12),
+    ...makeArabesqueCorners(28, "#c8a84e", 0.25),
+    // Triple arch
+    makeFilledArch(350, 200, 320, 280, "#1a6b4a", 0.04),
+    makeIslamicArch(350, 200, 300, 260, "#c8a84e", 0.15),
+    makeFilledArch(540, 180, 380, 320, "#1a6b4a", 0.05),
+    makeIslamicArch(540, 180, 360, 300, "#c8a84e", 0.25),
+    makeFilledArch(730, 200, 320, 280, "#1a6b4a", 0.04),
+    makeIslamicArch(730, 200, 300, 260, "#c8a84e", 0.15),
+    ...makeMedallion(540, 230, 40, "#c8a84e"),
+    makeText("ﷺ", {
+      top: 160, fontSize: 40, fontFamily: "Amiri", fill: "#c8a84e", opacity: 0.5,
+    }),
+    makeText("MILAD-UN-NABI", {
+      top: 430, fontSize: 50, fontFamily: "Playfair Display", fill: "#c8a84e",
+      fontWeight: "bold", charSpacing: 300,
+    }),
+    makeText("مولد النبي الشريف", {
+      top: 520, fontSize: 45, fontFamily: "Amiri", fill: "#4a9a4a",
+    }),
+    makeLine({ top: 590, width: 300, fill: "#c8a84e", opacity: 0.3 }),
+    makeText("وَإِنَّكَ لَعَلَىٰ خُلُقٍ عَظِيمٍ", {
+      top: 660, fontSize: 30, fontFamily: "Amiri", fill: "#c8a84e", opacity: 0.5,
+    }),
+    makeText("And indeed, you are of a\ngreat moral character", {
+      top: 740, fontSize: 20, fontFamily: "Poppins", fill: "#6a9a6a",
+      lineHeight: 1.5, fontStyle: "italic",
+    }),
+    makeText("— Surah Al-Qalam, 68:4", {
+      top: 800, fontSize: 13, fontFamily: "Poppins", fill: "#4a7a4a",
+    }),
+    ...makeCornerDiamonds(44, 12, "#c8a84e"),
+    makeIslamicBorder(870, "#c8a84e", 0.1),
+  ]);
+}
+
+export function buildArabianForgivenessBaratTemplate() {
+  return wrap([
+    makeArtboard("#080510"),
+    makeFrame(30, "#c8a84e", 2, 0.2),
+    makeFrame(48, "#4a2a6a", 1, 0.08),
+    ...makeArabesqueCorners(30, "#c8a84e", 0.2),
+    ...makeStarField(50, "#c8a84e", { x1: 50, x2: 1030, y1: 40, y2: 500 }),
+    makeCrescentMoon(540, 160, 65, "#c8a84e", 0.45),
+    makeCircle({ top: 160, radius: 100, fill: "#c8a84e", stroke: "", opacity: 0.02 }),
+    makeText("لَيْلَةُ الْبَرَاءَةِ", {
+      top: 380, fontSize: 80, fontFamily: "Amiri", fill: "#c8a84e",
+    }),
+    makeText("NIGHT OF SALVATION", {
+      top: 490, fontSize: 35, fontFamily: "Playfair Display", fill: "#b090d0",
+      fontWeight: "bold", charSpacing: 300,
+    }),
+    makeLine({ top: 550, width: 320, fill: "#c8a84e", opacity: 0.3 }),
+    makeText("Seek forgiveness on this\nblessed night, for Allah descends\nto the lowest heaven", {
+      top: 650, fontSize: 20, fontFamily: "Poppins", fill: "#8070a0",
+      lineHeight: 1.6, fontStyle: "italic",
+    }),
+    ...makeCornerStars(48, 8, "#c8a84e", 5, 0.2),
+    ...makeCornerDots(30, 5, "#c8a84e"),
+    makeIslamicBorder(830, "#c8a84e", 0.1),
+  ]);
+}

@@ -51,7 +51,6 @@ const EditorLeftSidebar = React.memo(() => {
 
   const handleTabClick = useCallback(
     (tabId) => {
-      // Debounce rapid clicks (within 150ms) to prevent toggle-off on fast switching
       const now = Date.now();
       if (now - lastClickRef.current < 150) return;
       lastClickRef.current = now;
@@ -71,7 +70,7 @@ const EditorLeftSidebar = React.memo(() => {
         originY: "center",
         fontFamily: "Poppins",
         fontSize: 24,
-        fill: "#d4a843",
+        fill: "#c8a84e",
       });
       canvas.add(text);
       canvas.setActiveObject(text);
@@ -86,8 +85,8 @@ const EditorLeftSidebar = React.memo(() => {
 
   return (
     <div className="flex h-full shrink-0">
-      {/* Icon Rail */}
-      <div className="w-14 bg-sidebar border-r border-sidebar-border flex flex-col items-center py-3 gap-1 shrink-0 relative">
+      {/* Icon Rail — Arabian themed */}
+      <div className="w-14 parchment-card border-r border-sidebar-border flex flex-col items-center py-3 gap-1 shrink-0 relative">
         {iconRailItems.map((item) => {
           const Icon = item.icon;
           const isActive = leftSidebarTab === item.id;
@@ -99,8 +98,8 @@ const EditorLeftSidebar = React.memo(() => {
                   size="icon"
                   className={`h-10 w-10 rounded-lg transition-colors ${
                     isActive
-                      ? "bg-primary/10 text-primary"
-                      : "text-muted-foreground hover:text-foreground"
+                      ? "bg-secondary/15 text-secondary"
+                      : "text-muted-foreground hover:text-foreground hover:bg-secondary/5"
                   }`}
                   onClick={() => handleTabClick(item.id)}
                 >
@@ -112,11 +111,11 @@ const EditorLeftSidebar = React.memo(() => {
           );
         })}
 
-        {/* Active indicator - positioned in the rail, outside buttons */}
+        {/* Active indicator */}
         {leftSidebarTab && (
           <motion.div
             layoutId="sidebar-indicator"
-            className="absolute left-0 w-[3px] h-5 bg-primary rounded-r-full"
+            className="absolute left-0 w-[3px] h-5 bg-secondary rounded-r-full"
             style={{
               top: `${12 + iconRailItems.findIndex((i) => i.id === leftSidebarTab) * 44 + 10}px`,
             }}
@@ -131,7 +130,7 @@ const EditorLeftSidebar = React.memo(() => {
             <Button
               variant="ghost"
               size="icon"
-              className="h-10 w-10 rounded-lg text-muted-foreground hover:text-foreground"
+              className="h-10 w-10 rounded-lg text-muted-foreground hover:text-foreground hover:bg-secondary/5"
               onClick={addText}
             >
               <Type className="h-5 w-5" />
@@ -141,20 +140,21 @@ const EditorLeftSidebar = React.memo(() => {
         </Tooltip>
       </div>
 
-      {/* Content Panel - no AnimatePresence, just CSS transition */}
+      {/* Content Panel */}
       <div
         className="bg-card border-r border-sidebar-border flex flex-col overflow-hidden transition-[width] duration-200 ease-out"
         style={{ width: isPanelOpen ? 240 : 0 }}
       >
         <div className="w-60 flex flex-col h-full">
-          <div className="px-3 py-2 border-b border-border shrink-0">
-            <h3 className="text-xs font-semibold text-muted-foreground uppercase tracking-wider whitespace-nowrap">
+          <div className="px-3 py-2 border-b border-border shrink-0 relative">
+            <h3 className="text-xs font-semibold text-secondary uppercase tracking-wider whitespace-nowrap">
               {leftSidebarTab === "templates" && "Templates"}
               {leftSidebarTab === "elements" && "Islamic Elements"}
               {leftSidebarTab === "illustrations" && "Illustrations"}
               {leftSidebarTab === "text" && "Greetings"}
               {leftSidebarTab === "images" && "Upload Image"}
             </h3>
+            <div className="absolute bottom-0 left-3 right-3 h-px bg-gradient-to-r from-transparent via-secondary/30 to-transparent" />
           </div>
 
           <ScrollArea className="flex-1">

@@ -10,57 +10,19 @@
   height: 100% !important;
 }
 
-/* Dark scrollbar theming */
-.dark ::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
-}
-
-.dark ::-webkit-scrollbar-track {
-  background: hsl(160 14% 10%);
-}
-
-.dark ::-webkit-scrollbar-thumb {
-  background: hsl(160 14% 22%);
-  border-radius: 3px;
-}
-
-.dark ::-webkit-scrollbar-thumb:hover {
-  background: hsl(160 14% 30%);
-}
-
-/* Light mode scrollbar */
-::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
-}
-
-::-webkit-scrollbar-track {
-  background: hsl(40 10% 94%);
-}
-
-::-webkit-scrollbar-thumb {
-  background: hsl(40 10% 82%);
-  border-radius: 3px;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: hsl(40 10% 72%);
-}
-
 /* Transition base */
 .transition-sidebar {
   transition: width 200ms ease-out, transform 200ms ease-out, opacity 200ms ease-out;
 }
 
-/* Selection styling */
+/* Selection styling - Arabian gold */
 ::selection {
-  background: hsl(45 90% 50% / 0.3);
+  background: hsl(40 85% 52% / 0.3);
   color: inherit;
 }
 
-/* Focus ring override for Eid gold theme */
+/* Focus ring override */
 *:focus-visible {
-  outline: 2px solid hsl(45 90% 50% / 0.5);
+  outline: 2px solid hsl(40 85% 52% / 0.5);
   outline-offset: 2px;
 }

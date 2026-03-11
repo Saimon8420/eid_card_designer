@@ -1526,4 +1526,354 @@ export const islamicAssets = [
     category: "illustrations",
     svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 120" fill="currentColor"><rect x="5" y="5" width="170" height="110" rx="4" fill="none" stroke="currentColor" stroke-width="2.5"/><rect x="12" y="12" width="156" height="96" rx="2" fill="none" stroke="currentColor" stroke-width="1" opacity="0.3"/><path d="M5 30h8v-17h17v-8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M175 30h-8v-17h-17v-8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 90h8v17h17v8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M175 90h-8v17h-17v8" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="90" cy="10" r="4" fill="none" stroke="currentColor" stroke-width="1" opacity="0.4"/><circle cx="90" cy="110" r="4" fill="none" stroke="currentColor" stroke-width="1" opacity="0.4"/><rect x="30" y="40" width="120" height="1" opacity="0.1"/><rect x="30" y="55" width="120" height="1" opacity="0.1"/><rect x="30" y="70" width="120" height="1" opacity="0.1"/><rect x="30" y="85" width="100" height="1" opacity="0.1"/></svg>`,
   },
+
+  // ============================================================
+  // --- NEW: HANGING LANTERNS ---
+  // ============================================================
+  {
+    id: "lantern-hanging-ornate",
+    name: "Ornate Hanging Lantern",
+    category: "lanterns",
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 120" fill="currentColor"><line x1="30" y1="0" x2="30" y2="20" stroke="currentColor" stroke-width="1.5" opacity="0.4"/><path d="M22 20h16l2 5H20z" opacity="0.6"/><path d="M20 25Q18 50 22 70h16Q26 50 24 25z" fill="currentColor" opacity="0.15" stroke="currentColor" stroke-width="0.8"/><ellipse cx="30" cy="47" rx="5" ry="15" fill="currentColor" opacity="0.08"/><path d="M22 70h16l-3 8h-10z" opacity="0.5"/><circle cx="30" cy="82" r="3" opacity="0.3"/></svg>`,
+  },
+  {
+    id: "lantern-moroccan",
+    name: "Moroccan Lantern",
+    category: "lanterns",
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 100" fill="currentColor"><line x1="30" y1="0" x2="30" y2="15" stroke="currentColor" stroke-width="1.5" opacity="0.4"/><circle cx="30" cy="17" r="3" opacity="0.5"/><path d="M20 20h20v5l5 15v20l-5 15v5H20v-5l-5-15V40l5-15z" fill="currentColor" opacity="0.12" stroke="currentColor" stroke-width="1"/><rect x="25" y="35" width="10" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="0.5" opacity="0.3"/><rect x="25" y="50" width="10" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="0.5" opacity="0.3"/><path d="M26 80h8l-2 5h-4z" opacity="0.4"/></svg>`,
+  },
+  {
+    id: "lantern-trio",
+    name: "Triple Hanging Lanterns",
+    category: "lanterns",
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 100" fill="currentColor"><g opacity="0.8"><line x1="25" y1="0" x2="25" y2="15" stroke="currentColor" stroke-width="1"/><path d="M18 15h14l2 4H16z" opacity="0.5"/><path d="M16 19Q14 38 18 52h14Q24 38 22 19z" opacity="0.12" stroke="currentColor" stroke-width="0.6"/><path d="M18 52h14l-2 5h-10z" opacity="0.4"/></g><g><line x1="60" y1="0" x2="60" y2="10" stroke="currentColor" stroke-width="1.5"/><path d="M50 10h20l3 5H47z" opacity="0.5"/><path d="M47 15Q44 42 50 62h20Q66 42 63 15z" opacity="0.15" stroke="currentColor" stroke-width="0.8"/><path d="M50 62h20l-4 6h-12z" opacity="0.4"/><circle cx="60" cy="72" r="2.5" opacity="0.3"/></g><g opacity="0.8"><line x1="95" y1="0" x2="95" y2="18" stroke="currentColor" stroke-width="1"/><path d="M88 18h14l2 4H86z" opacity="0.5"/><path d="M86 22Q84 40 88 54h14Q94 40 92 22z" opacity="0.12" stroke="currentColor" stroke-width="0.6"/><path d="M88 54h14l-2 5h-10z" opacity="0.4"/></g></svg>`,
+  },
+
+  // ============================================================
+  // --- NEW: HORSESHOE ARCHES ---
+  // ============================================================
+  {
+    id: "arch-horseshoe",
+    name: "Horseshoe Arch",
+    category: "frames",
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 120" fill="currentColor"><path d="M10 120V50c0-25 15-42 40-42s40 17 40 42v70" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M18 120V52c0-20 12-35 32-35s32 15 32 35v68" fill="none" stroke="currentColor" stroke-width="1" opacity="0.3"/><circle cx="50" cy="40" r="8" fill="none" stroke="currentColor" stroke-width="1" opacity="0.2"/></svg>`,
+  },
+  {
+    id: "arch-pointed",
+    name: "Pointed Islamic Arch",
+    category: "frames",
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 130" fill="currentColor"><path d="M10 130V60C10 30 30 5 50 5S90 30 90 60v70" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M20 130V62C20 35 33 12 50 12S80 35 80 62v68" fill="none" stroke="currentColor" stroke-width="1" opacity="0.3"/><circle cx="50" cy="35" r="6" fill="none" stroke="currentColor" stroke-width="0.8" opacity="0.25"/></svg>`,
+  },
+  {
+    id: "arch-triple",
+    name: "Triple Arch Colonnade",
+    category: "frames",
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 100" fill="currentColor"><rect x="0" y="0" width="180" height="8" opacity="0.4"/><rect x="0" y="92" width="180" height="8" opacity="0.4"/><rect x="5" y="8" width="6" height="84" opacity="0.5"/><rect x="55" y="8" width="6" height="84" opacity="0.5"/><rect x="119" y="8" width="6" height="84" opacity="0.5"/><rect x="169" y="8" width="6" height="84" opacity="0.5"/><path d="M11 8v45c0 12 8 20 22 20s22-8 22-20V8" fill="none" stroke="currentColor" stroke-width="1.5" opacity="0.6"/><path d="M61 8v45c0 12 14 20 28 20s28-8 28-20V8" fill="none" stroke="currentColor" stroke-width="1.5" opacity="0.6"/><path d="M125 8v45c0 12 8 20 22 20s22-8 22-20V8" fill="none" stroke="currentColor" stroke-width="1.5" opacity="0.6"/></svg>`,
+  },
+
+  // ============================================================
+  // --- NEW: MOSQUE SKYLINES ---
+  // ============================================================
+  {
+    id: "skyline-mosque-panorama",
+    name: "Mosque Panorama Skyline",
+    category: "mosques",
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 60" fill="currentColor"><path d="M0 60V45h12v-5l5-4 5 4v5h10V35l3-2 3-8 3 8 3 2v10h8V30l8-6 8 6v15h15V25l3-3 8-15 8 15 3 3v20h12V35l5-4 5 4v10h20V30l6-5 6 5v15h8V35l3-2 6-12 6 12 3 2v10h18V30l5-3 5 3v15h15V35l4-3 8-12 8 12 4 3v10h10v15H0z" opacity="0.8"/></svg>`,
+  },
+  {
+    id: "skyline-minaret-pair",
+    name: "Minaret Pair with Dome",
+    category: "mosques",
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 120" fill="currentColor"><rect x="10" y="30" width="10" height="90" opacity="0.6"/><path d="M8 30l7-20 7 20z" opacity="0.7"/><circle cx="15" cy="12" r="2" opacity="0.5"/><rect x="120" y="30" width="10" height="90" opacity="0.6"/><path d="M118 30l7-20 7 20z" opacity="0.7"/><circle cx="125" cy="12" r="2" opacity="0.5"/><path d="M30 120V70c0-30 25-50 40-50s40 20 40 50v50z" opacity="0.4"/><path d="M40 120V75c0-25 18-40 30-40s30 15 30 40v45z" fill="none" stroke="currentColor" stroke-width="1.5" opacity="0.6"/></svg>`,
+  },
+
+  // ============================================================
+  // --- NEW: ARABESQUE CORNERS ---
+  // ============================================================
+  {
+    id: "corner-arabesque-floral",
+    name: "Floral Arabesque Corner",
+    category: "ornaments",
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" fill="currentColor"><path d="M0 0Q25 5 40 25Q55 5 80 0" fill="none" stroke="currentColor" stroke-width="1.5" opacity="0.5"/><path d="M0 0Q5 25 25 40Q5 55 0 80" fill="none" stroke="currentColor" stroke-width="1.5" opacity="0.5"/><circle cx="20" cy="20" r="8" fill="none" stroke="currentColor" stroke-width="1" opacity="0.3"/><circle cx="20" cy="20" r="3" opacity="0.15"/></svg>`,
+  },
+  {
+    id: "corner-geometric",
+    name: "Geometric Corner",
+    category: "ornaments",
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 60" fill="currentColor"><path d="M0 0h60" stroke="currentColor" stroke-width="2" opacity="0.4"/><path d="M0 0v60" stroke="currentColor" stroke-width="2" opacity="0.4"/><rect x="3" y="3" width="12" height="12" transform="rotate(45 9 9)" opacity="0.3"/><rect x="20" y="3" width="6" height="6" transform="rotate(45 23 6)" opacity="0.2"/><rect x="3" y="20" width="6" height="6" transform="rotate(45 6 23)" opacity="0.2"/></svg>`,
+  },
+
+  // ============================================================
+  // --- NEW: 8-POINTED STAR VARIATIONS ---
+  // ============================================================
+  {
+    id: "star-8point-geometric",
+    name: "Geometric 8-Point Star",
+    category: "stars",
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="currentColor"><rect x="22" y="22" width="56" height="56" transform="rotate(45 50 50)" fill="none" stroke="currentColor" stroke-width="2"/><rect x="22" y="22" width="56" height="56" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="50" cy="50" r="20" fill="none" stroke="currentColor" stroke-width="1.5" opacity="0.4"/><circle cx="50" cy="50" r="10" fill="none" stroke="currentColor" stroke-width="1" opacity="0.25"/><circle cx="50" cy="50" r="4" opacity="0.2"/></svg>`,
+  },
+  {
+    id: "star-hexagram",
+    name: "Hexagram Star",
+    category: "stars",
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="currentColor"><polygon points="50,10 78,75 22,75" fill="none" stroke="currentColor" stroke-width="2" opacity="0.7"/><polygon points="50,90 22,25 78,25" fill="none" stroke="currentColor" stroke-width="2" opacity="0.7"/><circle cx="50" cy="50" r="15" fill="none" stroke="currentColor" stroke-width="1" opacity="0.3"/><circle cx="50" cy="50" r="5" opacity="0.15"/></svg>`,
+  },
+
+  // ============================================================
+  // --- NEW: ORNAMENTAL DIVIDERS ---
+  // ============================================================
+  {
+    id: "divider-arabesque",
+    name: "Arabesque Divider",
+    category: "borders",
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 30" fill="currentColor"><line x1="0" y1="15" x2="75" y2="15" stroke="currentColor" stroke-width="1" opacity="0.3"/><line x1="125" y1="15" x2="200" y2="15" stroke="currentColor" stroke-width="1" opacity="0.3"/><path d="M100 0L108 7.5 115 5 112 12.5 120 15 112 17.5 115 25 108 22.5 100 30 92 22.5 85 25 88 17.5 80 15 88 12.5 85 5 92 7.5z" opacity="0.6"/><circle cx="100" cy="15" r="4" fill="none" stroke="currentColor" stroke-width="0.5" opacity="0.3"/><circle cx="65" cy="15" r="2" opacity="0.2"/><circle cx="135" cy="15" r="2" opacity="0.2"/></svg>`,
+  },
+  {
+    id: "divider-gold-ornate",
+    name: "Gold Ornate Divider",
+    category: "borders",
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 20" fill="currentColor"><line x1="0" y1="10" x2="200" y2="10" stroke="currentColor" stroke-width="0.5" opacity="0.25"/><circle cx="100" cy="10" r="6" fill="none" stroke="currentColor" stroke-width="1" opacity="0.5"/><rect x="96" y="6" width="8" height="8" transform="rotate(45 100 10)" fill="none" stroke="currentColor" stroke-width="0.5" opacity="0.3"/><circle cx="100" cy="10" r="2" opacity="0.3"/><rect x="8" y="8" width="4" height="4" transform="rotate(45 10 10)" opacity="0.25"/><rect x="188" y="8" width="4" height="4" transform="rotate(45 190 10)" opacity="0.25"/></svg>`,
+  },
+  {
+    id: "divider-floral-vine",
+    name: "Floral Vine Divider",
+    category: "borders",
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 30" fill="currentColor"><path d="M0 15Q25 5 50 15Q75 25 100 15Q125 5 150 15Q175 25 200 15" fill="none" stroke="currentColor" stroke-width="1" opacity="0.4"/><circle cx="50" cy="11" r="3" opacity="0.2"/><circle cx="100" cy="15" r="4" opacity="0.25"/><circle cx="150" cy="11" r="3" opacity="0.2"/></svg>`,
+  },
+
+  // ============================================================
+  // --- NEW: GEOMETRIC TILES ---
+  // ============================================================
+  {
+    id: "tile-tessellation",
+    name: "Tessellation Tile",
+    category: "patterns",
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="currentColor"><rect x="2" y="2" width="96" height="96" fill="none" stroke="currentColor" stroke-width="2"/><path d="M50 2L98 50L50 98L2 50z" fill="none" stroke="currentColor" stroke-width="1.5" opacity="0.5"/><circle cx="50" cy="50" r="20" fill="none" stroke="currentColor" stroke-width="1" opacity="0.3"/><path d="M30 50L50 30L70 50L50 70z" fill="none" stroke="currentColor" stroke-width="1" opacity="0.4"/><circle cx="50" cy="50" r="8" fill="none" stroke="currentColor" stroke-width="0.8" opacity="0.25"/></svg>`,
+  },
+  {
+    id: "tile-muqarnas",
+    name: "Muqarnas Pattern",
+    category: "patterns",
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="currentColor"><path d="M0 50L25 25L50 0L75 25L100 50L75 75L50 100L25 75z" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M25 25L50 50L25 75" fill="none" stroke="currentColor" stroke-width="1" opacity="0.4"/><path d="M75 25L50 50L75 75" fill="none" stroke="currentColor" stroke-width="1" opacity="0.4"/><circle cx="50" cy="50" r="6" fill="none" stroke="currentColor" stroke-width="0.8" opacity="0.3"/></svg>`,
+  },
+
+  // ============================================================
+  // --- NEW: PRAYER-RELATED ---
+  // ============================================================
+  {
+    id: "prayer-mat-design",
+    name: "Prayer Mat",
+    category: "illustrations",
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 130" fill="currentColor"><rect x="5" y="10" width="90" height="110" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><rect x="10" y="15" width="80" height="100" rx="1" fill="none" stroke="currentColor" stroke-width="1" opacity="0.3"/><path d="M20 15v40c0 15 12 25 30 25s30-10 30-25V15" fill="none" stroke="currentColor" stroke-width="1.5" opacity="0.5"/><circle cx="50" cy="45" r="8" fill="none" stroke="currentColor" stroke-width="1" opacity="0.25"/><circle cx="50" cy="45" r="3" opacity="0.15"/></svg>`,
+  },
+  {
+    id: "tasbih-beads",
+    name: "Tasbih Prayer Beads",
+    category: "illustrations",
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 120" fill="currentColor"><ellipse cx="50" cy="55" rx="35" ry="40" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="50" cy="15" r="5" opacity="0.6"/><circle cx="35" cy="18" r="4" opacity="0.5"/><circle cx="22" cy="28" r="4" opacity="0.5"/><circle cx="17" cy="42" r="4" opacity="0.5"/><circle cx="16" cy="57" r="4" opacity="0.5"/><circle cx="20" cy="72" r="4" opacity="0.5"/><circle cx="28" cy="84" r="4" opacity="0.5"/><circle cx="40" cy="92" r="4" opacity="0.5"/><circle cx="50" cy="95" r="5" opacity="0.6"/><circle cx="60" cy="92" r="4" opacity="0.5"/><circle cx="72" cy="84" r="4" opacity="0.5"/><circle cx="80" cy="72" r="4" opacity="0.5"/><circle cx="84" cy="57" r="4" opacity="0.5"/><circle cx="83" cy="42" r="4" opacity="0.5"/><circle cx="78" cy="28" r="4" opacity="0.5"/><circle cx="65" cy="18" r="4" opacity="0.5"/><line x1="50" y1="10" x2="50" y2="0" stroke="currentColor" stroke-width="1.5" opacity="0.4"/><path d="M46 0h8l-1 4h-6z" opacity="0.4"/></svg>`,
+  },
+  {
+    id: "mihrab-niche",
+    name: "Mihrab Prayer Niche",
+    category: "illustrations",
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 120" fill="currentColor"><path d="M5 120V50C5 22 20 5 40 5S75 22 75 50v70" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M12 120V52C12 28 24 12 40 12S68 28 68 52v68" fill="none" stroke="currentColor" stroke-width="1" opacity="0.3"/><circle cx="40" cy="35" r="8" fill="none" stroke="currentColor" stroke-width="1" opacity="0.25"/><circle cx="40" cy="35" r="3" opacity="0.15"/></svg>`,
+  },
+
+  // ============================================================
+  // --- NEW: ARABIAN ARCHES & DOORS ---
+  // ============================================================
+  {
+    id: "arch-horseshoe",
+    name: "Horseshoe Arch",
+    category: "frames",
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 120" fill="currentColor"><path d="M10 120V50c0-25 18-42 40-42s40 17 40 42v70" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M15 120V52c0-22 16-38 35-38s35 16 35 38v68" fill="none" stroke="currentColor" stroke-width="1" opacity="0.3"/><path d="M10 50c0-25 18-42 40-42s40 17 40 42" fill="currentColor" opacity="0.04"/><circle cx="50" cy="30" r="5" fill="none" stroke="currentColor" stroke-width="1" opacity="0.2"/></svg>`,
+  },
+  {
+    id: "arch-pointed",
+    name: "Pointed Arch",
+    category: "frames",
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 130" fill="currentColor"><path d="M10 130V60C10 25 28 8 50 3C72 8 90 25 90 60v70" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M18 130V62C18 30 33 15 50 10C67 15 82 30 82 62v68" fill="none" stroke="currentColor" stroke-width="1" opacity="0.3"/><circle cx="50" cy="25" r="6" fill="none" stroke="currentColor" stroke-width="1" opacity="0.2"/><circle cx="50" cy="25" r="2" opacity="0.15"/></svg>`,
+  },
+  {
+    id: "arch-multifoil",
+    name: "Multifoil Arch",
+    category: "frames",
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 120" fill="currentColor"><path d="M10 120V55Q10 45 18 38Q22 30 30 28Q38 20 50 18Q62 20 70 28Q78 30 82 38Q90 45 90 55v65" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15 120V58Q15 48 22 42Q25 35 32 33Q39 25 50 23Q61 25 68 33Q75 35 78 42Q85 48 85 58v62" fill="none" stroke="currentColor" stroke-width="0.8" opacity="0.25"/></svg>`,
+  },
+  {
+    id: "door-arabian",
+    name: "Arabian Door",
+    category: "frames",
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 120" fill="currentColor"><rect x="5" y="40" width="70" height="75" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 40C5 15 22 5 40 5S75 15 75 40" fill="none" stroke="currentColor" stroke-width="2"/><line x1="40" y1="40" x2="40" y2="115" stroke="currentColor" stroke-width="1.5" opacity="0.3"/><circle cx="32" cy="78" r="3" opacity="0.4"/><circle cx="48" cy="78" r="3" opacity="0.4"/><circle cx="40" cy="20" r="4" fill="none" stroke="currentColor" stroke-width="1" opacity="0.25"/></svg>`,
+  },
+
+  // ============================================================
+  // --- NEW: ISLAMIC GEOMETRIC PATTERNS ---
+  // ============================================================
+  {
+    id: "pattern-zellige",
+    name: "Zellige Pattern",
+    category: "patterns",
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="currentColor"><polygon points="50,10 90,30 90,70 50,90 10,70 10,30" fill="none" stroke="currentColor" stroke-width="1.5"/><polygon points="50,20 80,35 80,65 50,80 20,65 20,35" fill="none" stroke="currentColor" stroke-width="0.8" opacity="0.4"/><line x1="50" y1="10" x2="50" y2="90" stroke="currentColor" stroke-width="0.5" opacity="0.2"/><line x1="10" y1="50" x2="90" y2="50" stroke="currentColor" stroke-width="0.5" opacity="0.2"/><circle cx="50" cy="50" r="8" fill="none" stroke="currentColor" stroke-width="0.8" opacity="0.3"/></svg>`,
+  },
+  {
+    id: "pattern-girih",
+    name: "Girih Tile",
+    category: "patterns",
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="currentColor"><path d="M50 5L95 27.5V72.5L50 95L5 72.5V27.5z" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M50 5L50 95M5 27.5L95 72.5M95 27.5L5 72.5" fill="none" stroke="currentColor" stroke-width="0.5" opacity="0.2"/><circle cx="50" cy="50" r="15" fill="none" stroke="currentColor" stroke-width="1" opacity="0.3"/><path d="M50 35l-13 7.5v15l13 7.5l13-7.5v-15z" fill="none" stroke="currentColor" stroke-width="0.8" opacity="0.4"/></svg>`,
+  },
+  {
+    id: "pattern-rub-el-hizb",
+    name: "Rub el Hizb",
+    category: "stars",
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="currentColor"><rect x="18" y="18" width="64" height="64" transform="rotate(0 50 50)" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="18" y="18" width="64" height="64" transform="rotate(45 50 50)" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="50" cy="50" r="12" fill="none" stroke="currentColor" stroke-width="1" opacity="0.4"/><circle cx="50" cy="50" r="5" opacity="0.2"/></svg>`,
+  },
+  {
+    id: "pattern-hexagonal",
+    name: "Hexagonal Pattern",
+    category: "patterns",
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="currentColor"><polygon points="50,5 93,27.5 93,72.5 50,95 7,72.5 7,27.5" fill="none" stroke="currentColor" stroke-width="1.5"/><polygon points="50,20 78,35 78,65 50,80 22,65 22,35" fill="none" stroke="currentColor" stroke-width="1" opacity="0.4"/><polygon points="50,35 63,42.5 63,57.5 50,65 37,57.5 37,42.5" fill="none" stroke="currentColor" stroke-width="0.8" opacity="0.3"/><circle cx="50" cy="50" r="5" fill="none" stroke="currentColor" stroke-width="0.5" opacity="0.2"/></svg>`,
+  },
+
+  // ============================================================
+  // --- NEW: DOMES & MINARETS ---
+  // ============================================================
+  {
+    id: "dome-onion",
+    name: "Onion Dome",
+    category: "mosques",
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 100" fill="currentColor"><path d="M40 10C25 10 15 30 15 50C15 65 25 75 40 75S65 65 65 50C65 30 55 10 40 10z" fill="currentColor" opacity="0.08"/><path d="M40 10C25 10 15 30 15 50C15 65 25 75 40 75S65 65 65 50C65 30 55 10 40 10z" fill="none" stroke="currentColor" stroke-width="2"/><rect x="25" y="73" width="30" height="8" rx="1" opacity="0.4"/><path d="M40 5l-3 5h6z" opacity="0.6"/><line x1="40" y1="2" x2="40" y2="10" stroke="currentColor" stroke-width="1.5" opacity="0.5"/><rect x="15" y="81" width="50" height="15" rx="2" opacity="0.1"/></svg>`,
+  },
+  {
+    id: "minaret-tall",
+    name: "Tall Minaret",
+    category: "mosques",
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 140" fill="currentColor"><rect x="12" y="20" width="16" height="110" rx="1" opacity="0.12"/><rect x="12" y="20" width="16" height="110" rx="1" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 22h20" stroke="currentColor" stroke-width="1.5" opacity="0.5"/><path d="M8 60h24" stroke="currentColor" stroke-width="1" opacity="0.3"/><path d="M8 95h24" stroke="currentColor" stroke-width="1" opacity="0.3"/><path d="M20 5c-5 0-8 5-8 12h16c0-7-3-12-8-12z" opacity="0.6"/><line x1="20" y1="0" x2="20" y2="5" stroke="currentColor" stroke-width="1.5" opacity="0.5"/><rect x="5" y="128" width="30" height="8" rx="2" opacity="0.3"/></svg>`,
+  },
+  {
+    id: "dome-pair",
+    name: "Double Dome",
+    category: "mosques",
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 80" fill="currentColor"><path d="M30 60C30 38 20 25 30 15S50 10 50 10" fill="none" stroke="currentColor" stroke-width="1.5" opacity="0.4"/><path d="M30 60A25 30 0 0 1 5 60" fill="none" stroke="currentColor" stroke-width="2"/><path d="M70 60A25 30 0 0 1 45 60" fill="none" stroke="currentColor" stroke-width="2"/><path d="M115 60A25 30 0 0 1 90 60" fill="none" stroke="currentColor" stroke-width="2"/><path d="M90 60A25 30 0 0 1 65 60" fill="none" stroke="currentColor" stroke-width="2"/><rect x="3" y="58" width="114" height="6" rx="2" opacity="0.35"/><rect x="0" y="64" width="120" height="12" rx="2" opacity="0.12"/></svg>`,
+  },
+
+  // ============================================================
+  // --- NEW: CALLIGRAPHY ORNAMENTS ---
+  // ============================================================
+  {
+    id: "ornament-tughra",
+    name: "Tughra Ornament",
+    category: "calligraphy",
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 80" fill="currentColor"><path d="M20 60Q30 20 60 15Q90 10 100 30Q105 45 90 55Q75 65 60 55Q50 48 55 38Q58 30 68 32Q75 34 72 42" fill="none" stroke="currentColor" stroke-width="2.5" opacity="0.6"/><path d="M60 55Q55 65 45 68" fill="none" stroke="currentColor" stroke-width="2" opacity="0.4"/><line x1="55" y1="15" x2="55" y2="5" stroke="currentColor" stroke-width="1.5" opacity="0.3"/><line x1="65" y1="14" x2="68" y2="4" stroke="currentColor" stroke-width="1.5" opacity="0.3"/><line x1="75" y1="16" x2="80" y2="6" stroke="currentColor" stroke-width="1.5" opacity="0.3"/></svg>`,
+  },
+  {
+    id: "ornament-bismillah-art",
+    name: "Bismillah Art Frame",
+    category: "calligraphy",
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 150 60" fill="currentColor"><ellipse cx="75" cy="30" rx="70" ry="25" fill="none" stroke="currentColor" stroke-width="2"/><ellipse cx="75" cy="30" rx="60" ry="18" fill="none" stroke="currentColor" stroke-width="0.8" opacity="0.3"/><circle cx="8" cy="30" r="3" opacity="0.3"/><circle cx="142" cy="30" r="3" opacity="0.3"/><path d="M30 30Q50 15 75 18Q100 15 120 30" fill="none" stroke="currentColor" stroke-width="1" opacity="0.25"/></svg>`,
+  },
+  {
+    id: "ornament-scrollwork",
+    name: "Scrollwork Ornament",
+    category: "ornaments",
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 40" fill="currentColor"><path d="M10 20Q15 5 30 10Q40 13 35 25Q32 33 20 30Q12 28 15 20" fill="none" stroke="currentColor" stroke-width="1.5" opacity="0.5"/><path d="M110 20Q105 5 90 10Q80 13 85 25Q88 33 100 30Q108 28 105 20" fill="none" stroke="currentColor" stroke-width="1.5" opacity="0.5"/><line x1="35" y1="20" x2="85" y2="20" stroke="currentColor" stroke-width="1" opacity="0.3"/><circle cx="60" cy="20" r="4" fill="none" stroke="currentColor" stroke-width="1" opacity="0.4"/><circle cx="60" cy="20" r="1.5" opacity="0.25"/></svg>`,
+  },
+
+  // ============================================================
+  // --- NEW: CORNER ORNAMENTS ---
+  // ============================================================
+  {
+    id: "corner-floral",
+    name: "Floral Corner",
+    category: "ornaments",
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" fill="currentColor"><path d="M5 5Q5 40 20 55Q35 70 70 75" fill="none" stroke="currentColor" stroke-width="2" opacity="0.5"/><path d="M5 5Q15 25 30 35Q45 45 75 50" fill="none" stroke="currentColor" stroke-width="1" opacity="0.3"/><circle cx="15" cy="15" r="5" fill="none" stroke="currentColor" stroke-width="1" opacity="0.3"/><circle cx="35" cy="35" r="3" opacity="0.15"/><circle cx="55" cy="55" r="2" opacity="0.1"/></svg>`,
+  },
+  {
+    id: "corner-arabesque",
+    name: "Arabesque Corner",
+    category: "ornaments",
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" fill="currentColor"><path d="M0 80Q0 0 80 0" fill="none" stroke="currentColor" stroke-width="2.5" opacity="0.5"/><path d="M10 80Q10 10 80 10" fill="none" stroke="currentColor" stroke-width="1.5" opacity="0.3"/><path d="M20 75Q20 20 75 20" fill="none" stroke="currentColor" stroke-width="0.8" opacity="0.2"/><circle cx="5" cy="5" r="3" opacity="0.3"/><path d="M30 50Q35 35 50 30" fill="none" stroke="currentColor" stroke-width="1" opacity="0.25"/></svg>`,
+  },
+
+  // ============================================================
+  // --- NEW: HANGING ORNAMENTS ---
+  // ============================================================
+  {
+    id: "hanging-fanous",
+    name: "Fanous Lantern",
+    category: "lanterns",
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 100" fill="currentColor"><line x1="30" y1="0" x2="30" y2="15" stroke="currentColor" stroke-width="1.5" opacity="0.3"/><path d="M22 15h16l3 8H19z" opacity="0.5"/><path d="M19 23Q15 45 20 60h20Q45 45 41 23z" fill="currentColor" opacity="0.08" stroke="currentColor" stroke-width="1.5"/><path d="M24 28Q22 42 25 55h10Q33 42 31 28" fill="none" stroke="currentColor" stroke-width="0.8" opacity="0.2"/><path d="M20 60h20l-3 8H23z" opacity="0.45"/><line x1="30" y1="68" x2="30" y2="78" stroke="currentColor" stroke-width="1" opacity="0.3"/><circle cx="30" cy="82" r="3" opacity="0.25"/><ellipse cx="30" cy="42" rx="4" ry="8" opacity="0.06"/></svg>`,
+  },
+  {
+    id: "hanging-crescent-ornament",
+    name: "Hanging Crescent Ornament",
+    category: "ornaments",
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 90" fill="currentColor"><line x1="30" y1="0" x2="30" y2="20" stroke="currentColor" stroke-width="1.5" opacity="0.3"/><circle cx="30" cy="24" r="5" fill="none" stroke="currentColor" stroke-width="1.5" opacity="0.4"/><line x1="30" y1="29" x2="30" y2="38" stroke="currentColor" stroke-width="1" opacity="0.25"/><path d="M30 38c-12 0-22 10-22 22s10 22 22 22c-8-5-12-13-12-22s4-17 12-22z" opacity="0.5"/><path d="M35 48l2 6h6l-5 4 2 6-5-4-5 4 2-6-5-4h6z" opacity="0.35"/></svg>`,
+  },
+  {
+    id: "hanging-star-cluster",
+    name: "Star Cluster",
+    category: "stars",
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 100" fill="currentColor"><line x1="20" y1="0" x2="20" y2="25" stroke="currentColor" stroke-width="1" opacity="0.25"/><line x1="45" y1="0" x2="45" y2="15" stroke="currentColor" stroke-width="1" opacity="0.25"/><line x1="65" y1="0" x2="65" y2="35" stroke="currentColor" stroke-width="1" opacity="0.25"/><path d="M20 25l2 6h6l-5 4 2 6-5-4-5 4 2-6-5-4h6z" opacity="0.45"/><path d="M45 15l3 9h9l-7 6 3 9-8-6-8 6 3-9-7-6h9z" opacity="0.5"/><path d="M65 35l1.5 5h5l-4 3 1.5 5-4-3-4 3 1.5-5-4-3h5z" opacity="0.35"/></svg>`,
+  },
+
+  // ============================================================
+  // --- NEW: BORDERS & FRAMES ---
+  // ============================================================
+  {
+    id: "border-chain",
+    name: "Chain Border",
+    category: "borders",
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 15" fill="currentColor"><ellipse cx="15" cy="7.5" rx="12" ry="5" fill="none" stroke="currentColor" stroke-width="1.5" opacity="0.4"/><ellipse cx="45" cy="7.5" rx="12" ry="5" fill="none" stroke="currentColor" stroke-width="1.5" opacity="0.4"/><ellipse cx="75" cy="7.5" rx="12" ry="5" fill="none" stroke="currentColor" stroke-width="1.5" opacity="0.4"/><ellipse cx="105" cy="7.5" rx="12" ry="5" fill="none" stroke="currentColor" stroke-width="1.5" opacity="0.4"/><ellipse cx="135" cy="7.5" rx="12" ry="5" fill="none" stroke="currentColor" stroke-width="1.5" opacity="0.4"/><ellipse cx="165" cy="7.5" rx="12" ry="5" fill="none" stroke="currentColor" stroke-width="1.5" opacity="0.4"/><ellipse cx="195" cy="7.5" rx="12" ry="5" fill="none" stroke="currentColor" stroke-width="1.5" opacity="0.4"/></svg>`,
+  },
+  {
+    id: "border-wave-arabesque",
+    name: "Wave Arabesque Border",
+    category: "borders",
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 20" fill="currentColor"><path d="M0 10Q12.5 0 25 10Q37.5 20 50 10Q62.5 0 75 10Q87.5 20 100 10Q112.5 0 125 10Q137.5 20 150 10Q162.5 0 175 10Q187.5 20 200 10" fill="none" stroke="currentColor" stroke-width="1.5" opacity="0.4"/><circle cx="25" cy="10" r="2" opacity="0.2"/><circle cx="75" cy="10" r="2" opacity="0.2"/><circle cx="125" cy="10" r="2" opacity="0.2"/><circle cx="175" cy="10" r="2" opacity="0.2"/></svg>`,
+  },
+  {
+    id: "frame-ornate-rectangle",
+    name: "Ornate Rectangle Frame",
+    category: "frames",
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 90" fill="currentColor"><rect x="5" y="5" width="110" height="80" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><rect x="10" y="10" width="100" height="70" rx="2" fill="none" stroke="currentColor" stroke-width="0.8" opacity="0.3"/><circle cx="5" cy="5" r="3" opacity="0.3"/><circle cx="115" cy="5" r="3" opacity="0.3"/><circle cx="5" cy="85" r="3" opacity="0.3"/><circle cx="115" cy="85" r="3" opacity="0.3"/><path d="M15 5Q10 10 10 15" fill="none" stroke="currentColor" stroke-width="1" opacity="0.3"/><path d="M105 5Q110 10 110 15" fill="none" stroke="currentColor" stroke-width="1" opacity="0.3"/><path d="M15 85Q10 80 10 75" fill="none" stroke="currentColor" stroke-width="1" opacity="0.3"/><path d="M105 85Q110 80 110 75" fill="none" stroke="currentColor" stroke-width="1" opacity="0.3"/></svg>`,
+  },
+
+  // ============================================================
+  // --- NEW: NATURE & DESERT ---
+  // ============================================================
+  {
+    id: "palm-tree",
+    name: "Palm Tree",
+    category: "illustrations",
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 120" fill="currentColor"><rect x="36" y="45" width="8" height="70" rx="2" opacity="0.4"/><path d="M40 50Q20 35 5 40" fill="none" stroke="currentColor" stroke-width="2" opacity="0.5"/><path d="M40 50Q25 30 10 25" fill="none" stroke="currentColor" stroke-width="2" opacity="0.5"/><path d="M40 50Q55 30 70 25" fill="none" stroke="currentColor" stroke-width="2" opacity="0.5"/><path d="M40 50Q60 35 75 40" fill="none" stroke="currentColor" stroke-width="2" opacity="0.5"/><path d="M40 50Q30 20 35 5" fill="none" stroke="currentColor" stroke-width="2" opacity="0.5"/><path d="M40 50Q50 20 45 5" fill="none" stroke="currentColor" stroke-width="2" opacity="0.5"/></svg>`,
+  },
+  {
+    id: "desert-dunes",
+    name: "Desert Dunes",
+    category: "illustrations",
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 60" fill="currentColor"><path d="M0 60Q30 25 70 35Q110 45 140 20Q170 5 200 30V60z" fill="currentColor" opacity="0.08"/><path d="M0 60Q30 25 70 35Q110 45 140 20Q170 5 200 30" fill="none" stroke="currentColor" stroke-width="1.5" opacity="0.4"/><path d="M0 60Q50 40 100 45Q150 50 200 40" fill="none" stroke="currentColor" stroke-width="0.8" opacity="0.2"/></svg>`,
+  },
+  {
+    id: "camel-silhouette",
+    name: "Camel Silhouette",
+    category: "illustrations",
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 80" fill="currentColor"><path d="M25 55c0-8 3-15 8-20c2-8 8-15 15-18c3-1 5 0 6 2c1-3 4-5 7-5c5 0 8 4 8 8c4 2 7 6 7 12c2 2 3 5 3 8v15H70v-8l-5-5H45l-5 5v8H25V55z" opacity="0.5"/><path d="M25 72h15v5H25zM70 72h15v5H70z" opacity="0.3"/></svg>`,
+  },
+
+  // ============================================================
+  // --- NEW: MEDALLIONS & ROSETTES ---
+  // ============================================================
+  {
+    id: "medallion-12point",
+    name: "12-Point Medallion",
+    category: "stars",
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="currentColor"><circle cx="50" cy="50" r="45" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="50" cy="50" r="38" fill="none" stroke="currentColor" stroke-width="0.8" opacity="0.3"/><circle cx="50" cy="50" r="30" fill="none" stroke="currentColor" stroke-width="0.5" opacity="0.2"/><path d="M50 5l4 12-4 3-4-3zM50 95l4-12-4-3-4 3zM5 50l12 4 3-4-3-4zM95 50l-12 4-3-4 3-4z" opacity="0.4"/><path d="M18 18l10 8-1 5-5 1zM82 18l-10 8 1 5 5 1zM18 82l10-8-1-5-5-1zM82 82l-10-8 1-5 5-1z" opacity="0.3"/><circle cx="50" cy="50" r="8" opacity="0.08"/></svg>`,
+  },
+  {
+    id: "rosette-geometric",
+    name: "Geometric Rosette",
+    category: "patterns",
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="currentColor"><circle cx="50" cy="50" r="45" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="50" cy="25" r="15" fill="none" stroke="currentColor" stroke-width="0.8" opacity="0.3"/><circle cx="50" cy="75" r="15" fill="none" stroke="currentColor" stroke-width="0.8" opacity="0.3"/><circle cx="25" cy="50" r="15" fill="none" stroke="currentColor" stroke-width="0.8" opacity="0.3"/><circle cx="75" cy="50" r="15" fill="none" stroke="currentColor" stroke-width="0.8" opacity="0.3"/><circle cx="50" cy="50" r="15" fill="none" stroke="currentColor" stroke-width="1" opacity="0.4"/><circle cx="50" cy="50" r="5" opacity="0.15"/></svg>`,
+  },
 ];

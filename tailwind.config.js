@@ -91,12 +91,24 @@ export default {
           '100%': { backgroundPosition: '-200% 50%' },
         },
         'pulse-glow': {
-          '0%, 100%': { boxShadow: '0 0 20px hsl(45 90% 50% / 0.1)' },
-          '50%': { boxShadow: '0 0 40px hsl(45 90% 50% / 0.25)' },
+          '0%, 100%': { boxShadow: '0 0 20px hsl(40 85% 52% / 0.1)' },
+          '50%': { boxShadow: '0 0 40px hsl(40 85% 52% / 0.25)' },
         },
         float: {
           '0%, 100%': { transform: 'translateY(0)' },
           '50%': { transform: 'translateY(-8px)' },
+        },
+        'lantern-sway': {
+          '0%, 100%': { transform: 'rotate(-2deg)' },
+          '50%': { transform: 'rotate(2deg)' },
+        },
+        twinkle: {
+          '0%, 100%': { opacity: '0.3' },
+          '50%': { opacity: '1' },
+        },
+        'glow-pulse': {
+          '0%, 100%': { boxShadow: '0 0 15px rgba(200, 168, 78, 0.15)' },
+          '50%': { boxShadow: '0 0 35px rgba(200, 168, 78, 0.3)' },
         },
       },
       animation: {
@@ -110,6 +122,9 @@ export default {
         'shimmer-text': 'shimmer-text 4s ease-in-out infinite',
         'pulse-glow': 'pulse-glow 3s ease-in-out infinite',
         float: 'float 3s ease-in-out infinite',
+        'lantern-sway': 'lantern-sway 4s ease-in-out infinite',
+        twinkle: 'twinkle 2s ease-in-out infinite',
+        'glow-pulse': 'glow-pulse 3s ease-in-out infinite',
       },
     },
   },
